@@ -2013,10 +2013,21 @@
       "Fraymar Caroly Carrasco Sánchez"
      ],
      "card": true,
-     "image": "20261120_Bachaquero_Fray_Caroly.jpg",
+     "image": "20261120_Bachaquero_Fray_Caroly_stitch1.jpg",
      "link": "https://x.com/brossamadoz/status/2124906773228237106",
      "perm": "no",
      "pop": true,
+     "shows": null
+    },
+    {
+     "by": [
+      "Fraymar Caroly Carrasco Sánchez"
+     ],
+     "card": true,
+     "image": "20261120_Bachaquero_Fray_Caroly_stitch3.jpg",
+     "link": "https://x.com/brossamadoz/status/2124906773228237106",
+     "perm": "no",
+     "pop": false,
      "shows": null
     }
    ],
@@ -2035,9 +2046,10 @@
    ],
    "place": "Bachaquero",
    "time": "08:22",
-   "updated": "2026-11-24T15:00:20.411Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-24T15:00:21.415806Z"
+   "updated": "2026-11-29T07:16:46.120Z",
+   "more": "",
+   "_version": 4,
+   "_updatedAt": "2026-11-29T07:16:44.868193Z"
   },
   {
    "auto": false,
