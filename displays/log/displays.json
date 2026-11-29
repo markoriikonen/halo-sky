@@ -2205,16 +2205,17 @@
    "maxsim": "",
    "nfc": [],
    "nfp": [],
-   "notes": "More observations of ice fog halos in southern Finland on the same day:\nhttps://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20",
+   "notes": "",
    "novel": [],
    "observers": [
     "Niina Ukkola"
    ],
    "place": "Helsinki",
    "time": "",
-   "updated": "2026-11-29T04:29:31.407Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-29T04:29:30.156476Z"
+   "updated": "2026-11-29T05:38:28.933Z",
+   "_version": 3,
+   "_updatedAt": "2026-11-29T05:38:27.662254Z",
+   "more": "Taivaanvahti: ice fog halos in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20"
   }
  ]
 }
