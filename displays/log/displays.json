@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-11-29",
- "count": 33,
+ "count": 34,
  "records": [
   {
    "cloud": [
@@ -2155,6 +2155,66 @@
    "updated": "2026-11-28T13:41:22.929Z",
    "_version": 3,
    "_updatedAt": "2026-11-28T13:41:22.137409Z"
+  },
+  {
+   "auto": false,
+   "cloud": [
+    "Ice fog"
+   ],
+   "country": "Finland",
+   "created": "2026-11-29T04:27:16.481Z",
+   "date": "2026-11-28",
+   "doubtful": [
+    "W"
+   ],
+   "enddate": "",
+   "halos": [
+    "22H",
+    "46H",
+    "TA",
+    "SA",
+    "IA",
+    "DA",
+    "W",
+    "FHA",
+    "T",
+    "USP",
+    "UVP",
+    "UIT",
+    "HA",
+    "DAA",
+    "MOA"
+   ],
+   "id": "34",
+   "items": [
+    {
+     "by": [
+      "Niina Ukkola"
+     ],
+     "card": false,
+     "image": "",
+     "link": "https://www.taivaanvahti.fi/observations/show/149883",
+     "perm": "asked",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 60.26097,
+   "light": "sun",
+   "lon": 24.95217,
+   "maxsim": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "More observations of ice fog halos in southern Finland on the same day:\nhttps://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20",
+   "novel": [],
+   "observers": [
+    "Niina Ukkola"
+   ],
+   "place": "Helsinki",
+   "time": "",
+   "updated": "2026-11-29T04:29:31.407Z",
+   "_version": 2,
+   "_updatedAt": "2026-11-29T04:29:30.156476Z"
   }
  ]
 }
