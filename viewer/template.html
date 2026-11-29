@@ -256,6 +256,7 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .dcard .dh svg { flex: none; }
 .dcard .dt { display: grid; gap: 1px; min-width: 0; }
 .dcard .dname { font-weight: 600; font-size: 16px; }
+.dcard .dwho { font-weight: 600; font-size: 14px; }
 .dcard .dmeta { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .dcard .dx { margin-left: auto; align-self: start; font: 18px/1 var(--f-body); background: none; border: 1px solid var(--rule); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; color: var(--fg); }
 .dfirst { font-size: 13px; display: grid; gap: 2px; }
@@ -2119,12 +2120,15 @@ function dCard(d) {
   const thumbs = d.items.filter(it => it.thumb && it.card !== false).sort((a, b) => sc(b) - sc(a));
   el.innerHTML = `<div class="dh"><svg width="84" height="64" viewBox="-32 -32 84 64" aria-hidden="true">${hexSVG(d, 22, { big: true })}</svg>
       <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(d.country || "")}">` : ""}</div>
-        <div class="dmeta">${esc(d.date)}${d.enddate ? "–" + esc(d.enddate) : ""}${d.time ? " · " + esc(d.time) : ""} · ${esc(d.light)}${d.cloud.length ? " · " + d.cloud.map(esc).join(", ") : ""}</div>
+        <div class="dwho">${dObs(d).length ? obsList(dObs(d)) : "<i>observer unknown</i>"}</div>
+        <div class="dwho">${esc(d.date || "date unknown")}${d.enddate && d.enddate !== d.date ? "–" + esc(d.enddate) : ""}${d.time ? " · " + esc(d.time) : ""}</div>
         <div class="dmeta">${hCount(d)} halos${d.auto ? ` · ${camIcon} automatic camera` : ""}${d.maxsim ? ` · at most ${esc(d.maxsim)} at the same time` : ""}${d._pos && d._pos.approx ? " · location: country only" : ""}</div></div>
       <button type="button" class="dx" aria-label="Close this card">×</button></div>` +
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : "no documentation shows it"}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " (uncertain)" : ""}</span>`).join("")}</div>` +
-    `<div class="ddocs">${dDocs(d).map(g => `<div>${obsList(g.by)}${g.links.length ? (g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
+    `<div class="dmeta">${esc(d.light)}${d.cloud.length ? " · " + d.cloud.map(esc).join(", ") : ""}</div>` +
+    // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
+    `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
       : `<span style="white-space:nowrap">source ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
     `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? "No gram: the model data starts in 2017." : d._pos && d._pos.approx ? "No gram: the exact place is not known." : "")}</div>` +
     (d.notes ? noteHTML(d.notes) : "") +
