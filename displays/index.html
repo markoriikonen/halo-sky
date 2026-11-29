@@ -174,6 +174,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div id="items" class="items"></div>
         <div><button class="btn" id="additem" type="button">Add documentation</button></div>
         <span class="hint">One item per photo, video or written report. Credit for a world first or national first goes to the observers of the items that show it.</span></div>
+      <div class="f"><label for="more">More from this day</label><textarea id="more" rows="2" placeholder="one link per line, with a short label: Taivaanvahti: ice fog halos in southern Finland https://…"></textarea><span class="hint">Other material from the same day or display: a collection of observations, a forum thread, a blog post. Shown on the card as links under the source; not credited as documentation of this display.</span></div>
       <div class="f"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
     </form></div>
     <div class="bar">
@@ -204,7 +205,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": 
 // ---------- state ----------
 let db = null, canWrite = true, displays = [], current = null, dirty = false;
 const blank = () => ({ id: null, date: "", enddate: "", time: "", place: "", country: "", lat: "", lon: "", light: "sun",
-  cloud: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", notes: "", auto: false });
+  cloud: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false });
 const blankItem = () => ({ by: [], link: "", image: "", perm: "", shows: null, card: true, pop: false });   // shows null = all halos
 // earlier records kept documentation, links and image on the display itself: turn them into items
 function migrate(d) {
@@ -423,7 +424,7 @@ $("country").addEventListener("input", e => {
 });
 
 // plain fields
-const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "maxsim", "notes"];
+const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "maxsim", "more", "notes"];
 PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; changed(); if (id === "lat") renderPreview(); }));
 $("lat").addEventListener("paste", e => {
   const t = (e.clipboardData || window.clipboardData).getData("text");

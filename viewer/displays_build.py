@@ -74,6 +74,13 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                       "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop"))})
     keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created"]
     rec = {k: d.get(k) for k in keep}
+    # "More from this day": one link per line, the rest of the line is its label
+    rec["more"] = []
+    for line in str(d.get("more") or "").splitlines():
+        m = re.search(r"https?://\S+", line)
+        if m:
+            label = (line[:m.start()] + line[m.end():]).strip(" \t-–—:|·")
+            rec["more"].append({"url": m.group(0), "label": label})
     rec["items"] = items
     cc = CC.get(norm(d.get("country") or ""))
     rec["cc"] = cc
