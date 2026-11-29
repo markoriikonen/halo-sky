@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-11-24",
- "count": 31,
+ "exported": "2026-11-29",
+ "count": 33,
  "records": [
   {
    "cloud": [
@@ -114,6 +114,7 @@
    "_updatedAt": "2026-11-15T06:56:47.604141Z"
   },
   {
+   "auto": false,
    "cloud": [
     "High"
    ],
@@ -141,7 +142,7 @@
       "Laura"
      ],
      "card": true,
-     "image": "Zimbawe-Wegener.png",
+     "image": "",
      "link": "https://www.pond5.com/stock-footage/item/105830893-magical-halo-phenomenon-over-zimbabwe?dd_referrer=",
      "perm": "no",
      "pop": true,
@@ -165,9 +166,9 @@
    ],
    "place": "",
    "time": "10:00-10:30",
-   "updated": "2026-11-15T06:56:39.036Z",
-   "_version": 8,
-   "_updatedAt": "2026-11-15T06:56:38.13849Z"
+   "updated": "2026-11-29T02:02:38.849Z",
+   "_version": 10,
+   "_updatedAt": "2026-11-29T02:02:37.611413Z"
   },
   {
    "cloud": [
@@ -515,7 +516,7 @@
    "cloud": [
     "High"
    ],
-   "country": "México",
+   "country": "Mexico",
    "date": "2026-10-29",
    "docu": [
     "video"
@@ -588,9 +589,10 @@
    ],
    "place": "Guadalajara",
    "time": "14:00",
-   "updated": "2026-11-15T06:55:20.286Z",
-   "_version": 8,
-   "_updatedAt": "2026-11-15T06:55:19.394836Z"
+   "updated": "2026-11-29T02:01:02.190Z",
+   "auto": false,
+   "_version": 9,
+   "_updatedAt": "2026-11-29T02:01:00.956924Z"
   },
   {
    "auto": false,
@@ -2036,6 +2038,123 @@
    "updated": "2026-11-24T15:00:20.411Z",
    "_version": 3,
    "_updatedAt": "2026-11-24T15:00:21.415806Z"
+  },
+  {
+   "auto": false,
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "date": "2024-12-14",
+   "doubtful": [],
+   "enddate": "",
+   "halos": [
+    "MPC",
+    "22H",
+    "PH",
+    "46H",
+    "TA",
+    "IA",
+    "W",
+    "120PH",
+    "USP"
+   ],
+   "id": "32",
+   "items": [
+    {
+     "by": [
+      "Cleudson Nasciemnto"
+     ],
+     "card": true,
+     "image": "20241214_Cleudson_Nasciemnto_2.jpg",
+     "link": "https://x.com/brossamadoz/status/2126484007303135371",
+     "perm": "no",
+     "pop": true,
+     "shows": null
+    },
+    {
+     "by": [
+      "Cleudson Nasciemnto"
+     ],
+     "card": true,
+     "image": "20241214_Cleudson_Nasciemnto_1.jpg",
+     "link": "https://x.com/brossamadoz/status/2126484007303135371",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Cleudson Nasciemnto"
+     ],
+     "card": true,
+     "image": "20241214_Cleudson_Nasciemnto_3.jpg",
+     "link": "https://x.com/brossamadoz/status/2126484007303135371",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -1.19221,
+   "light": "sun",
+   "lon": -47.17887,
+   "maxsim": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Cleudson Nasciemnto"
+   ],
+   "place": "Capanema",
+   "time": "",
+   "updated": "2026-11-28T13:30:07.719Z",
+   "_version": 2,
+   "_updatedAt": "2026-11-28T13:30:07.070125Z"
+  },
+  {
+   "auto": false,
+   "cloud": [
+    "High"
+   ],
+   "country": "Mexico",
+   "date": "2025-05-25",
+   "doubtful": [],
+   "enddate": "",
+   "halos": [
+    "9RC",
+    "22H"
+   ],
+   "id": "33",
+   "items": [
+    {
+     "by": [
+      "julioalbertogon49"
+     ],
+     "card": true,
+     "image": "20250525_julioalbertogon49.jpg",
+     "link": "https://x.com/brossamadoz/status/2126441896310432056",
+     "perm": "no",
+     "pop": true,
+     "shows": null
+    }
+   ],
+   "lat": 19.57043,
+   "light": "sun",
+   "lon": -99.04564,
+   "maxsim": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° col-rand identification.",
+   "novel": [],
+   "observers": [
+    "julioalbertogon49"
+   ],
+   "place": "Ecatepec de Morelos",
+   "time": "",
+   "updated": "2026-11-28T13:41:22.929Z",
+   "_version": 3,
+   "_updatedAt": "2026-11-28T13:41:22.137409Z"
   }
  ]
 }
