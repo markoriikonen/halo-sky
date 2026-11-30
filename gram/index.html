@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halo Sky Gram</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root {
   --bg: #f4f6f7; --fg: #1c2329; --muted: #5d6973; --panel: #ffffff; --rule: #d8dfe4; --accent: #c4402f;
@@ -107,7 +105,7 @@ nav a { color: inherit; }
   <p class="note">Data: ECMWF IFS via <a href="https://open-meteo.com/">Open-Meteo</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Height gram: IFS 0.25° (about 25 km) temperature and cloud cover on 13 pressure levels, with heights worked out from temperature and surface pressure, available from January 2024. The cloud cover on the levels is computed by Open-Meteo from relative humidity: none up to 70 %, 18 % at 80 %, 42 % at 90 % and full cover at saturation, with ECMWF's humidity taken relative to water above 0 °C and to ice below −23 °C (a blend in between); so the height gram shows the layers that are close to saturation. The Humidity style shades the humidity itself from 50 to 100 %, with a dashed line at 70 %, and so also shows moist layers that give no cloud on the levels. Low/mid/high: IFS HRES 9 km, from January 2017; these are ECMWF's own cloud fields, split at 0.8 and 0.45 of surface pressure (dashed lines in the height gram). They also count cloud that the model puts in only part of its grid box, such as cumulus, so they can show cloud where the height gram has none. The 5-day forecast comes from Open-Meteo's forecast API with the same two models and is renewed as ECMWF runs come in, four times a day; the hours already past are shaded. Each gram is fetched directly from Open-Meteo's free, non-commercial API by your browser; no key is used. More in <a href="../methods/">Methods</a>.</p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="../assets/lib/d3.min.js"></script>
 <script>
 const API = "https://historical-forecast-api.open-meteo.com/v1/forecast";
 const FAPI = "https://api.open-meteo.com/v1/forecast";          // the forecast: yesterday, today and four days ahead

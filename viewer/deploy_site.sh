@@ -15,7 +15,7 @@ fi
 OUT=$(mktemp -d)
 # the Atlas (the built viewer) is the front page
 cp -r "$VIEW/index.html" "$VIEW/data" "$OUT/"
-cp -r "$REPO/gram" "$REPO/locations" "$REPO/methods" "$OUT/"
+cp -r "$REPO/gram" "$REPO/locations" "$REPO/methods" "$REPO/assets" "$OUT/"   # assets: fonts and map library served from the site itself
 # the viewer's old address forwards to the front page, so links shared before the rename keep working
 mkdir -p "$OUT/fingerprints"
 cp "$REPO/viewer/forward.html" "$OUT/fingerprints/index.html"

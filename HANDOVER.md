@@ -85,3 +85,7 @@ For browser tests, Playwright and Chromium are preinstalled; the page loads d3 a
 ## Display Log backup
 
 The Log's records live only in the Claude artifact's database, so a copy is kept in the repository: `displays/log/displays.json` (every record as stored, with its version and save time). Refresh it whenever displays are published: read the `displays` collection (db_list on the Log artifact, limit 1000), write all records to that file, check them against the built `data/displays.js`, and commit. It is also the starting point if the Log ever moves to another home.
+
+## No outside services on page load
+
+China blocks Google services, so the site loads nothing from Google or other outside hosts: the fonts (IBM Plex Sans, IBM Plex Mono, Newsreader, from Fontsource, SIL Open Font License) and the map library (d3 7.8.5, topojson 3.0.2) are served from `assets/` on the site itself. The gram still calls Open-Meteo when a site is chosen. Keep it this way: no Google Fonts, Maps, Firebase, reCAPTCHA or Google sign-in (advice from Runnan Lin, whose icehalotracker.com runs smoothly in China).

@@ -1,9 +1,7 @@
 <title>Halo Sky Atlas</title>
 <meta name="description" content="Where and when the sky favours ice-crystal halos, and where noteworthy halo displays have been seen: cloud fingerprints for about 2,600 sites from ECMWF model data, and a world map of actual halo displays.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Layout: controls, then a world map coloured by the chosen halo window, then side-by-side site fingerprints and rankings. */
 :root {
@@ -480,8 +478,8 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="assets/lib/d3.min.js"></script>
+<script src="assets/lib/topojson.min.js"></script>
 <script>
 const DATA_URL = "data/fingerprints.js";          // sets window.FP_DATA (base64 gzip JSON)
 const LINDEX_URL = "data/layer_index.js";          // sets window.FP_LINDEX: settings + site order
