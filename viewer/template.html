@@ -48,7 +48,6 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: u
 /* News: a strip between the header and the controls (or below the map): flag of a national first | text | photo */
 .news { display: flex; gap: 16px; align-items: center; margin: 12px 0 2px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); cursor: pointer; }
 .news.below { margin: -6px 0 18px; }
-.news:hover .ntitle, .news:focus-visible .ntitle { text-decoration: underline; text-underline-offset: 3px; }
 .news:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 .nflag { flex: none; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 11px; line-height: 1.25; color: var(--muted); }
 .nflag .fw { position: relative; }
@@ -75,6 +74,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: u
 #newsbox .nhead h3 { margin-bottom: 0; }
 #newsbox .ndate { font-size: 13px; color: var(--muted); }
 #newsbox p { margin: 0 0 10px; white-space: pre-line; }
+#newsbox p a { color: inherit; }
 #newsbox figure { margin: 0; }
 #newsbox .nphotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
 #newsbox .nphotos img { max-width: 100%; width: auto; height: auto; max-height: 60vh; border-radius: 4px; display: block; }
@@ -1690,6 +1690,9 @@ const NEWS_POS = "top";
   const box = document.getElementById("news"), dlg = document.getElementById("newsbox");
   if (!NEWS.length) return;
   const e = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  // links in news text: [label](https://…); the strip shows the label only, the opened news a working link
+  const linked = s => e(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, l, u) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`);
+  const plain = s => String(s ?? "").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1");
   const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const n = NEWS[0];
   // where the strip sits: "top" (under the header, Marko's choice) or "below" (under the map)
@@ -1697,11 +1700,11 @@ const NEWS_POS = "top";
   const FK = { world: ["world first", "★"], national: ["national first", ""], possible: ["possible national first", "?"] };
   const flag1 = f => FK[f.kind] ? `<div class="nflag ${f.kind}"><div class="fw"><img src="data/flags/${e(f.cc)}.svg" alt="${e(f.country)}">${FK[f.kind][1] ? `<span class="mark" aria-hidden="true">${FK[f.kind][1]}</span>` : ""}</div><span>${FK[f.kind][0]}</span></div>` : "";
   const flagOf = it => (it.flags || []).length ? `<div class="nflags">${it.flags.map(flag1).join("")}</div>` : "";
-  box.innerHTML = flagOf(n) + `<div class="ntext"><span class="nlabel">News</span>${e(fmt(n.date))} · <span class="ntitle">${e(n.title)}</span> ${e(n.text)}</div>` +
-    (n.photos?.length ? `<div class="nthumbs">${n.photos.slice(0, 3).map(ph => `<img src="data/news/${e(ph.file)}" alt="" loading="lazy">`).join("")}</div>` : "");
+  box.innerHTML = flagOf(n) + `<div class="ntext"><span class="nlabel">News</span>${e(fmt(n.date))} · <span class="ntitle">${e(n.title)}</span> ${e(plain(n.text))}</div>` +
+    (n.photos?.length ? `<div class="nthumbs">${n.photos.filter(ph => ph.strip !== false).slice(0, 3).map(ph => `<img src="data/news/${e(ph.file)}" alt="" loading="lazy">`).join("")}</div>` : "");
   box.hidden = false;
   dlg.innerHTML = `<button type="button" class="nclose" aria-label="Close">×</button>` + NEWS.map(it => `<article>
-    <div class="nhead">${flagOf(it)}<div><div class="ndate">${e(fmt(it.date))}</div><h3>${e(it.title)}</h3></div></div><p>${e(it.text)}</p>${(it.displays || []).length ? `<p><button type="button" class="ngo" data-ids="${e(it.displays.join(","))}">${it.displays.length > 1 ? `Open the ${it.displays.length} display cards` : "Open the display card"}</button></p>` : ""}
+    <div class="nhead">${flagOf(it)}<div><div class="ndate">${e(fmt(it.date))}</div><h3>${e(it.title)}</h3></div></div><p>${linked(it.text)}</p>${(it.displays || []).length ? `<p><button type="button" class="ngo" data-ids="${e(it.displays.join(","))}">${it.displays.length > 1 ? `Open the ${it.displays.length} display cards` : "Open the display card"}</button></p>` : ""}
     ${it.photos?.length ? `<div class="nphotos">${it.photos.slice(0, 3).map(ph => `<figure><img src="data/news/${e(ph.file)}" alt="${e(ph.alt || "")}" loading="lazy">${ph.credit ? `<figcaption>${e(ph.credit)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}</article>`).join("");
   const open = () => dlg.showModal();
   box.addEventListener("click", open);

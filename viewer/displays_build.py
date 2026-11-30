@@ -13,7 +13,7 @@ Prints the pictures it could not find.
 """
 import sys, json, glob, os, re, hashlib, shutil, unicodedata
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 ddir, forms_path, imgdir, site = map(Path, sys.argv[1:5])
 THUMB = 420          # longest side, px
@@ -61,7 +61,7 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
             else:
                 cands = [imgdir / src] if (imgdir / src).exists() else sorted(imgdir.glob(glob.escape(src) + ".*"))   # extension left out
             if cands:
-                im = Image.open(cands[0]); im.thumbnail((THUMB, THUMB))
+                im = ImageOps.exif_transpose(Image.open(cands[0])); im.thumbnail((THUMB, THUMB))   # turned upright as the camera recorded it
                 if im.mode not in ("RGB", "L"):
                     bg = Image.new("RGB", im.size, (255, 255, 255))
                     bg.paste(im, mask=im.convert("RGBA").split()[-1]); im = bg

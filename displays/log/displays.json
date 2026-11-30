@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-11-29",
+ "exported": "2026-11-30",
  "count": 34,
  "records": [
   {
@@ -2039,17 +2039,17 @@
     "ZDU"
    ],
    "nfp": [],
-   "notes": "sun elevation 22° at 0822",
+   "notes": "Sun elevation 22° at 0822. The stitch made by Runnan Lin from the video.",
    "novel": [],
    "observers": [
     "Fraymar Caroly Carrasco Sánchez"
    ],
    "place": "Bachaquero",
    "time": "08:22",
-   "updated": "2026-11-29T07:16:46.120Z",
+   "updated": "2026-11-30T02:20:33.597Z",
    "more": "",
-   "_version": 4,
-   "_updatedAt": "2026-11-29T07:16:44.868193Z"
+   "_version": 6,
+   "_updatedAt": "2026-11-30T02:20:33.805522Z"
   },
   {
    "auto": false,
@@ -2176,9 +2176,7 @@
    "country": "Finland",
    "created": "2026-11-29T04:27:16.481Z",
    "date": "2026-11-28",
-   "doubtful": [
-    "W"
-   ],
+   "doubtful": [],
    "enddate": "",
    "halos": [
     "22H",
@@ -2187,7 +2185,6 @@
     "SA",
     "IA",
     "DA",
-    "W",
     "FHA",
     "T",
     "USP",
@@ -2195,7 +2192,8 @@
     "UIT",
     "HA",
     "DAA",
-    "MOA"
+    "MOA",
+    "W"
    ],
    "id": "34",
    "items": [
@@ -2203,10 +2201,32 @@
      "by": [
       "Niina Ukkola"
      ],
-     "card": false,
-     "image": "",
+     "card": true,
+     "image": "20261128_Helsinki_Niina_Ukkola_4.jpg",
      "link": "https://www.taivaanvahti.fi/observations/show/149883",
-     "perm": "asked",
+     "perm": "yes",
+     "pop": true,
+     "shows": null
+    },
+    {
+     "by": [
+      "Niina Ukkola"
+     ],
+     "card": true,
+     "image": "20261128_Helsinki_Niina_Ukkola_3.jpg",
+     "link": "https://www.taivaanvahti.fi/observations/show/149883",
+     "perm": "yes",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Niina Ukkola"
+     ],
+     "card": true,
+     "image": "20261128_Helsinki_Niina_Ukkola_1.jpg",
+     "link": "https://www.taivaanvahti.fi/observations/show/149883",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
@@ -2224,10 +2244,10 @@
    ],
    "place": "Helsinki",
    "time": "",
-   "updated": "2026-11-29T05:38:28.933Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-29T05:38:27.662254Z",
-   "more": "Taivaanvahti: ice fog halos in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20"
+   "updated": "2026-11-30T02:13:20.241Z",
+   "more": "Taivaanvahti: ice fog halos in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20",
+   "_version": 6,
+   "_updatedAt": "2026-11-30T02:13:20.50077Z"
   }
  ]
 }
