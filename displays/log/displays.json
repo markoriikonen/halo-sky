@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-11-30",
- "count": 34,
+ "count": 35,
  "records": [
   {
    "cloud": [
@@ -2248,6 +2248,64 @@
    "more": "Taivaanvahti: ice fog halos in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6841511/observation_id/desc/0/20",
    "_version": 6,
    "_updatedAt": "2026-11-30T02:13:20.50077Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "Ice fog"
+   ],
+   "country": "Finland",
+   "created": "2026-11-30T13:05:34.168Z",
+   "date": "2026-11-27",
+   "doubtful": [],
+   "enddate": "2026-11-28",
+   "halos": [
+    "22H",
+    "TA",
+    "PH",
+    "MPC",
+    "IA",
+    "USP",
+    "LDP",
+    "LVP",
+    "LIT",
+    "HA"
+   ],
+   "id": "35",
+   "items": [
+    {
+     "by": [
+      "Jukka Leskelä"
+     ],
+     "card": true,
+     "image": "",
+     "link": "",
+     "perm": "asked",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 60.2941,
+   "light": "moon",
+   "lightsub": "",
+   "lon": 25.041,
+   "maxsim": "",
+   "more": "Taivaanvahti: ice fog halos on the night of 27/28 Nov 2026 in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6841899/observation_id/desc/0/20",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Jukka Leskelä"
+   ],
+   "onsurface": [],
+   "place": "Vantaa",
+   "surface": [],
+   "time": "",
+   "updated": "2026-11-30T13:05:34.168Z",
+   "_version": 1,
+   "_updatedAt": "2026-11-30T13:05:34.943589Z"
   }
  ]
 }
