@@ -59,6 +59,9 @@ textarea { resize: vertical; min-height: 54px; }
 .pastenote { font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent, #1f5f8b); border-radius: 4px; padding: 6px 8px; }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
 .seg button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 4px 10px; }
+.geo { font-size: 13px; color: var(--muted); margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 3px 9px; font-size: 13px; color: var(--fg); }
+.geo a { color: inherit; }
 .seg.sub, input.sub { margin-top: 6px; } .seg.sub button { font-size: 13px; padding: 3px 9px; }
 .b.surf { background: none; color: var(--muted); border: 1px solid var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--ice-soft); border-color: var(--ice); color: var(--ice-fg); font-weight: 600; }
@@ -158,6 +161,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div class="f"><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="e.g. 66.50"><span class="hint">paste "66.5, 25.7" here to fill both</span></div>
         <div class="f"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="e.g. 25.73"></div>
       </div>
+      <div class="geo" id="geo" role="status" hidden></div>
       <div class="row">
         <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
           <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
@@ -428,8 +432,53 @@ $("place").addEventListener("input", e => {
 $("country").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   const list = q ? known("country").filter(c => c.toLowerCase().startsWith(q)).slice(0, 8) : [];
-  showSugg("country-s", list.map(c => ({ v: c, html: esc(c) })), it => { rec.country = it.v; $("country").value = it.v; changed(); hideSugg(); });
+  showSugg("country-s", list.map(c => ({ v: c, html: esc(c) })), it => { rec.country = it.v; $("country").value = it.v; changed(); hideSugg(); geoLookup(); });
 });
+// ---------- coordinates from the place list (places/<letter>.json beside this page: countries-states-cities database, ODbL, and GeoNames, CC BY) ----------
+const gnorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+const GEO = {}; let CCMAP = null, geoFilled = "";
+const getJSON = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+async function geoLookup() {
+  const box = $("geo"), place = (rec.place || "").trim(), country = (rec.country || "").trim();
+  const say = html => { box.innerHTML = html; box.hidden = !html; };
+  if (!place || !country) return say("");
+  const own = !rec.lat && !rec.lon || `${rec.lat},${rec.lon}` === geoFilled;     // only coordinates the list gave (or none) are replaced
+  if (!CCMAP) CCMAP = await getJSON("places/countries.json") || {};
+  const cc = CCMAP[gnorm(country)];
+  if (!cc) return say(own ? "Country not found in the place list: enter the coordinates yourself." : "");
+  if (!GEO[cc]) { const ch = await getJSON(`places/${cc[0]}.json`) || {}; Object.keys(ch).forEach(k => GEO[k] = ch[k]); GEO[cc] = GEO[cc] || []; }
+  const [name, ...rest] = place.split(","), sq = gnorm(rest.join(" "));
+  let m = GEO[cc].filter(r => gnorm(r[0]) === gnorm(name));
+  if (sq) { const ex = m.filter(r => gnorm(r[1]) === sq), s = m.filter(r => gnorm(r[1]).startsWith(sq) || sq.startsWith(gnorm(r[1]))); if (ex.length) m = ex; else if (s.length) m = s; }
+  m.sort((a, b) => a[4] - b[4]);                                                  // towns first, then a state or region of the same name
+  const towns = m.filter(r => !r[4]);
+  const lab = r => r[0] + (r[1] ? ", " + r[1] : "") + (r[4] ? " (state or region)" : "");
+  const labc = r => lab(r) + (m.filter(x => lab(x) === lab(r)).length > 1 ? ` (${r[2]}, ${r[3]})` : "");
+  const osm = (la, lo) => `<a href="https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=10/${la}/${lo}" target="_blank" rel="noopener">check on the map</a>`;
+  const use = (r, setPlace) => {
+    rec.lat = String(r[2]); rec.lon = String(r[3]); geoFilled = `${rec.lat},${rec.lon}`;
+    if (setPlace && r[1] && !sq) rec.place = `${name.trim()}, ${r[1]}`;
+    fillForm(true); changed();
+    say(`Coordinates from the place list: ${esc(lab(r))} · ${r[2]}, ${r[3]} · ${osm(r[2], r[3])}`);
+  };
+  if (!own) return say("");
+  if (m.length === 1 || (towns.length === 1 && m.length === 2)) {           // one town (perhaps also a region of that name: offered after)
+    use(towns[0] || m[0], false);
+    const other = m.find(r => r !== (towns[0] || m[0]));
+    if (other) { box.insertAdjacentHTML("beforeend", ` · or <button type="button">${esc(lab(other))}</button>`); box.querySelector("button").addEventListener("click", () => use(other, false)); }
+    return;
+  }
+  if (m.length > 1) {
+    say(`Several places called ${esc(name.trim())}: ` + m.slice(0, 8).map((r, i) => `<button type="button" data-i="${i}">${esc(labc(r))}</button>`).join(""));
+    box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => use(m[+b.dataset.i], true)));
+    return;
+  }
+  const near = GEO[cc].filter(r => gnorm(r[0]).startsWith(gnorm(name))).slice(0, 6);
+  say(near.length ? `${esc(name.trim())} is not in the place list. Did you mean: ` + near.map((r, i) => `<button type="button" data-i="${i}">${esc(lab(r))}</button>`).join("")
+                  : `${esc(name.trim())} is not in the place list: enter the coordinates yourself.`);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const r = near[+b.dataset.i]; rec.place = r[0] + (sq ? "," + rest.join(",") : ""); use(r, true); }));
+}
+["place", "country"].forEach(id => $(id).addEventListener("change", () => setTimeout(geoLookup, 150)));
 ["place", "country"].forEach(id => {
   $(id).addEventListener("keydown", e => suggKeys(e));
   $(id).addEventListener("blur", () => setTimeout(hideSugg, 120));
@@ -589,7 +638,7 @@ function openDisplay(id) {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
   const d = displays.find(x => x.id === id); if (!d) return;
-  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false;
+  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = "";
   $("ftitle").textContent = `Display ${id}`; $("fid").textContent = d.updated ? "saved " + d.updated.slice(0, 16).replace("T", " ") : "";
   $("delbtn").hidden = !canWrite; $("delyes").hidden = true;
   fillForm(); renderList(); setStatus("");
@@ -597,7 +646,7 @@ function openDisplay(id) {
 function startNew() {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
-  rec = blank(); current = null; dirty = false;
+  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = "";
   $("ftitle").textContent = `New display ${nextId()}`; $("fid").textContent = ""; $("delbtn").hidden = true; $("delyes").hidden = true;
   fillForm(); renderList(); setStatus(""); $("date").focus();
 }
