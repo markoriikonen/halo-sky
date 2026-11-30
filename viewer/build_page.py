@@ -41,6 +41,13 @@ if dj.exists():
                 if f not in flags: flags.append(f)
         it["flags"] = flags[:3]
 t = t.replace("__NEWS__", json.dumps(news, ensure_ascii=False))
+# country borders as each country draws them (Natural Earth point-of-view versions), chosen by the visitor's time zone
+pov = here / "borders_pov"
+(out / "data" / "borders").mkdir(parents=True, exist_ok=True)
+for f in pov.glob("*.json"):
+    if f.name != "tz.json":
+        (out / "data" / "borders" / (f.stem + ".js")).write_text("window.FP_BORDERS_POV=" + f.read_text() + ";\n")
+t = t.replace("__TZPOV__", (pov / "tz.json").read_text())
 t = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + t + "\n</html>\n")
 (out / "index.html").write_text(t, encoding="utf-8")

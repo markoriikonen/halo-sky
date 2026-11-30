@@ -1660,13 +1660,28 @@ const sLab = () => { document.getElementById("sthrv").textContent = sThr + "%"; 
 });
 sLab();
 
-// ===================== Country borders (Natural Earth 1:50 million via world-atlas) =====================
+// ===================== Country borders (Natural Earth 1:50 million via world-atlas; point-of-view versions at about the same detail) =====================
 let COUNTRIES = new Map();
+// Borders are Natural Earth's de facto ones; a visitor whose time zone belongs to a country with a Natural Earth
+// point-of-view version sees that country's own borders instead (?pov=chn etc. to try one, ?pov=none for de facto)
+const TZ_POV = __TZPOV__;
+const POV = (() => {
+  const q = new URLSearchParams(location.search).get("pov");
+  if (q) return q === "none" ? null : q.toLowerCase();
+  try { return TZ_POV[Intl.DateTimeFormat().resolvedOptions().timeZone] || null; } catch (e) { return null; }
+})();
 async function bordersLoad() {
   try {
     await loadScript("data/borders.js");
     const T = window.FP_BORDERS; window.FP_BORDERS = null;
-    gBorders.datum(topojson.mesh(T, T.objects.countries, (a, b) => a !== b)).attr("d", path);
+    let lines = topojson.mesh(T, T.objects.countries, (a, b) => a !== b);
+    if (POV) try {
+      await loadScript(`data/borders/${POV}.js`);
+      const P = window.FP_BORDERS_POV; window.FP_BORDERS_POV = null;
+      const obj = Object.values(P.objects)[0];
+      lines = { type: "GeometryCollection", geometries: [topojson.mesh(P, obj, (a, b) => a !== b), ...(P.sea || [])] };
+    } catch (e) { /* no such version: keep the de facto borders */ }
+    gBorders.datum(lines).attr("d", path);
     d3.select("#iBorders").attr("d", gBorders.attr("d"));
     topojson.feature(T, T.objects.countries).features.forEach(f => COUNTRIES.set(f.properties.name.toLowerCase(), f));
   } catch (e) { document.getElementById("bdon").parentElement.hidden = true; }

@@ -89,3 +89,8 @@ The Log's records live only in the Claude artifact's database, so a copy is kept
 ## No outside services on page load
 
 China blocks Google services, so the site loads nothing from Google or other outside hosts: the fonts (IBM Plex Sans, IBM Plex Mono, Newsreader, from Fontsource, SIL Open Font License) and the map library (d3 7.8.5, topojson 3.0.2) are served from `assets/` on the site itself. The gram still calls Open-Meteo when a site is chosen. Keep it this way: no Google Fonts, Maps, Firebase, reCAPTCHA or Google sign-in (advice from Runnan Lin, whose icehalotracker.com runs smoothly in China).
+
+## Country borders by point of view
+
+The Displays map draws Natural Earth's de facto borders (`viewer/countries50.json`). Visitors whose time zone belongs to one of the 31 countries with a Natural Earth point-of-view version (China, India, Pakistan, Russia, Taiwan, the US and others) get that country's borders instead, from `viewer/borders_pov/<code>.json`; China's includes its South China Sea line. `viewer/borders_pov_build.py` remakes the files from Natural Earth downloads (instructions in the script); `tz.json` maps time zones to versions. Try one with `?pov=chn`, `?pov=ind`, or `?pov=none` for de facto. The Methods page explains it. Taiwan is not separate on this map in any view, because only land borders are drawn. Still open: how a display card from Taiwan should show its flag and name (Marko's decision when one arrives).
+
