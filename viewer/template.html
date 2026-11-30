@@ -251,14 +251,17 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .displegend { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 .displegend .k { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 100%; min-width: 0; }
 .displegend svg { overflow: visible; }
-.dcard { display: grid; gap: 10px; align-content: start; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; background: var(--panel); }
+.dcard { position: relative; display: grid; gap: 10px; align-content: start; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; background: var(--panel); }
 .dcard .dh { display: flex; gap: 12px; align-items: center; }
 .dcard .dh svg { flex: none; }
 .dcard .dt { display: grid; gap: 1px; min-width: 0; }
-.dcard .dname { font-weight: 600; font-size: 16px; }
-.dcard .dwho { font-weight: 600; font-size: 14px; }
+.dcard .dname { font-weight: 600; font-size: 16px; padding-right: 36px; }   /* clear of the close button; the lines below run under it */
+.dcard .dwho { font-size: 14px; display: flex; gap: 7px; align-items: baseline; }
+.dcard .dwho .nw { white-space: nowrap; }
+.dcard .dico { flex: none; width: 15px; color: var(--muted); position: relative; top: 2px; }
+.dcard .dico svg { width: 15px; height: 15px; display: block; }
 .dcard .dmeta { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
-.dcard .dx { margin-left: auto; align-self: start; font: 18px/1 var(--f-body); background: none; border: 1px solid var(--rule); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; color: var(--fg); }
+.dcard .dx { position: absolute; top: 12px; right: 12px; font: 18px/1 var(--f-body); background: none; border: 1px solid var(--rule); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; color: var(--fg); }
 .dfirst { font-size: 13px; display: grid; gap: 2px; }
 .dfirst .wf { color: #b8325a; font-weight: 600; } .dfirst .nf { color: #2f7d4f; font-weight: 600; }
 :root[data-theme="dark"] .dfirst .wf { color: #ee7b9c; } :root[data-theme="dark"] .dfirst .nf { color: #6cc28f; }
@@ -1679,6 +1682,15 @@ const D_TEXT = { "#ffa500": "#1c2329", "#cd9b9b": "#1c2329", "#4876ff": "#ffffff
 const D_MIXED = "#8d99a6";
 const D_TROPIC = 20, LIVE_DAYS = 30, LIVE_MIN = 20, PLACE_KM = 25, ADDED_N = 20;
 // a display's unit in the live and latest-additions views: an automatic camera's displays count as one
+// small line icons for the card's who and when (the flag already marks where)
+const ICO_WHO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 14.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/></svg>';
+const ICO_WHEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11.5" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke-linecap="round"/></svg>';
+// a display's dates, the end shortened to what differs: 2016-01-06–07, 2016-01-31–02-01
+const dRange = d => {
+  const a = d.date || "date unknown", b = d.enddate;
+  if (!b || b === a || !/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(b)) return b && b !== a ? `${a}–${b}` : a;
+  return `${a}–${a.slice(0, 7) === b.slice(0, 7) ? b.slice(8) : a.slice(0, 4) === b.slice(0, 4) ? b.slice(5) : b}`;
+};
 const dUnit = d => d.auto ? `cam:${(d.place || "").toLowerCase()}:${Math.round(+d.lat * 10)}:${Math.round(+d.lon * 10)}` : `id:${d.id}`;
 const C_ALIAS = { "us": "united states of america", "usa": "united states of america", "united states": "united states of america", "czech republic": "czechia", "uk": "united kingdom", "great britain": "united kingdom" };
 let DISP = null, DFORMS = {}, dispLoading = null, dispPicked = [], dispSel = [], dispLoc = null, dScope = "recent", dLatest = null, dLiveNote = "";
@@ -2123,8 +2135,8 @@ function dCard(d) {
   const thumbs = d.items.filter(it => it.thumb && it.card !== false).sort((a, b) => sc(b) - sc(a));
   el.innerHTML = `<div class="dh"><svg width="84" height="64" viewBox="-32 -32 84 64" aria-hidden="true">${hexSVG(d, 22, { big: true })}</svg>
       <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(d.country || "")}">` : ""}</div>
-        <div class="dwho">${dObs(d).length ? obsList(dObs(d)) : "<i>observer unknown</i>"}</div>
-        <div class="dwho">${esc(d.date || "date unknown")}${d.enddate && d.enddate !== d.date ? "–" + esc(d.enddate) : ""}${d.time ? " · " + esc(d.time) : ""}</div>
+        <div class="dwho"><span class="dico" title="Observer${dObs(d).length > 1 ? "s" : ""}">${ICO_WHO}</span><span>${dObs(d).length ? dObs(d).map(n => String(n).length <= 24 ? `<span class="nw">${obsH(n)}</span>` : obsH(n)).join(", ") : "<i>observer unknown</i>"}</span></div>
+        <div class="dwho"><span class="dico" title="Date">${ICO_WHEN}</span><span><span class="nw">${esc(dRange(d))}</span>${d.time ? ` · <span class="nw">${esc(d.time)}</span>` : ""}</span></div>
         <div class="dmeta">${hCount(d)} halos${d.auto ? ` · ${camIcon} automatic camera` : ""}${d.maxsim ? ` · at most ${esc(d.maxsim)} at the same time` : ""}${d._pos && d._pos.approx ? " · location: country only" : ""}</div></div>
       <button type="button" class="dx" aria-label="Close this card">×</button></div>` +
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : "no documentation shows it"}</div>`).join("")}</div>` : "") +
