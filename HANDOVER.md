@@ -94,3 +94,12 @@ China blocks Google services, so the site loads nothing from Google or other out
 
 The Displays map draws Natural Earth's de facto borders (`viewer/countries50.json`). Visitors whose time zone belongs to one of the 31 countries with a Natural Earth point-of-view version (China, India, Pakistan, Russia, Taiwan, the US and others) get that country's borders instead, from `viewer/borders_pov/<code>.json`; China's includes its South China Sea line. `viewer/borders_pov_build.py` remakes the files from Natural Earth downloads (instructions in the script); `tz.json` maps time zones to versions. Try one with `?pov=chn`, `?pov=ind`, or `?pov=none` for de facto. The Methods page explains it. Taiwan is not separate on this map in any view, because only land borders are drawn. Still open: how a display card from Taiwan should show its flag and name (Marko's decision when one arrives).
 
+## Where the crystals were, and more light sources (30 Nov 2026)
+
+Kept apart from the halo forms, so no form is duplicated: a halo is one code whatever the setting.
+- **Crystals in the air** (`cloud`): High, Mid, Low, Ice fog, Contrail, Thrown snow, Falling from trees.
+- **Crystals on a surface** (`surface`): Snow surface, Ice surface (azimuth-locked crystals; ordinary forms plus comments for now), Bare ground, Twigs, Windshield. Genuine surface-only halos go into the form list as their own group.
+- **`onsurface`**: when a display has both, the halos seen on the surface (set from the halo's menu in the Log; shown on the card as "(on the surface)").
+- **Light**: sun, moon, planet (`body`: Venus, Jupiter, Sirius…; colour #b39ddb), fireball (#3fb68b), artificial (`lightsub`: lamp | city). An upper fliphelion with city lights is the "town map in the sky" (the name Les Cowley's Atmospheric Optics used for the Kauttua case); the site name for it is still to be wired in with the nomenclature work.
+- The Atlas filters: Light source has Planet/star and Fireball; the Crystals row has Thrown snow, Falling from trees and On a surface.
+

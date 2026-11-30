@@ -59,6 +59,8 @@ textarea { resize: vertical; min-height: 54px; }
 .pastenote { font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent, #1f5f8b); border-radius: 4px; padding: 6px 8px; }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
 .seg button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 4px 10px; }
+.seg.sub, input.sub { margin-top: 6px; } .seg.sub button { font-size: 13px; padding: 3px 9px; }
+.b.surf { background: none; color: var(--muted); border: 1px solid var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--ice-soft); border-color: var(--ice); color: var(--ice-fg); font-weight: 600; }
 
 /* token fields */
@@ -158,10 +160,17 @@ textarea { resize: vertical; min-height: 54px; }
       </div>
       <div class="row">
         <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
-          <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="artificial">Artificial</button></div></div>
-        <div class="f"><span class="lab">Cloud</span><div class="seg" id="cloud">
-          <button type="button" data-v="High">High</button><button type="button" data-v="Mid">Mid</button><button type="button" data-v="Low">Low</button><button type="button" data-v="Ice fog">Ice fog</button><button type="button" data-v="Contrail">Contrail</button></div></div>
+          <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
+          <div class="seg sub" id="artsub" data-single hidden><button type="button" data-v="lamp">Lamp or spotlight</button><button type="button" data-v="city">City lights</button></div>
+          <input id="body" class="sub" placeholder="which: Venus, Jupiter, Sirius…" hidden></div>
         <div class="f"><span class="lab">Recorded by</span><label class="oncard"><input type="checkbox" id="auto"> Automatic camera</label></div>
+      </div>
+      <div class="row">
+        <div class="f"><span class="lab">Crystals in the air</span><div class="seg" id="cloud">
+          <button type="button" data-v="High">High</button><button type="button" data-v="Mid">Mid</button><button type="button" data-v="Low">Low</button><button type="button" data-v="Ice fog">Ice fog</button><button type="button" data-v="Contrail">Contrail</button><button type="button" data-v="Thrown snow">Thrown snow</button><button type="button" data-v="Falling from trees">Falling from trees</button></div></div>
+        <div class="f"><span class="lab">Crystals on a surface</span><div class="seg" id="surface">
+          <button type="button" data-v="Snow surface">Snow surface</button><button type="button" data-v="Ice surface">Ice surface</button><button type="button" data-v="Bare ground">Bare ground</button><button type="button" data-v="Twigs">Twigs</button><button type="button" data-v="Windshield">Windshield</button></div>
+          <span class="hint">With both rows ticked, click a halo to mark the ones seen on the surface.</span></div>
       </div>
       <div class="f"><label for="halo-in">Halo forms</label>
         <div class="tokens" id="halos"><input id="halo-in" placeholder="type a code or name, Enter to add; or paste a halo list"></div>
@@ -204,8 +213,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": 
 
 // ---------- state ----------
 let db = null, canWrite = true, displays = [], current = null, dirty = false;
-const blank = () => ({ id: null, date: "", enddate: "", time: "", place: "", country: "", lat: "", lon: "", light: "sun",
-  cloud: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false });
+const blank = () => ({ id: null, date: "", enddate: "", time: "", place: "", country: "", lat: "", lon: "", light: "sun", lightsub: "", body: "",
+  cloud: [], surface: [], onsurface: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false });
 const blankItem = () => ({ by: [], link: "", image: "", perm: "", shows: null, card: true, pop: false });   // shows null = all halos
 // earlier records kept documentation, links and image on the display itself: turn them into items
 function migrate(d) {
@@ -239,7 +248,7 @@ function hexInfo(r) {
   return { lit, com, marks, novel: r.novel.length > 0, nfc: r.nfc.length > 0, nfp: r.nfp.length > 0 };
 }
 const hollow = r => false;      // every display is filled with its light-source colour, description-only ones too
-const LIGHT_COL = { sun: "#ffa500", moon: "#cd9b9b", artificial: "#4876ff" };        // as on the displays map
+const LIGHT_COL = { sun: "#ffa500", moon: "#cd9b9b", planet: "#b39ddb", fireball: "#3fb68b", artificial: "#4876ff" };        // as on the displays map
 const LIGHT_TXT = { artificial: "#ffffff" };
 const haloCount = r => r.halos.filter(c => !r.doubtful.includes(c)).length;    // the number in the hexagon, as on the map
 function hexSVG(r, size = 64) {
@@ -283,6 +292,7 @@ function haloTokens() {
     t.tabIndex = 0; t.title = (FORM[c]?.n || "unknown code") + " · click for options";
     t.innerHTML = esc(c) + (rec.doubtful.includes(c) ? "?" : "") + (rec.novel.includes(c) ? '<span class="b nov">★</span>' : "") +
       (rec.nfc.includes(c) ? '<span class="b nf">1st</span>' : rec.nfp.includes(c) ? '<span class="b nfp">1st?</span>' : "") +
+      ((rec.onsurface || []).includes(c) ? '<span class="b surf" title="seen on the surface">surface</span>' : "") +
       `<button type="button" class="x" aria-label="Remove ${esc(c)}">×</button>`;
     t.querySelector(".x").addEventListener("click", e => { e.stopPropagation(); toggleHalo(c, false); });
     t.addEventListener("click", e => haloMenu(c, t));
@@ -294,11 +304,12 @@ function toggleHalo(c, on) {
   const has = rec.halos.includes(c);
   if (on === undefined) on = !has;
   if (on && !has) rec.halos.push(c);
-  if (!on && has) { rec.halos = rec.halos.filter(x => x !== c); for (const k of ["doubtful", "novel", "nfc", "nfp"]) rec[k] = rec[k].filter(x => x !== c);
+  if (!on && has) { rec.halos = rec.halos.filter(x => x !== c); for (const k of ["doubtful", "novel", "nfc", "nfp", "onsurface"]) rec[k] = (rec[k] || []).filter(x => x !== c);
     rec.items.forEach(it => { if (it.shows) it.shows = it.shows.filter(x => x !== c); }); }
   changed(); haloTokens(); syncPicker(); renderPreview(); renderItems();
 }
 function flag(key, c) {
+  rec[key] = rec[key] || [];
   const on = !rec[key].includes(c);
   rec[key] = on ? [...rec[key], c] : rec[key].filter(x => x !== c);
   if (on && key === "nfc") rec.nfp = rec.nfp.filter(x => x !== c);
@@ -312,7 +323,8 @@ function haloMenu(c, anchor) {
   const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu");
   const item = (key, label) => `<button type="button" role="menuitemcheckbox" data-k="${key}" aria-checked="${rec[key].includes(c)}"><span class="chk">${rec[key].includes(c) ? "✓" : ""}</span>${label}</button>`;
   m.innerHTML = `<div class="ttl">${esc(c)} · ${esc(FORM[c]?.n || "not in the list")}</div>` + item("doubtful", "Uncertain") + item("novel", "World first") +
-    item("nfc", "National first, confirmed") + item("nfp", "National first, possible") + `<button type="button" data-k="rm"><span class="chk">×</span>Remove</button>`;
+    item("nfc", "National first, confirmed") + item("nfp", "National first, possible") +
+    (rec.cloud.length && rec.surface.length ? item("onsurface", "Seen on the surface") : "") + `<button type="button" data-k="rm"><span class="chk">×</span>Remove</button>`;
   m.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; closeMenu(); b.dataset.k === "rm" ? toggleHalo(c, false) : flag(b.dataset.k, c); });
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect();
@@ -424,7 +436,7 @@ $("country").addEventListener("input", e => {
 });
 
 // plain fields
-const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "maxsim", "more", "notes"];
+const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "body", "maxsim", "more", "notes"];
 PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; changed(); if (id === "lat") renderPreview(); }));
 $("lat").addEventListener("paste", e => {
   const t = (e.clipboardData || window.clipboardData).getData("text");
@@ -434,18 +446,22 @@ $("lat").addEventListener("paste", e => {
 document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (seg.closest(".item")) return;
-  const key = { light: "light", cloud: "cloud" }[seg.id];
+  const key = { light: "light", cloud: "cloud", surface: "surface", artsub: "lightsub" }[seg.id];
   if (seg.hasAttribute("data-single")) {
     rec[key] = rec[key] === b.dataset.v ? "" : b.dataset.v;
-    if (key === "light" && rec.light === "artificial") rec.cloud = ["Ice fog"];
+    if (key === "light") { rec.lightsub = ""; if (rec.light !== "planet") rec.body = ""; }
+    if (key === "light" && rec.light === "artificial" && !rec.cloud.length && !rec.surface.length) rec.cloud = ["Ice fog"];
   } else rec[key] = rec[key].includes(b.dataset.v) ? rec[key].filter(x => x !== b.dataset.v) : [...rec[key], b.dataset.v];
+  if (!(rec.cloud.length && rec.surface.length)) rec.onsurface = [];     // the per-halo mark only means something when both rows are ticked
+  haloTokens();
   segs(); changed(); renderPreview();
 }));
 $("auto").addEventListener("change", e => { rec.auto = e.target.checked; changed(); renderPreview(); });
 function segs() {
   $("auto").checked = !!rec.auto;
-  document.querySelectorAll("#light, #cloud").forEach(seg => {
-    const key = { light: "light", cloud: "cloud" }[seg.id];
+  $("artsub").hidden = rec.light !== "artificial"; $("body").hidden = rec.light !== "planet";
+  document.querySelectorAll("#light, #cloud, #surface, #artsub").forEach(seg => {
+    const key = { light: "light", cloud: "cloud", surface: "surface", artsub: "lightsub" }[seg.id];
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", seg.hasAttribute("data-single") ? rec[key] === b.dataset.v : rec[key].includes(b.dataset.v)));
   });
 }
