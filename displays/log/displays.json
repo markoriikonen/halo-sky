@@ -2282,7 +2282,7 @@
      ],
      "card": true,
      "image": "20261127-28_Jukka_Leskela_Vantaa.jpg",
-     "link": "",
+     "link": "https://www.taivaanvahti.fi/observations/show/149888",
      "perm": "asked",
      "pop": true,
      "shows": null,
@@ -2306,8 +2306,9 @@
    "place": "Vantaa",
    "surface": [],
    "time": "",
-   "updated": "2026-12-01T03:57:15.165Z",
-   "_version": 5
+   "updated": "2026-12-01T04:46:50.133Z",
+   "_version": 6,
+   "_updatedAt": "2026-12-01T04:46:51.009464Z"
   }
  ]
 }
