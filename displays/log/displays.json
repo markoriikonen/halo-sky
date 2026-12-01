@@ -2297,7 +2297,7 @@
    "more": "Taivaanvahti: ice fog halos on the night of 27/28 Nov 2026 in southern Finland https://www.taivaanvahti.fi/observations/browse/onlyPics/6842050/observation_id/desc/0/20",
    "nfc": [],
    "nfp": [],
-   "notes": "",
+   "notes": "Simulation for +38° (Leskelä's display).",
    "novel": [],
    "observers": [
     "Jukka Leskelä"
@@ -2306,9 +2306,9 @@
    "place": "Vantaa",
    "surface": [],
    "time": "",
-   "updated": "2026-12-01T04:46:50.133Z",
-   "_version": 6,
-   "_updatedAt": "2026-12-01T04:46:51.009464Z"
+   "updated": "2026-12-01T04:55:15.041Z",
+   "_version": 7,
+   "_updatedAt": "2026-12-01T04:55:15.915628Z"
   }
  ]
 }
