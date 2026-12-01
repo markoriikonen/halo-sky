@@ -1599,6 +1599,8 @@ document.getElementById("yclose").addEventListener("click", closeYears);
 document.getElementById("ymodal").addEventListener("click", e => { if (e.target.id === "ymodal") closeYears(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeYears(); });
 document.getElementById("cards").addEventListener("click", e => {
+  const nl = e.target.closest("a[data-news]");
+  if (nl) { e.preventDefault(); window.openNews?.(+nl.dataset.news); return; }
   const svgEl = e.target.closest("svg.yc"); if (!svgEl) return;
   const card = svgEl.closest(".card"), name = card && card.dataset.site;
   const s = name && SITES.find(x => x.n === name); if (s) openYears(s);
@@ -1733,10 +1735,12 @@ const NEWS_POS = "top";
   box.innerHTML = flagOf(n) + `<div class="ntext"><span class="nlabel">News</span>${e(fmt(n.date))} · <span class="ntitle">${e(n.title)}</span> ${e(plain(n.text))}</div>` +
     (n.photos?.length ? `<div class="nthumbs">${n.photos.filter(ph => ph.strip !== false).slice(0, 3).map(ph => `<img src="data/news/${e(ph.file)}" alt="" loading="lazy">`).join("")}</div>` : "");
   box.hidden = false;
-  dlg.innerHTML = `<button type="button" class="nclose" aria-label="Close">×</button>` + NEWS.map(it => `<article>
+  dlg.innerHTML = `<button type="button" class="nclose" aria-label="Close">×</button>` + NEWS.map((it, i) => `<article id="news-${i}">
     <div class="nhead">${flagOf(it)}<div><div class="ndate">${e(fmt(it.date))}</div><h3>${e(it.title)}</h3></div></div><p>${linked(it.text)}</p>${(it.displays || []).length ? `<p><button type="button" class="ngo" data-ids="${e(it.displays.join(","))}">${it.displays.length > 1 ? `Open the ${it.displays.length} display cards` : "Open the display card"}</button></p>` : ""}
     ${it.photos?.length ? `<div class="nphotos">${it.photos.slice(0, 3).map(ph => `<figure><img src="data/news/${e(ph.file)}" alt="${e(ph.alt || "")}" loading="lazy">${ph.credit ? `<figcaption>${e(ph.credit)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}</article>`).join("");
   const open = () => dlg.showModal();
+  // a display card's "In the news" link opens the news at that item
+  window.openNews = i => { dlg.showModal(); const a = document.getElementById(`news-${i}`); if (a) setTimeout(() => { dlg.scrollTop = a.offsetTop - 12; }, 30); };
   box.addEventListener("click", open);
   box.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
   dlg.querySelector(".nclose").addEventListener("click", () => dlg.close());
@@ -2164,6 +2168,8 @@ function dCard(d) {
     // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
     `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
       : `<span style="white-space:nowrap">source ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
+    // news items that list this display (news.json "displays"), linked back from the card
+    (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs">In the news: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(n.title)}</a>` : "").filter(Boolean).join(" · ")}</div>` : "") +
     ((d.more || []).length ? `<div class="ddocs">More from this ${d.light === "sun" ? "day" : "night"}: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
     `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? "No gram: the model data starts in 2017." : d._pos && d._pos.approx ? "No gram: the exact place is not known." : "")}</div>` +
     (d.notes ? noteHTML(d.notes) : "") +
