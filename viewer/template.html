@@ -1693,7 +1693,7 @@ const D_CLASSES = ["plate", "random", "column", "Parry", "Tricker", "Lowitz"];  
 const D_LIGHT = { sun: "#ffa500", moon: "#cd9b9b", planet: "#b39ddb", fireball: "#3fb68b", artificial: "#4876ff" };
 const D_LIGHTNAME = { sun: "sun", moon: "moon", planet: "planet/star", fireball: "fireball", artificial: "artificial light" };
 // light source as written on a card: "artificial light · city lights", "planet/star · Jupiter"
-const dLightText = d => (D_LIGHTNAME[d.light] || d.light) + (d.light === "artificial" && d.lightsub === "city" ? " · city lights" : d.light === "artificial" && d.lightsub === "lamp" ? " · lamp" : "") + (d.light === "planet" && d.body ? " · " + d.body : "");
+const dLightText = d => (D_LIGHTNAME[d.light] || d.light) + (d.light === "artificial" && d.lightsub === "city" ? " · city lights" : "") + (d.light === "planet" && d.body ? " · " + d.body : "");
 // where the crystals were: in the air (cloud types, thrown snow, falling from trees) and on surfaces
 const dPlaces = d => [...(d.cloud || []), ...(d.surface || []).map(s => "on " + s.toLowerCase())];
 const D_TEXT = { "#ffa500": "#1c2329", "#cd9b9b": "#1c2329", "#b39ddb": "#1c2329", "#3fb68b": "#1c2329", "#4876ff": "#ffffff", "#8d99a6": "#1c2329" };
@@ -1982,10 +1982,10 @@ function dispTrinity(d) {
   const pby = pic ? pic.by || [] : [], credit = !pby.length ? "<i>unknown</i>" : pby.length <= 2 ? joinNames(pby) : `${obsH(pby[0])} and ${pby.length - 1} others`;
   // no credit when everyone behind the display took the picture: a lone observer, or one team for all the items
   const everyone = new Set(d.items.flatMap(it => it.by && it.by.length ? it.by : ["unknown"]));
-  const sameCrew = pby.length > 0 && everyone.size === new Set(pby).size && pby.every(n => everyone.has(n));
+  const sameCrew = !pic?.sim && pby.length > 0 && everyone.size === new Set(pby).size && pby.every(n => everyone.has(n));
   const when = d.date ? esc(d.date) + (d.enddate && d.enddate !== d.date ? " – " + esc(d.enddate) : "") : "<i>date unknown</i>";
   // the picture carries its own credit, set upright beside it; with firsts the observers are named there, so the third line goes
-  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" alt="">${sameCrew ? "" : `<span class="vcred">${credit}</span>`}</div>` : "") +
+  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" alt="">${sameCrew ? "" : `<span class="vcred">${pic.sim ? "Simulation" : credit}</span>`}</div>` : "") +
     `<div class="tri">${esc(dName(d))}${d._pos.approx ? " (country only)" : ""}</div>` +
     `<div class="tri">${when}</div>` +
     (hasFirsts ? "" : `<div class="tri">${first ? obsH(first) : "<i>observer unknown</i>"}${others ? ` <span class="more">and ${others} other${others === 1 ? "" : "s"}</span>` : ""}</div>`) +
@@ -2164,10 +2164,10 @@ function dCard(d) {
     // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
     `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
       : `<span style="white-space:nowrap">source ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
-    ((d.more || []).length ? `<div class="ddocs">More from this day: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
+    ((d.more || []).length ? `<div class="ddocs">More from this ${d.light === "sun" ? "day" : "night"}: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
     `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? "No gram: the model data starts in 2017." : d._pos && d._pos.approx ? "No gram: the exact place is not known." : "")}</div>` +
     (d.notes ? noteHTML(d.notes) : "") +
-    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc("Picture by " + it.by.join(", "))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
+    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? "Simulation of the display" : "Picture by " + it.by.join(", "))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? "Simulation" : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== d.id); dispCards(); dispList(); });
   wireNote(el);
   return el;

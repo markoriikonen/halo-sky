@@ -71,13 +71,13 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
             else:
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
-                      "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop"))})
+                      "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
     keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created"]
     rec = {k: d.get(k) for k in keep}
     # where the crystals were and what the light was, beyond sky/cloud and sun/moon/artificial (added 30 Nov 2026)
     rec["surface"] = d.get("surface") or []
     rec["onsurface"] = d.get("onsurface") or []                 # halos seen on the surface when a display has both
-    rec["lightsub"] = d.get("lightsub") or ""                   # artificial: lamp | city
+    rec["lightsub"] = d.get("lightsub") if d.get("lightsub") == "city" else ""   # artificial: "city" for city lights, otherwise nothing
     rec["body"] = (d.get("body") or "").strip() if d.get("light") == "planet" else ""
     # "More from this day": one link per line, the rest of the line is its label
     rec["more"] = []

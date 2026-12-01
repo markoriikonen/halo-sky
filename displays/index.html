@@ -165,7 +165,7 @@ textarea { resize: vertical; min-height: 54px; }
       <div class="row">
         <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
           <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
-          <div class="seg sub" id="artsub" data-single hidden><button type="button" data-v="lamp">Lamp or spotlight</button><button type="button" data-v="city">City lights</button></div>
+          <div class="seg sub" id="artsub" data-single hidden><button type="button" data-v="city">City lights</button></div>
           <input id="body" class="sub" placeholder="which: Venus, Jupiter, Sirius…" hidden></div>
         <div class="f"><span class="lab">Recorded by</span><label class="oncard"><input type="checkbox" id="auto"> Automatic camera</label></div>
       </div>
@@ -187,7 +187,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div id="items" class="items"></div>
         <div><button class="btn" id="additem" type="button">Add documentation</button></div>
         <span class="hint">One item per photo, video or written report. Credit for a world first or national first goes to the observers of the items that show it.</span></div>
-      <div class="f"><label for="more">More from this day</label><textarea id="more" rows="2" placeholder="one link per line, with a short label: Taivaanvahti: ice fog halos in southern Finland https://…"></textarea><span class="hint">Other material from the same day or display: a collection of observations, a forum thread, a blog post. Shown on the card as links under the source; not credited as documentation of this display.</span></div>
+      <div class="f"><label for="more">More from this day or night</label><textarea id="more" rows="2" placeholder="one link per line, with a short label: Taivaanvahti: ice fog halos in southern Finland https://…"></textarea><span class="hint">Other material from the same day or display: a collection of observations, a forum thread, a blog post. Shown on the card as links under the source; not credited as documentation of this display.</span></div>
       <div class="f"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
     </form></div>
     <div class="bar">
@@ -528,6 +528,7 @@ function renderItems() {
       <div class="f"><span class="lab">Observer</span><div class="tokens">${it.by.map((b, j) => `<span class="tok">${obsHTML(b)}<button type="button" class="x" data-rmby="${j}" aria-label="Remove ${esc(b)}">×</button></span>`).join("")}<input placeholder="name, Enter to add" data-k="by" aria-label="Item ${i + 1} observer"></div><div class="sugg" hidden></div></div>
       <div class="row"><div class="f"><span class="lab">Link</span><input data-k="link" value="${esc(it.link)}" placeholder="address of the video, photo or report" aria-label="Item ${i + 1} link"></div>
         <div class="f"><span class="lab">Image</span><div class="imgpick"><input data-k="image" value="${esc(it.image)}" placeholder="image address or file name" aria-label="Item ${i + 1} image"><button class="btn" type="button" data-a="pick" title="Pick the picture from your folder: only its file name is kept">Choose…</button><input type="file" accept="image/*" data-k="file" hidden></div><img class="ipv" alt="" hidden></div></div>
+      <div class="top"><label class="oncard" title="The picture is a simulation of the display, not the observer's photo: it is captioned Simulation"><input type="checkbox" ${it.sim ? "checked" : ""} data-k="sim">Picture is a simulation</label></div>
       <div class="top"><span class="lab">Image permission</span><div class="seg" data-single>${["yes", "asked", "no"].map(v => `<button type="button" data-p="${v}" aria-pressed="${it.perm === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</div></div>
       <div class="f"><span class="lab">Shows</span><div class="shows"><button type="button" class="chip" data-all aria-pressed="${showsAll}"><span>All halos</span></button>${rec.halos.map(c =>
         `<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${itemShows(it, c)}" title="${esc(FORM[c]?.n || "")}"><code>${esc(c)}</code></button>`).join("") || '<span class="hint">add the display\'s halos first</span>'}</div></div>`;
@@ -550,6 +551,7 @@ function renderItems() {
       const pv = el.querySelector(".ipv"); pv.src = URL.createObjectURL(f); pv.hidden = false;
     });
     el.querySelector("input[data-k=card]").addEventListener("change", e => { it.card = e.target.checked; changed(); });
+    el.querySelector("input[data-k=sim]").addEventListener("change", e => { it.sim = e.target.checked; changed(); });
     el.querySelector("input[data-k=pop]").addEventListener("change", e => { it.pop = e.target.checked; changed(); renderItems(); });
     const byIn = el.querySelector("input[data-k=by]"), sg = el.querySelector(".sugg");
     const addBy = name => { name.split(/[,;]/).map(s => s.trim()).filter(Boolean).forEach(n => { if (!it.by.includes(n)) it.by.push(n); }); changed(); renderItems(); renderPreview();
