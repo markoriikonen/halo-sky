@@ -696,6 +696,13 @@ function validate() {
 }
 $("savebtn").addEventListener("click", async () => {
   if (!db) { setStatus("The log is not connected, so nothing can be saved here.", true); return; }
+  // a name typed in an item's observer box but not yet confirmed with Enter is taken along
+  document.querySelectorAll("#items .item").forEach((el, i) => {
+    const inp = el.querySelector("input[data-k=by]"), it = rec.items[i];
+    if (!inp || !it || !inp.value.trim()) return;
+    inp.value.split(/[,;]/).map(s => s.trim()).filter(Boolean).forEach(nm => { if (!it.by.includes(nm)) it.by.push(nm); });
+    inp.value = "";
+  });
   const p = validate(); if (p.length) { setStatus("Still needed: " + p.join(", ") + ".", true); return; }
   const id = current || nextId();
   rec.items.forEach(it => { if (it.shows && rec.halos.every(c => it.shows.includes(c))) it.shows = null; });
