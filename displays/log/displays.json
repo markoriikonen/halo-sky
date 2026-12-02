@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-01",
+ "exported": "2026-12-02",
  "count": 35,
  "records": [
   {
@@ -2029,6 +2029,17 @@
      "perm": "no",
      "pop": false,
      "shows": null
+    },
+    {
+     "by": [
+      "María Muñoz"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2127746079835684959",
+     "perm": "asked",
+     "pop": false,
+     "shows": null
     }
    ],
    "lat": 10.0725002,
@@ -2039,17 +2050,21 @@
     "ZDU"
    ],
    "nfp": [],
-   "notes": "Sun elevation 22° at 0822. The stitch made by Runnan Lin from the video.",
+   "notes": "Sun elevation 22° at 0822. The stitch is made by Runnan Lin from the video. Although not as lengthy (like due to lower image quality), zenith arc extension is also visible in image by María Muñoz, likewise in Bachaquero. ",
    "novel": [],
    "observers": [
-    "Fraymar Caroly Carrasco Sánchez"
+    "Fraymar Caroly Carrasco Sánchez",
+    "María Muñoz"
    ],
    "place": "Bachaquero",
    "time": "08:22",
-   "updated": "2026-11-30T02:20:33.597Z",
+   "updated": "2026-12-02T15:26:35.071Z",
    "more": "",
-   "_version": 6,
-   "_updatedAt": "2026-11-30T02:20:33.805522Z"
+   "lightsub": "",
+   "surface": [],
+   "onsurface": [],
+   "body": "",
+   "_version": 9
   },
   {
    "auto": false,
