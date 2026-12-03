@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-02",
+ "exported": "2026-12-03",
  "count": 35,
  "records": [
   {
@@ -596,6 +596,7 @@
   },
   {
    "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
@@ -642,7 +643,7 @@
     },
     {
      "by": [
-      "unknown"
+      "Yoselys Oviedo"
      ],
      "card": true,
      "image": "20260916_Carora_Venezuela_1.jpg",
@@ -661,7 +662,7 @@
     },
     {
      "by": [
-      "juliomedicinas"
+      "Julio Pérez"
      ],
      "card": true,
      "image": "20260916_Carora_Venezuela_10.png",
@@ -674,21 +675,26 @@
    ],
    "lat": 10.18143,
    "light": "sun",
+   "lightsub": "",
    "lon": -70.07376,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
-   "notes": "A suggestion of lower deepcave Parry in videos of juliomedicinas and enriquegomezradio.",
+   "notes": "A suggestion of lower deepcave Parry in videos of Julio Pérez and enriquegomezradio.",
    "novel": [],
    "observers": [
     "unknown",
-    "juliomedicinas"
+    "Yoselys Oviedo",
+    "Julio Pérez"
    ],
+   "onsurface": [],
    "place": "Carora",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-23T14:17:08.138Z",
-   "_version": 9,
-   "_updatedAt": "2026-11-23T14:17:08.703565Z"
+   "updated": "2026-12-03T08:50:10.933Z",
+   "_version": 14,
+   "_updatedAt": "2026-12-03T08:50:09.30934Z"
   },
   {
    "cloud": [
@@ -1990,6 +1996,7 @@
   },
   {
    "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
@@ -2035,36 +2042,36 @@
       "María Muñoz"
      ],
      "card": true,
-     "image": "",
+     "image": "20261120_Maria_munoz.jpg",
      "link": "https://x.com/brossamadoz/status/2127746079835684959",
-     "perm": "asked",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
    ],
    "lat": 10.0725002,
    "light": "sun",
+   "lightsub": "",
    "lon": -71.3140717,
    "maxsim": "",
+   "more": "",
    "nfc": [
     "ZDU"
    ],
    "nfp": [],
-   "notes": "Sun elevation 22° at 0822. The stitch is made by Runnan Lin from the video. Although not as lengthy (like due to lower image quality), zenith arc extension is also visible in image by María Muñoz, likewise in Bachaquero. ",
+   "notes": "Sun elevation 22° at 0822. The stitch is made by Runnan Lin from the video. Although not as lengthy (likely due to lower image quality), zenith arc extension is also visible in the image by María Muñoz, likewise in Bachaquero. ",
    "novel": [],
    "observers": [
     "Fraymar Caroly Carrasco Sánchez",
     "María Muñoz"
    ],
-   "place": "Bachaquero",
-   "time": "08:22",
-   "updated": "2026-12-02T15:26:35.071Z",
-   "more": "",
-   "lightsub": "",
-   "surface": [],
    "onsurface": [],
-   "body": "",
-   "_version": 9
+   "place": "Bachaquero",
+   "surface": [],
+   "time": "08:22",
+   "updated": "2026-12-03T08:48:38.439Z",
+   "_version": 13,
+   "_updatedAt": "2026-12-03T08:53:35.392573Z"
   },
   {
    "auto": false,
