@@ -259,6 +259,12 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .dcard .dico { flex: none; width: 15px; color: var(--muted); position: relative; top: 2px; }
 .dcard .dico svg { width: 15px; height: 15px; display: block; }
 .dcard .dmeta { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
+.dcard .dlight { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 24px; }
+.dcard .dsym { display: inline-flex; color: var(--muted); border-radius: 4px; cursor: default; outline-offset: 2px; }
+.dcard .dsym svg { width: 22px; height: 22px; display: block; }
+.dcard .dsymlab { font-size: 13px; color: var(--muted); }
+.dseg .bsym { display: inline-block; vertical-align: -3px; margin-right: 5px; }
+.dseg .bsym svg { width: 15px; height: 15px; display: block; }
 .dcard .dx { position: absolute; top: 12px; right: 12px; font: 18px/1 var(--f-body); background: none; border: 1px solid var(--rule); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; color: var(--fg); }
 .dfirst { font-size: 13px; display: grid; gap: 2px; }
 .dfirst .wf { color: #b8325a; font-weight: 600; } .dfirst .nf { color: #2f7d4f; font-weight: 600; }
@@ -1693,11 +1699,6 @@ document.getElementById("bdon").addEventListener("change", e => gBorders.attr("h
 // ===================== Displays mode: photographed halo displays from the Halo Display Log =====================
 const D_CLASSES = ["plate", "random", "column", "Parry", "Tricker", "Lowitz"];      // hexagon sides clockwise from the top: the two with horizontal faces top and bottom
 const D_LIGHT = { sun: "#ffa500", moon: "#cd9b9b", planet: "#b39ddb", fireball: "#3fb68b", artificial: "#4876ff" };
-const D_LIGHTNAME = { sun: "sun", moon: "moon", planet: "planet/star", fireball: "fireball", artificial: "artificial light" };
-// light source as written on a card: "artificial light · city lights", "planet/star · Jupiter"
-const dLightText = d => (D_LIGHTNAME[d.light] || d.light) + (d.light === "artificial" && d.lightsub === "city" ? " · city lights" : "") + (d.light === "planet" && d.body ? " · " + d.body : "");
-// where the crystals were: in the air (cloud types, thrown snow, falling from trees) and on surfaces
-const dPlaces = d => [...(d.cloud || []), ...(d.surface || []).map(s => "on " + s.toLowerCase())];
 const D_TEXT = { "#ffa500": "#1c2329", "#cd9b9b": "#1c2329", "#b39ddb": "#1c2329", "#3fb68b": "#1c2329", "#4876ff": "#ffffff", "#8d99a6": "#1c2329" };
 const D_MIXED = "#8d99a6";
 const D_TROPIC = 20, LIVE_DAYS = 30, LIVE_MIN = 20, PLACE_KM = 25, ADDED_N = 20;
@@ -1705,6 +1706,76 @@ const D_TROPIC = 20, LIVE_DAYS = 30, LIVE_MIN = 20, PLACE_KM = 25, ADDED_N = 20;
 // small line icons for the card's who and when (the flag already marks where)
 const ICO_WHO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 14.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/></svg>';
 const ICO_WHEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11.5" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke-linecap="round"/></svg>';
+// symbols for the light source and for where the crystals were: on the cards (name on hover or tap) and on the filter buttons
+const D_SYM = (() => {
+  const S = b => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  const f2 = v => v.toFixed(2);
+  const rays = (cx, cy, r1, r2) => Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<path d="M${f2(cx + r1 * Math.cos(a))} ${f2(cy + r1 * Math.sin(a))}L${f2(cx + r2 * Math.cos(a))} ${f2(cy + r2 * Math.sin(a))}"/>`; }).join("");
+  // a hexagonal plate with flat top and bottom, so it can sit on a line; rot in degrees
+  const hx = (cx, cy, r, rot = 0, sw = 1.1) => `<path transform="rotate(${rot} ${cx} ${cy})" stroke-width="${sw}" d="M${Array.from({ length: 6 }, (_, i) => `${f2(cx + r * Math.cos(i * Math.PI / 3))} ${f2(cy + r * Math.sin(i * Math.PI / 3))}`).join("L")}Z"/>`;
+  // cloud cells seen from below: half-circles hanging down, touching at their ends; lower cloud, bigger cells
+  const cup = (x0, w, y) => `M${f2(x0)} ${y}a${f2(w / 2)} ${f2(w / 2)} 0 0 0 ${f2(w)} 0`;
+  const cups = (x0, w, y, n) => Array.from({ length: n }, (_, i) => cup(x0 + i * w, w, y)).join(" ");
+  // an airplane seen from above, pointing along +x: rounded nose, swept wings, tailplane
+  const plane = `<path fill="currentColor" stroke="none" d="M-4.4 -.65H3.9A.65.65 0 0 1 3.9 .65H-4.4ZM1.3 -.5-1.6-6.4H-2.9L-.9-.5ZM1.3 .5-1.6 6.4H-2.9L-.9 .5ZM-3.1 -.5-4.3-2.6H-5.1L-4.3 -.5ZM-3.1 .5-4.3 2.6H-5.1L-4.3 .5Z"/>`;
+  const iceSurface = S(`<path d="M1.2 13.4h13.6"/>${hx(5, 11.5, 2.2)}${hx(11.2, 11.95, 1.7)}`);
+  return {
+    // light sources (drawn in the map's light colours)
+    sun: S(`<circle cx="8" cy="8" r="3" fill="currentColor"/>${rays(8, 8, 5, 7.2)}`),
+    moon: S(`<path d="M10.2 1.9a6.3 6.3 0 1 0 4 10.4A5.2 5.2 0 0 1 10.2 1.9z" fill="currentColor"/>`),
+    planet: S(`<path d="M8 1.2 9.4 6.6 14.8 8 9.4 9.4 8 14.8 6.6 9.4 1.2 8 6.6 6.6Z" fill="currentColor" stroke-width="1"/>`),
+    fireball: S(`<circle cx="11.3" cy="4.7" r="2.6" fill="currentColor"/><path d="M9.2 7.6 2 14.5M8.2 5.9 3.6 10.3M10.9 8.4 7.4 12" stroke-width="1.3"/>`),
+    artificial: S(`<path d="M5.7 10.6C4.1 9.5 3.2 7.9 3.2 6.2a4.8 4.8 0 0 1 9.6 0c0 1.7-.9 3.3-2.5 4.4v1.2H5.7z" fill="currentColor" fill-opacity=".35"/><path d="M6.5 7.2 7.3 9.6 8 7.6 8.7 9.6 9.5 7.2" stroke-width="1"/><path d="M5.9 13.4h4.2M6.7 15h2.6"/>`),
+    city: S(`<path d="M1.2 14.8h13.6"/><path d="M2.2 14.8V8.5h3v6.3M5.2 14.8V4.2h4v10.6M9.2 14.8V7h4.6v7.8"/><path d="M6.6 6.2h1.2M6.6 8.6h1.2M6.6 11h1.2M10.8 9.2h1.4M10.8 11.6h1.4M3.2 10.6h1" stroke-width="1.2"/>`),
+    // crystals in the air (no ground line: that is kept for the surfaces)
+    High: S(`<path d="M1.8 9.6c2.8-.2 5.4-1.3 8-3.8M4.4 12.4c3-.3 6-1.5 9.4-4.4"/><path d="M9.8 5.8l1.1.9M13.8 8l1.1.8" stroke-width="1.1"/>`),
+    Mid: S(`<path d="${cups(1, 14 / 3, 6.8, 3)}"/>`),
+    "Punch hole cloud": S(`<path d="${cup(1, 14 / 3, 6.8)} ${cup(1 + 28 / 3, 14 / 3, 6.8)}"/>`),
+    Low: S(`<path d="${cups(1, 7, 5.6, 2)}"/>`),
+    "Ice fog": S(hx(4.9, 5.4, 2.4, 10) + hx(11.2, 7.6, 2.4, -14) + hx(6.4, 12, 2.1, 22)),
+    Contrail: S(`<g transform="translate(10.4 5.6) rotate(-45) scale(.86)">${plane}<path d="M-6.4 0H-26" stroke-width="1.7"/></g>`),
+    "Thrown snow": S(`<g transform="translate(10.4 8.4) rotate(35) scale(.72)"><path d="M-1.6 -7H1.6M0 -7V1.5" stroke-width="1.8"/><path d="M-2.6 1.5H2.6L3.2 7.2H-3.2Z" fill="currentColor" fill-opacity=".25" stroke-width="1.7"/></g>${hx(2.6, 6.8, 1.3, 15, 1)}${hx(4.4, 3, 1.3, -10, 1)}${hx(7.9, 1.9, 1.1, 20, 1)}`),
+    "Falling from trees": S(`<path d="M5 1.6 1.4 9.8h7.2zM5 9.8v4.8"/>${hx(11.4, 3.8, 1.4, 12, 1)}${hx(13.6, 8.2, 1.4, -18, 1)}${hx(11.2, 12.4, 1.4, 25, 1)}`),
+    // crystals on a surface: a ground line with hexagonal plates
+    "Snow surface": S(`<path d="M1.2 12.6c2.2-1.4 4.2-1.4 6.6 0s4.6 1.4 7 0"/>${hx(4.6, 9.75, 2)}${hx(11.3, 12.15, 1.4)}`),
+    "Ice surface": iceSurface,
+    "Bare ground": S(`<path d="M1.2 14h13.6"/><path d="M3 14l1.5-2.6M7 14l1.5-2.6M11 14l1.5-2.6" stroke-width="1.1"/>${hx(4.8, 9.9, 1.4, 0, 1)}${hx(8.8, 9.9, 1.4, 0, 1)}${hx(12.8, 9.9, 1.4, 0, 1)}`),
+    Twigs: S(`<path d="M1.8 14.8 11.8 4.8M6 10.6 3.6 8.2M9 7.6 11.4 10M10.4 6.2 9 3.8"/>${hx(13, 3.6, 1.3, 0, 1)}${hx(2.7, 7.3, 1.3, 15, 1)}${hx(12.3, 10.9, 1.3, -10, 1)}${hx(8.3, 2.5, 1.3, 20, 1)}`),
+    Windshield: S(`<path d="M.6 4.2H4.4L8.4 8.4 13.8 9Q15.2 9.2 15.2 10.6V12.2H13.2M7.2 12.2H.6"/><circle cx="10.2" cy="12.2" r="2" stroke-width="1.3"/>${hx(6.58, 4.92, 1.25, 46, 1)}${hx(8.02, 6.75, 1, 46, 1)}`),
+    Surface: iceSurface,                        // the filter's "On a surface" button
+    crystal: S(`<path d="M8 1.6 13.5 4.8v6.4L8 14.4 2.5 11.2V4.8Z"/>`)   // for a crystal place without a symbol of its own
+  };
+})();
+const D_SYMNAME = { sun: "Sun", moon: "Moon", planet: "Planet/star", fireball: "Fireball", artificial: "Artificial light",
+  High: "High cloud", Mid: "Mid cloud", Low: "Low cloud", "Falling from trees": "Crystals falling from trees",
+  "Snow surface": "On a snow surface", "Ice surface": "On an ice surface", "Bare ground": "On bare ground", Twigs: "On twigs", Windshield: "On a windshield" };
+// the card's symbol line: light source in its map colour, then each crystal place; the name shows beside them on hover, focus or tap
+function dSymLine(d) {
+  const sym = (svg, name, color) => `<span class="dsym" role="img" tabindex="0" aria-label="${esc(name)}" title="${esc(name)}" data-name="${esc(name)}"${color ? ` style="color:${color}"` : ""}>${svg}</span>`;
+  const city = d.light === "artificial" && d.lightsub === "city";
+  const out = [];
+  if (d.light) out.push(sym(D_SYM[city ? "city" : d.light] || D_SYM.sun, city ? "City lights" : (D_SYMNAME[d.light] || d.light) + (d.light === "planet" && d.body ? ": " + d.body : ""), D_LIGHT[d.light]));
+  (d.cloud || []).forEach(c => out.push(sym(D_SYM[c] || D_SYM.crystal, D_SYMNAME[c] || c)));
+  (d.surface || []).forEach(s => out.push(sym(D_SYM[s] || D_SYM.crystal, D_SYMNAME[s] || "On " + s.toLowerCase())));
+  return `<div class="dlight">${out.join("")}<span class="dsymlab" aria-hidden="true"></span></div>`;
+}
+function wireSyms(el) {
+  el.querySelectorAll(".dlight").forEach(row => {
+    const lab = row.querySelector(".dsymlab");
+    let pinned = null;
+    const show = s => { lab.textContent = s ? s.dataset.name : pinned ? pinned.dataset.name : ""; };
+    row.querySelectorAll(".dsym").forEach(s => {
+      s.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(s); });
+      s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(null); });
+      s.addEventListener("click", () => { pinned = pinned === s ? null : s; show(pinned); });
+      s.addEventListener("focus", () => show(s));
+      s.addEventListener("blur", () => show(null));
+    });
+  });
+}
+// the filter buttons carry the same symbols, so they double as the key
+document.querySelectorAll("#dlight button").forEach(b => b.insertAdjacentHTML("afterbegin", `<span class="bsym" style="color:${D_LIGHT[b.dataset.v]}">${D_SYM[b.dataset.v]}</span>`));
+document.querySelectorAll("#dcloud button").forEach(b => D_SYM[b.dataset.v] && b.insertAdjacentHTML("afterbegin", `<span class="bsym">${D_SYM[b.dataset.v]}</span>`));
 // a display's dates, the end shortened to what differs: 2016-01-06–07, 2016-01-31–02-01
 const dRange = d => {
   const a = d.date || "date unknown", b = d.enddate;
@@ -2165,7 +2236,7 @@ function dCard(d) {
       <button type="button" class="dx" aria-label="Close this card">×</button></div>` +
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : "no documentation shows it"}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " (uncertain)" : ""}${(d.onsurface || []).includes(c) ? " (on the surface)" : ""}</span>`).join("")}</div>` +
-    `<div class="dmeta">${esc(dLightText(d))}${dPlaces(d).length ? " · " + dPlaces(d).map(esc).join(", ") : ""}</div>` +
+    dSymLine(d) +
     // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
     `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
       : `<span style="white-space:nowrap">source ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
@@ -2177,6 +2248,7 @@ function dCard(d) {
     (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? "Simulation of the display" : "Picture by " + it.by.join(", "))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? "Simulation" : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== d.id); dispCards(); dispList(); });
   wireNote(el);
+  wireSyms(el);
   return el;
 }
 function locCard() {

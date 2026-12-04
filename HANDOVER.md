@@ -97,11 +97,12 @@ The Displays map draws Natural Earth's de facto borders (`viewer/countries50.jso
 ## Where the crystals were, and more light sources (30 Nov 2026)
 
 Kept apart from the halo forms, so no form is duplicated: a halo is one code whatever the setting.
-- **Crystals in the air** (`cloud`): High, Mid, Low, Ice fog, Contrail, Thrown snow, Falling from trees.
+- **Crystals in the air** (`cloud`): High, Mid, Punch hole cloud (added 4 Dec 2026; search also finds it as "cavum"), Low, Ice fog, Contrail, Thrown snow, Falling from trees.
 - **Crystals on a surface** (`surface`): Snow surface, Ice surface (azimuth-locked crystals; ordinary forms plus comments for now), Bare ground, Twigs, Windshield. Genuine surface-only halos go into the form list as their own group.
 - **`onsurface`**: when a display has both, the halos seen on the surface (set from the halo's menu in the Log; shown on the card as "(on the surface)").
 - **Light**: sun, moon, planet (`body`: Venus, Jupiter, Sirius…; colour #b39ddb), fireball (#3fb68b), artificial (`lightsub`: "city" when the City lights button is on). An upper fliphelion with city lights is the "town map in the sky" (the name Les Cowley's Atmospheric Optics used for the Kauttua case); the site name for it is still to be wired in with the nomenclature work.
 - The Atlas filters: Light source has Planet/star and Fireball; the Crystals row has Thrown snow, Falling from trees and On a surface.
+- **Symbols** (4 Dec 2026, designed with Marko): the card shows the light source and each crystal place as symbols only, with no words; the name appears beside them on hover, keyboard focus or tap. The filter buttons carry the same symbols and serve as the key. Light symbols are drawn in the map's light colours; artificial light is a light bulb, City lights a skyline. Cloud cells are half-circles hanging down: three small for Mid, two big for Low (lower cloud, bigger cells), two small with a gap for Punch hole. High is two cirrus streaks. Crystals are hexagonal plates (ice fog, thrown snow with a shovel, falling from trees), and only surfaces have a ground line. All of them are in `D_SYM` in `viewer/template.html`, with names in `D_SYMNAME`. A new crystal place needs a symbol there; until then it gets a plain hexagon.
 
 ## Coordinates from the place list (Display Log)
 
