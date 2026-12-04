@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-03",
+ "exported": "2026-12-04",
  "count": 35,
  "records": [
   {
@@ -2305,10 +2305,22 @@
       "Jukka Leskelä"
      ],
      "card": true,
+     "image": "20261127-28_Jukka_Leskela_Vantaa II.jpg",
+     "link": "https://www.taivaanvahti.fi/observations/show/149888",
+     "perm": "yes",
+     "pop": true,
+     "shows": null,
+     "sim": false
+    },
+    {
+     "by": [
+      "Jukka Leskelä"
+     ],
+     "card": true,
      "image": "20261127-28_Jukka_Leskela_Vantaa.jpg",
      "link": "https://www.taivaanvahti.fi/observations/show/149888",
      "perm": "asked",
-     "pop": true,
+     "pop": false,
      "shows": null,
      "sim": true
     }
@@ -2330,9 +2342,9 @@
    "place": "Vantaa",
    "surface": [],
    "time": "",
-   "updated": "2026-12-01T06:18:02.036Z",
-   "_version": 9,
-   "_updatedAt": "2026-12-01T06:18:02.866695Z"
+   "updated": "2026-12-04T14:26:15.000Z",
+   "_version": 11,
+   "_updatedAt": "2026-12-04T14:26:21.262137Z"
   }
  ]
 }
