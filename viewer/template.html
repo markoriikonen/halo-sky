@@ -1888,7 +1888,7 @@ function parseQuery(q) {
   take(/\b(ice fog|diamond dust)\b/g, () => { f.cloud = "Ice fog"; });
   take(/\b(contrails?|aircraft trails?)\b/g, () => { f.cloud = "Contrail"; });
   take(/\b(high cloud|cirrus)\b/g, () => { f.cloud = "High"; });
-  take(/\b(punch ?holes?( clouds?)?|fallstreak holes?|hole ?punch( clouds?)?)\b/g, () => { f.cloud = "Punch hole cloud"; });
+  take(/\b(punch ?holes?( clouds?)?|fallstreak holes?|hole ?punch( clouds?)?|cavum|cava)\b/g, () => { f.cloud = "Punch hole cloud"; });
   take(/\b(mid( |-)?(level )?cloud|altocumulus)\b/g, () => { f.cloud = "Mid"; });
   take(/\b(low cloud|stratocumulus)\b/g, () => { f.cloud = "Low"; });
   if (f.y0 || f.y1) f.chips.push(f.y0 === f.y1 ? String(f.y0) : f.y0 && f.y1 ? `${f.y0}–${f.y1}` : f.y0 ? `from ${f.y0}` : `up to ${f.y1}`);
