@@ -38,11 +38,15 @@ For browser tests, Playwright and Chromium are preinstalled; the page loads d3 a
 
 **Change the gram, methods or front page**: edit in the repo, commit, then `sh viewer/deploy_site.sh site`.
 
-**Publish new displays from the Log**:
-1. Read the Log database (collection `displays`) to JSON files, one per display.
-2. Stage any new pictures from Marko's PC folder `~/Downloads/Display images` (through the linked-computer tools) into the container.
-3. `python viewer/displays_build.py <displays json folder> displays/forms.json "<images folder>" site` (writes `data/displays.js`, thumbnails in `data/disp/`, flags in `data/flags/`; it lists missing pictures and unknown countries).
-4. `sh viewer/deploy_site.sh site`.
+**Publish new displays from the Log** (Marko adds or edits displays in the Log, then asks to publish):
+1. `git pull` first, and set up the built viewer folder as above if the session is new.
+2. Read the whole `displays` collection (db_query on the Log artifact, limit 1000) and write each record's data to its own JSON file. Records whose `updatedAt` is later than the newest `_updatedAt` in `displays/log/displays.json` are the changed ones: look them over (observers, links, halos) and mention anything odd, such as a typo in the notes, before building.
+3. A new session has none of the pictures. Stage the whole `Display images` folder on Marko's PC (`C:\Users\riiko\Downloads\Display images`, about 60 files, at most 50 per staging call). The build regenerates every thumbnail, and a display whose picture is missing loses its thumbnail.
+4. `python viewer/displays_build.py <displays json folder> displays/forms.json "<images folder>" site` (writes `data/displays.js`, thumbnails in `data/disp/`, flags in `data/flags/`; it lists missing pictures and unknown countries). Look at new thumbnails: phone photos are turned upright from their EXIF data.
+5. Refresh `displays/log/displays.json` (see Display Log backup below), commit and push to `main`.
+6. `sh viewer/deploy_site.sh site`, then check the `site` branch on GitHub (`gh api repos/markoriikonen/halo-sky/commits/site`); the sandbox cannot open haloskyatlas.com itself. Deploy only when Marko has asked to publish: a safety check blocks the force-push otherwise.
+
+**News items**: Marko writes the text; suggest edits and wait for his go-ahead before publishing. Add the item at the top of `viewer/news.json` (format in the table above), put its photos in `viewer/news/`, then `python viewer/build_page.py site`, commit, and deploy.
 
 **Change the Display Log**: edit `displays/entry_template.html`, make `displays/index.html` by replacing `/*FORMS*/[]` with the contents of `displays/forms.json`, and republish it to the artifact URL above (keep its capabilities: database plus user). Commit both files.
 
