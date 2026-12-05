@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-04",
+ "exported": "2026-12-05",
  "count": 35,
  "records": [
   {
@@ -892,16 +892,16 @@
    "maxsim": "",
    "nfc": [],
    "nfp": [],
-   "notes": "This display was reported widely in social media. Harris seems to got the best out of it with Lowitz arc and in particular the helic arc.  ",
+   "notes": "This display was reported widely on social media. Harris seems to have got the best out of it with the Lowitz arc and in particular the helic arc.",
    "novel": [],
    "observers": [
     "Cora A. Harris"
    ],
    "place": "Virginia",
    "time": "",
-   "updated": "2026-11-15T06:50:34.760Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-15T06:50:33.881403Z"
+   "updated": "2026-12-05T10:02:50.000Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-05T10:03:03.147579Z"
   },
   {
    "cloud": [
@@ -1012,16 +1012,16 @@
    "maxsim": "",
    "nfc": [],
    "nfp": [],
-   "notes": "The location is for kennedlages1. Location unknown for silva.santos859",
+   "notes": "The location is for kennedlages1. Location unknown for silva.santos8597",
    "novel": [],
    "observers": [
     "silva.santos8597"
    ],
    "place": "Alenquer, Para",
    "time": "",
-   "updated": "2026-11-16T05:19:28.267Z",
-   "_version": 7,
-   "_updatedAt": "2026-11-16T05:19:28.558836Z"
+   "updated": "2026-12-05T10:02:50.000Z",
+   "_version": 8,
+   "_updatedAt": "2026-12-05T10:03:03.136453Z"
   },
   {
    "cloud": [
@@ -2179,16 +2179,16 @@
    "maxsim": "",
    "nfc": [],
    "nfp": [],
-   "notes": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° col-rand identification.",
+   "notes": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
    "novel": [],
    "observers": [
     "julioalbertogon49"
    ],
    "place": "Ecatepec de Morelos",
    "time": "",
-   "updated": "2026-11-28T13:41:22.929Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-28T13:41:22.137409Z"
+   "updated": "2026-12-05T10:02:50.000Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-05T10:03:03.153747Z"
   },
   {
    "auto": false,

@@ -47,6 +47,10 @@ def split_names(by):
         out += [x.strip() for x in re.split(r"[,;]", b) if x.strip()]
     return out
 
+# Spanish notes (displays/notes_es.json): used only while the English they were made from still matches the Log's note
+NOTES_ES = {k: v for k, v in json.load(open(here.parent / "displays" / "notes_es.json", encoding="utf-8")).items() if not k.startswith("_")} \
+    if (here.parent / "displays" / "notes_es.json").exists() else {}
+notes_untranslated = []
 missing, displays = [], []
 for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)):
     j = json.load(open(f, encoding="utf-8"))
@@ -74,6 +78,10 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                       "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
     keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created"]
     rec = {k: d.get(k) for k in keep}
+    note = (d.get("notes") or "").strip()
+    tr = NOTES_ES.get(str(d["id"]))
+    if note and tr and tr.get("en", "").strip() == note: rec["notes_es"] = tr["es"]
+    elif note: notes_untranslated.append(d["id"])
     # where the crystals were and what the light was, beyond sky/cloud and sun/moon/artificial (added 30 Nov 2026)
     rec["surface"] = d.get("surface") or []
     rec["onsurface"] = d.get("onsurface") or []                 # halos seen on the surface when a display has both
@@ -101,6 +109,8 @@ data = {"forms": {c: forms[c] for c in used if c in forms}, "unknown": [c for c 
 print(f"{len(displays)} displays, {sum(1 for d in displays for i in d['items'] if i['thumb'])} thumbnails -> {site / 'data'}")
 for m in missing:
     print(f"  missing picture: display {m[0]} item {m[1]}: {m[2]}")
+if notes_untranslated:
+    print("  notes without a current Spanish translation (displays/notes_es.json):", ", ".join(map(str, notes_untranslated)))
 if no_cc:
     print("  countries without a flag:", ", ".join(sorted(no_cc)))
 if data["unknown"]:
