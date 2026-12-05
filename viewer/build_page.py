@@ -16,7 +16,8 @@ t = (here / "template.html").read_text(encoding="utf-8").replace("__LAND__", (he
 news = json.loads((here / "news.json").read_text(encoding="utf-8"))
 news.sort(key=lambda it: it["date"], reverse=True)
 for it in news:
-    if len(it["text"]) > 1000: print(f"note: news '{it['title']}' is {len(it['text'])} characters; the limit is 1000")
+    for k in ("text", "text_es"):
+        if len(it.get(k, "")) > 1000: print(f"note: news '{it['title']}' {k} is {len(it[k])} characters; the limit is 1000")
     for ph in it.get("photos", []):
         src = here / "news" / ph["file"]
         if not src.exists(): sys.exit(f"news photo missing: {src}")
@@ -48,6 +49,9 @@ for f in pov.glob("*.json"):
     if f.name != "tz.json":
         (out / "data" / "borders" / (f.stem + ".js")).write_text("window.FP_BORDERS_POV=" + f.read_text() + ";\n")
 t = t.replace("__TZPOV__", (pov / "tz.json").read_text())
+# the page's words in Spanish (viewer/i18n/es.json, keyed by the English text); keys starting with _ are notes, not words
+es = {k: v for k, v in json.loads((here / "i18n" / "es.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+t = t.replace("__I18N_ES__", json.dumps(es, ensure_ascii=False))
 t = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + t + "\n</html>\n")
 (out / "index.html").write_text(t, encoding="utf-8")

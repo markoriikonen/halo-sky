@@ -39,6 +39,8 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: u
 .sitenav { display: flex; gap: 18px; font-size: 14px; }
 .sitenav a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .sitenav a:hover { text-decoration-color: var(--muted); }
+.langsw { display: inline-flex; gap: 8px; font-family: var(--f-data); font-size: 13px; }
+.langsw a[aria-current] { text-decoration: none; font-weight: 600; pointer-events: none; }
 .tagline { margin: 4px 0 0; font-size: 16.5px; max-width: 100ch; }
 .sitenav button { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .sitenav button:hover, .sitenav button[aria-expanded="true"] { text-decoration-color: var(--muted); }
@@ -295,11 +297,11 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
   <header>
     <div class="mast">
       <h1>Halo Sky Atlas</h1>
-      <nav class="sitenav" aria-label="Site"><button type="button" id="aboutbtn" aria-expanded="false" aria-controls="about">About</button><a href="gram/">Halo Sky Gram</a><a href="methods/">Methods</a></nav>
+      <nav class="sitenav" aria-label="Site"><button type="button" id="aboutbtn" aria-expanded="false" aria-controls="about">About</button><a href="gram/">Halo Sky Gram</a><a href="methods/">Methods</a><span class="langsw" id="langsw" role="group" aria-label="Language"><a href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a href="?lang=es" hreflang="es" lang="es" data-lang="es">ES</a></span></nav>
     </div>
     <p class="tagline">Where and when the sky favours ice-crystal halos, and where noteworthy halo displays have been seen.</p>
-    <div id="about" hidden><p class="lede">Halo Sky Atlas is an experimental site: a proof of concept, and hopefully the start of something much bigger. The display pictures belong to their observers. If you would like a picture removed or credited differently, or you know of a display that should be here, write to <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>.</p>
-    <p class="lede">The cloud modes are fingerprints of about 2,600 sites from hourly ECMWF model data: set a window with the sliders, and the map colours every site by the share of the hours counted that fall inside it. <b>High cloud</b> looks for cirrus with a clear view; <b>Mid layer</b> for an isolated middle layer, either ECMWF's mid-cloud band or cloud in a chosen temperature range; <b>Seasons</b> for the time of year when high cloud is commonest. <b>Displays</b> maps actual halo displays: who, where and when, with world and national firsts.</p></div>
+    <div id="about" hidden><p class="lede" data-th="about.1">Halo Sky Atlas is an experimental site: a proof of concept, and hopefully the start of something much bigger. The display pictures belong to their observers. If you would like a picture removed or credited differently, or you know of a display that should be here, write to <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>.</p>
+    <p class="lede" data-th="about.2">The cloud modes are fingerprints of about 2,600 sites from hourly ECMWF model data: set a window with the sliders, and the map colours every site by the share of the hours counted that fall inside it. <b>High cloud</b> looks for cirrus with a clear view; <b>Mid layer</b> for an isolated middle layer, either ECMWF's mid-cloud band or cloud in a chosen temperature range; <b>Seasons</b> for the time of year when high cloud is commonest. <b>Displays</b> maps actual halo displays: who, where and when, with world and national firsts.</p></div>
   </header>
   <div class="news" id="news" role="button" tabindex="0" aria-haspopup="dialog" hidden></div><!-- moved below the map when NEWS_POS is "below" -->
   <dialog id="newsbox" aria-label="News"></dialog>
@@ -474,7 +476,7 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
   </div>
 
   <p class="note" id="foot"></p>
-  <p class="note" id="credits">Credits: cloud data ECMWF IFS via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); Köppen–Geiger classes from Beck et al. (2023), <i>Scientific Data</i> 10, 724 (CC BY 4.0); coastlines and borders from <a href="https://www.naturalearthdata.com/">Natural Earth</a>; flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT). Display pictures © their observers, who are named with each display. Requests and display reports: <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>. Source code: <a href="https://github.com/markoriikonen/halo-sky">github.com/markoriikonen/halo-sky</a>.</p>
+  <p class="note" id="credits" data-th="credits">Credits: cloud data ECMWF IFS via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); Köppen–Geiger classes from Beck et al. (2023), <i>Scientific Data</i> 10, 724 (CC BY 4.0); coastlines and borders from <a href="https://www.naturalearthdata.com/">Natural Earth</a>; flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT). Display pictures © their observers, who are named with each display. Requests and display reports: <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>. Source code: <a href="https://github.com/markoriikonen/halo-sky">github.com/markoriikonen/halo-sky</a>.</p>
   <div class="ymodal" id="ymodal" hidden role="dialog" aria-modal="true" aria-labelledby="ytitle">
     <div class="ypanel">
       <div class="yhead"><div><div class="name" id="ytitle"></div><div class="meta" id="ymeta"></div></div>
@@ -487,18 +489,51 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 <script src="assets/lib/d3.min.js"></script>
 <script src="assets/lib/topojson.min.js"></script>
 <script>
+// ---- language: English or Spanish. ?lang=es|en wins (and is remembered), then the visitor's saved choice, then the browser's languages.
+// All words are looked up by their English text in I18N_ES (viewer/i18n/es.json, built into the page); a missing entry shows the English.
+const LANGS = ["en", "es"];
+const LANG = (() => {
+  let q = null; try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  if (LANGS.includes(q)) { try { localStorage.setItem("hsa-lang", q); } catch (e) {} return q; }
+  try { const s = localStorage.getItem("hsa-lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || ""]) { const k = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(k)) return k; }
+  return "en";
+})();
+const I18N_ES = __I18N_ES__;
+const TR = LANG === "es" ? I18N_ES : null;
+const T = (s, v) => { const r = (TR && TR[s]) || s; return v ? r.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m) : r; };
+const LOC = LANG === "es" ? "es" : "en-GB";                 // dates and numbers
+const MINI = LANG === "es" ? ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] : ["J","F","M","A","M","J","J","A","S","O","N","D"];
+let REGION = null; try { if (TR) REGION = new Intl.DisplayNames([LANG], { type: "region" }); } catch (e) {}
+document.documentElement.lang = LANG;
+(function translatePage() {                                 // the page's own text: blocks marked data-th, then single text pieces and labels
+  document.querySelectorAll("#langsw a").forEach(a => {
+    const u = new URL(location.href); u.searchParams.set("lang", a.dataset.lang); a.href = u.pathname + u.search + u.hash;
+    if (a.dataset.lang === LANG) a.setAttribute("aria-current", "true");
+  });
+  if (!TR) return;
+  document.title = T(document.title);
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = T(md.content);
+  document.querySelectorAll("[data-th]").forEach(el => { const v = TR[el.dataset.th]; if (v) el.innerHTML = v; });
+  const wrap = document.querySelector(".wrap"), walk = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (n.parentElement.closest("[data-th], script, style, svg, #langsw")) continue;
+    const s = n.nodeValue.trim(); if (s && TR[s]) n.nodeValue = n.nodeValue.replace(s, TR[s]);
+  }
+  wrap.querySelectorAll("[placeholder], [aria-label], [title]").forEach(el => ["placeholder", "aria-label", "title"].forEach(a => { const s = el.getAttribute(a); if (s && TR[s]) el.setAttribute(a, TR[s]); }));
+})();
 const DATA_URL = "data/fingerprints.js";          // sets window.FP_DATA (base64 gzip JSON)
 const LINDEX_URL = "data/layer_index.js";          // sets window.FP_LINDEX: settings + site order
 const winURL = (k, all) => { const [a, b] = k.split("..").map(Number); return all ? [`data/w_all_${-a}_${-b}.js`, `FP_WA_${-a}_${-b}`] : [`data/w_${-a}_${-b}.js`, `FP_W_${-a}_${-b}`]; };
 const wKey = k => (light === "all" ? "A:" : "") + k;            // daylight and all-hours windows are kept apart
 let LORDER = [], WLOADED = new Map(), srcKind = "mid", wWarm = -10, wCold = -20;
 const LAND = __LAND__;
-const MONTHS = ["Year","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS = LANG === "es" ? ["Año","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"] : ["Year","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let SITES = [], SETTINGS = {}, LSET = null, LWIN = [];
 let mode = "halo", src = "mid", month = 0;
 let hBy = "cover", pThr = 10, pView = "hnl";
 let hmin = 50, lmax = 40, ymin = 40, bmax = 20, amax = 20, incHigh = false, lowCls = 1;
-const LOWCLS_LAB = ["no low cloud", "low ≤ 20%", "low ≤ 40%", "any low cloud"];
+const LOWCLS_LAB = ["no low cloud", "low ≤ 20%", "low ≤ 40%", "any low cloud"].map(s => T(s));
 const mhLoaded = {};
 let picked = ["Siquijor", "Riyadh", "Nukus"];
 
@@ -604,7 +639,7 @@ const share = (s, mo) => mode === "halo" ? shareHalo(s, mo) : shareLayer(s, mo);
 const pct = v => isNaN(v) ? "–" : (v * 100 >= 10 ? (v * 100).toFixed(0) : (v * 100).toFixed(1)) + "%";
 const fmtLat = v => `${Math.abs(v).toFixed(2)}°${v >= 0 ? "N" : "S"}`;
 const fmtLon = v => `${Math.abs(v).toFixed(2)}°${v >= 0 ? "E" : "W"}`;
-const winLabel = w => { const [a, b] = w.split(".."); return `${a.replace("-", "−")} to ${b.replace("-", "−")} °C`; };
+const winLabel = w => { const [a, b] = w.split(".."); return T("{a} to {b} °C", { a: a.replace("-", "−"), b: b.replace("-", "−") }); };
 
 // ---- controls
 const mEl = document.getElementById("months");
@@ -623,19 +658,19 @@ function setMonth(i) {
   document.getElementById("mslide").classList.toggle("idle", !i);
   update();
 }
-function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; mPlay.textContent = "▶"; mPlay.setAttribute("aria-label", "Play months"); } }
+function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; mPlay.textContent = "▶"; mPlay.setAttribute("aria-label", T("Play months")); } }
 mRange.addEventListener("input", () => { stopPlay(); setMonth(+mRange.value); });
 mPlay.addEventListener("click", () => {
   if (playTimer) return stopPlay();
   if (!month) setMonth(+mRange.value);
-  mPlay.textContent = "❚❚"; mPlay.setAttribute("aria-label", "Pause");
+  mPlay.textContent = "❚❚"; mPlay.setAttribute("aria-label", T("Pause"));
   playTimer = setInterval(() => setMonth(month % 12 + 1), 900);
 });
 function setStatus() {   // the line under the controls: how many displays in Displays mode, how many sites otherwise
   const st = document.getElementById("status");
-  if (mode === "displays") { if (DISP) st.textContent = `${DISP.length} display${DISP.length === 1 ? "" : "s"}`; return; }
-  if (SITES.length) st.textContent = `${SITES.length} sites`;
-  else if (!st.textContent.startsWith("Could not")) st.textContent = "Loading data…";
+  if (mode === "displays") { if (DISP) st.textContent = T(DISP.length === 1 ? "{n} display" : "{n} displays", { n: DISP.length }); return; }
+  if (SITES.length) st.textContent = T("{n} sites", { n: SITES.length });
+  else if (!st.dataset.err) st.textContent = T("Loading data…");
 }
 function setMode(m) {
   mode = m;
@@ -657,9 +692,9 @@ function setMode(m) {
   document.querySelector(".ranks").hidden = dm;
   document.querySelector(".find").hidden = dm;
   document.getElementById("fphelp").parentElement.hidden = dm;
-  document.getElementById("fpPanelH").textContent = dm ? "Display cards" : "Fingerprints";
+  document.getElementById("fpPanelH").textContent = dm ? T("Display cards") : T("Fingerprints");
   gDots.attr("hidden", dm ? true : null); gDisp.attr("hidden", dm ? null : true);
-  if (mode !== "season") { document.getElementById("toph").textContent = "Most hours in the window"; document.getElementById("both").textContent = "Fewest hours in the window"; document.getElementById("lgnote").textContent = "Click a dot to add its fingerprint below."; }
+  if (mode !== "season") { document.getElementById("toph").textContent = T("Most hours in the window"); document.getElementById("both").textContent = T("Fewest hours in the window"); document.getElementById("lgnote").textContent = T("Click a dot to add its fingerprint below."); }
   setStatus(); update();
 }
 document.querySelectorAll("#modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -675,16 +710,16 @@ async function setSrc() {
   document.getElementById("tempwrap").hidden = mode !== "layer" || srcKind !== "temp";
   if (srcKind === "mid") { src = "mid"; labels(); update(); return; }
   if (srcKind === "mh") {
-    const st = document.getElementById("status"); st.textContent = "Loading mid × high…";
-    try { await ensureMH(); } catch (e) { st.textContent = "Could not load mid × high"; return; }
+    const st = document.getElementById("status"); st.textContent = T("Loading mid × high…");
+    try { await ensureMH(); } catch (e) { st.textContent = T("Could not load mid × high"); return; }
     if (srcKind !== "mh") return;
-    src = "mh"; st.textContent = `${SITES.length} sites`; labels(); update(); return;
+    src = "mh"; st.textContent = T("{n} sites", { n: SITES.length }); labels(); update(); return;
   }
   const k = `${wWarm}..${wCold}`, st = document.getElementById("status");
-  st.textContent = `Loading ${winLabel(k)}…`;
-  try { await ensureWin(k); } catch (e) { st.textContent = "Could not load " + winLabel(k); return; }
+  st.textContent = T("Loading {w}…", { w: winLabel(k) });
+  try { await ensureWin(k); } catch (e) { st.textContent = T("Could not load {w}", { w: winLabel(k) }); return; }
   if (k !== `${wWarm}..${wCold}` || srcKind !== "temp") return;   // the choice changed meanwhile
-  src = k; st.textContent = `${SITES.length} sites`; labels(); update();
+  src = k; st.textContent = T("{n} sites", { n: SITES.length }); labels(); update();
 }
 srcEl.addEventListener("change", () => { srcKind = srcEl.value; setSrc(); });
 warmEl.addEventListener("change", () => { wWarm = +warmEl.value; fillCold(); setSrc(); });
@@ -712,9 +747,9 @@ function labels() {
   document.getElementById("bmaxw").hidden = mh; document.getElementById("lowclsw").hidden = !mh;
   [["hminv", hmin], ["lmaxv", lmax], ["yminv", ymin], ["bmaxv", bmax], ["amaxv", amax]].forEach(([id, v]) => document.getElementById(id).textContent = v + "%");
   const t = src !== "mid" && !mh;
-  document.getElementById("ylab").textContent = t ? `Cloud at ${winLabel(src)}` : "Mid cloud";
-  document.getElementById("blab").textContent = t ? "Warmer cloud (below)" : "Low cloud";
-  document.getElementById("alab").textContent = t ? "Colder cloud (above)" : "High cloud";
+  document.getElementById("ylab").textContent = t ? T("Cloud at {w}", { w: winLabel(src) }) : T("Mid cloud");
+  document.getElementById("blab").textContent = t ? T("Warmer cloud (below)") : T("Low cloud");
+  document.getElementById("alab").textContent = t ? T("Colder cloud (above)") : T("High cloud");
   document.getElementById("hiel").parentElement.hidden = t;
 }
 
@@ -792,7 +827,7 @@ function kgLegend() {
   const el = document.getElementById("kglegend");
   if (!KG) return;
   el.innerHTML = Object.entries(KG).map(([k, [code, name, rgb]]) => `<span data-code="${code}" title="${name}"><i style="background:rgb(${rgb.join(",")})"></i><b>${code}</b>${name.replace(/^[^,]+, /, "")}</span>`).join("") +
-    `<span class="kgnote">Köppen–Geiger climate classes 1991–2020, 1 km, from Beck et al. (2023), Scientific Data 10, 724 (CC BY 4.0). Click a class to show only its sites.</span>`;
+    `<span class="kgnote">${T("Köppen–Geiger climate classes 1991–2020, 1 km, from Beck et al. (2023), Scientific Data 10, 724 (CC BY 4.0). Click a class to show only its sites.")}</span>`;
   el.querySelectorAll("span[data-code]").forEach(sp => sp.addEventListener("click", () => {
     const sel = document.getElementById("kgfilter"); sel.value = sel.value === sp.dataset.code ? "all" : sp.dataset.code; sel.dispatchEvent(new Event("change"));
   }));
@@ -803,8 +838,8 @@ async function kgLoad() {
     const d = window.FP_KOPPEN; window.FP_KOPPEN = null;
     KG = d.legend; KGT = d.tiles;
     SITES.forEach(s => { s.kg = d.sites[s.n] || 0; });
-    const sel = document.getElementById("kgfilter"), groups = { A: "A · tropical", B: "B · arid", C: "C · temperate", D: "D · cold", E: "E · polar" };
-    sel.innerHTML = `<option value="all">all</option>` + Object.entries(groups).map(([g, l]) => `<option value="${g}">${l}</option>` +
+    const sel = document.getElementById("kgfilter"), groups = { A: T("A · tropical"), B: T("B · arid"), C: T("C · temperate"), D: T("D · cold"), E: T("E · polar") };
+    sel.innerHTML = `<option value="all">${T("all")}</option>` + Object.entries(groups).map(([g, l]) => `<option value="${g}">${l}</option>` +
       Object.values(KG).filter(v => v[0][0] === g).map(v => `<option value="${v[0]}">&nbsp;&nbsp;${v[0]} · ${v[1].replace(/^[^,]+, /, "")}</option>`).join("")).join("");
     kgLegend();
   } catch (e) { console.warn("no Köppen data", e); document.querySelector(".kgbar").hidden = true; }
@@ -840,7 +875,7 @@ function showTip(ev, s) {
     const c = series(s), v = seasonValue(s);
     tip.classList.remove("dtip");
     tip.innerHTML = `<div>${s.n}</div><div class="c">${fmtLat(s.la)} ${fmtLon(s.lo)}${s.el != null ? " · " + s.el + " m" : ""}${KG ? " · " + (KG[s.kg] ? KG[s.kg][0] : "–") : ""}</div>` +
-      `<div class="c">${c ? (sView === "timing" ? `peak ${pDate(c.peak)} · concentration ${c.R.toFixed(2)}` : fmtSV(v)) : "no data"}</div>`;
+      `<div class="c">${c ? (sView === "timing" ? T("peak {p} · concentration {r}", { p: pDate(c.peak), r: c.R.toFixed(2) }) : fmtSV(v)) : T("no data")}</div>`;
     tip.hidden = false;
     const r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
     tip.style.left = Math.min(Math.max(4, x + 12), r.width - tip.offsetWidth - 4) + "px";
@@ -850,7 +885,7 @@ function showTip(ev, s) {
   const v = share(s, month);
   tip.classList.remove("dtip");
   tip.innerHTML = `<div>${s.n}</div><div class="c">${fmtLat(s.la)} ${fmtLon(s.lo)}${s.el != null ? " · " + s.el + " m" : ""}${KG ? " · " + (KG[s.kg] ? KG[s.kg][0] : "–") : ""}</div>` +
-    `<div class="c">${MONTHS[month]}: ${isNaN(v) ? "no data" : pct(v) + (mode === "halo" && hBy === "pres" ? (pView === "cv" ? " clear view" : " high, no low") : " in window")}${excluded(s) ? " (above 1500 m, hidden)" : ""}</div>`;
+    `<div class="c">${MONTHS[month]}: ${isNaN(v) ? T("no data") : pct(v) + " " + (mode === "halo" && hBy === "pres" ? (pView === "cv" ? T("clear view") : T("high, no low")) : T("in window"))}${excluded(s) ? " " + T("(above 1500 m, hidden)") : ""}</div>`;
   tip.hidden = false;
   const r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
   tip.style.left = Math.min(Math.max(4, x + 12), r.width - tip.offsetWidth - 4) + "px";
@@ -888,8 +923,8 @@ function gridPres(s) {
   const q = presCounts(s, month), tot = q[0] + q[1] + q[2] + q[3];
   const frac = q.map(v => tot ? v / tot : 0), mx = Math.max(...frac);
   const g = document.createElement("div"); g.className = "fp fp2";
-  const names = ["high and low", "high, no low", "low, no high", "neither"];
-  [["yes", 0], ["no", 2]].forEach(([lab, r0]) => {
+  const names = ["high and low", "high, no low", "low, no high", "neither"].map(s => T(s));
+  [[T("yes"), 0], [T("no"), 2]].forEach(([lab, r0]) => {
     const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = lab; g.appendChild(ax);
     [0, 1].forEach(j => {
       const i = r0 + j, f = frac[i];
@@ -900,9 +935,9 @@ function gridPres(s) {
     });
   });
   const corner = document.createElement("div"); corner.className = "ax"; g.appendChild(corner);
-  ["yes", "no"].forEach(l => { const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = l; g.appendChild(ax); });
+  [T("yes"), T("no")].forEach(l => { const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = l; g.appendChild(ax); });
   const h = q[0] + q[1];
-  return { g, tot, extra: h >= CV_MIN ? `clear view: <b>${pct(q[1] / h)}</b> of the high-cloud hours have no low cloud` : "too few high-cloud hours for a clear-view share" };
+  return { g, tot, extra: h >= CV_MIN ? T("clear view: <b>{p}</b> of the high-cloud hours have no low cloud", { p: pct(q[1] / h) }) : T("too few high-cloud hours for a clear-view share") };
 }
 function gridHalo(s) {
   if (hBy === "pres") return gridPres(s);
@@ -914,12 +949,12 @@ function gridHalo(s) {
     const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = hb * 10; g.appendChild(ax);
     for (let col = 0; col < 11; col++) {
       const lb = 10 - col, f = frac[hb * 11 + lb];
-      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, `low ${lb * 10}% · high ${hb * 10}%: ${(f * 100).toFixed(2)}%`,
+      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, T("low {l}% · high {h}%", { l: lb * 10, h: hb * 10 }) + `: ${(f * 100).toFixed(2)}%`,
         edgesOf((r, c) => (10 - r) * 10 >= hmin && (10 - c) * 10 <= lmax, row, col, 11)));
     }
   }
   axisRow(g, 11, 10);
-  return { g, tot, extra: `clear (0:0): ${pct(frac[0])}` };
+  return { g, tot, extra: `${T("clear (0:0)")}: ${pct(frac[0])}` };
 }
 function gridMH(s) {
   // mid (up) vs high (across), only hours in the chosen low-cloud classes
@@ -934,13 +969,13 @@ function gridMH(s) {
     const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = mb * 10; g.appendChild(ax);
     for (let col = 0; col < 11; col++) {
       const hb = 10 - col, f = frac[mb * 11 + hb];
-      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, `high ${hb * 10}% · mid ${mb * 10}%: ${(f * 100).toFixed(2)}%`,
+      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, T("high {h}% · mid {m}%", { h: hb * 10, m: mb * 10 }) + `: ${(f * 100).toFixed(2)}%`,
         edgesOf((r, cc) => (10 - r) * 10 >= ymin && (10 - cc) * 10 <= amax, row, col, 11)));
     }
   }
   axisRow(g, 11, 10);
   const shown = frac.reduce((a, b) => a + b, 0);
-  return { g, tot, extra: `hours with ${LOWCLS_LAB[lowCls]}: ${pct(shown)}` };
+  return { g, tot, extra: T("hours with {c}: {p}", { c: LOWCLS_LAB[lowCls], p: pct(shown) }) };
 }
 function gridLayer(s) {
   if (src === "mh") return gridMH(s);
@@ -956,36 +991,36 @@ function gridLayer(s) {
     const ax = document.createElement("div"); ax.className = "ax"; ax.textContent = y * 20; g.appendChild(ax);
     for (let col = 0; col < 6; col++) {
       const b = 5 - col, f = frac[y * 6 + b];
-      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, `layer ${y * 20}% · below ${b * 20}%: ${(f * 100).toFixed(2)}%`,
+      g.appendChild(cell(f, mx ? Math.sqrt(f / mx) : 0, T("layer {y}% · below {b}%", { y: y * 20, b: b * 20 }) + `: ${(f * 100).toFixed(2)}%`,
         edgesOf((r, c) => (5 - r) * 20 >= ymin && (5 - c) * 20 <= bmax, row, col, 6)));
     }
   }
   axisRow(g, 6, 20);
   const shown = frac.reduce((a, b) => a + b, 0);
-  return { g, tot, extra: `hours with ${src === "mid" ? "high" : "colder"} cloud ≤ ${amax}%: ${pct(shown)}` };
+  return { g, tot, extra: T(src === "mid" ? "hours with high cloud ≤ {a}%: {p}" : "hours with colder cloud ≤ {a}%: {p}", { a: amax, p: pct(shown) }) };
 }
 function fpCard(s) {
   const card = document.createElement("div"); card.className = "card"; card.dataset.site = s.n;
   const r = mode === "halo" ? gridHalo(s) : gridLayer(s);
   const v = share(s, month);
-  card.innerHTML = `<div class="head"><span class="name">${s.n}</span><span class="chip"><button type="button" aria-label="Remove ${s.n}">Remove</button></span></div>
-    <div class="meta">${fmtLat(s.la)} ${fmtLon(s.lo)}${s.el != null ? " · " + s.el + " m" : ""}${KG ? " · Köppen " + kgLabel(s.kg) : ""} · ${MONTHS[month]}${r ? " · " + r.tot.toLocaleString("en") + " h counted" : ""}</div>
-    <div class="share">${r ? (mode === "halo" && hBy === "pres" ? `${pView === "cv" ? "Map value" : "High cloud, no low"}: <b>${pct(v)}</b> · ${r.extra}` : `In window: <b>${pct(v)}</b> · ${r.extra}`) : "No data for this source yet."}${excluded(s) ? " · above 1500 m: ECMWF mid band reaches cirrus heights here" : ""}</div>`;
+  card.innerHTML = `<div class="head"><span class="name">${s.n}</span><span class="chip"><button type="button" aria-label="${T("Remove {s}", { s: s.n })}">${T("Remove")}</button></span></div>
+    <div class="meta">${fmtLat(s.la)} ${fmtLon(s.lo)}${s.el != null ? " · " + s.el + " m" : ""}${KG ? " · Köppen " + kgLabel(s.kg) : ""} · ${MONTHS[month]}${r ? " · " + T("{n} h counted", { n: r.tot.toLocaleString(LOC) }) : ""}</div>
+    <div class="share">${r ? (mode === "halo" && hBy === "pres" ? `${pView === "cv" ? T("Map value") : T("High cloud, no low")}: <b>${pct(v)}</b> · ${r.extra}` : `${T("In window")}: <b>${pct(v)}</b> · ${r.extra}`) : T("No data for this source yet.")}${excluded(s) ? " · " + T("above 1500 m: ECMWF mid band reaches cirrus heights here") : ""}</div>`;
   card.querySelector("button").addEventListener("click", () => { picked = picked.filter(n => n !== s.n); update(); });
   if (r) {
     const pr = mode === "halo" && hBy === "pres";
-    const xName = pr ? `low cloud ≥ ${pThr}%` : mode === "halo" ? "low cloud %" : src === "mh" ? "high cloud %" : src === "mid" ? "low cloud %" : "warmer cloud %";
-    const yName = pr ? `high cloud ≥ ${pThr}%` : mode === "halo" ? "high cloud %" : src === "mh" || src === "mid" ? "mid cloud %" : `cloud at ${winLabel(src).replace(" °C", "")} °C %`;
+    const xName = pr ? T("low cloud ≥ {p}%", { p: pThr }) : mode === "halo" ? T("low cloud %") : src === "mh" ? T("high cloud %") : src === "mid" ? T("low cloud %") : T("warmer cloud %");
+    const yName = pr ? T("high cloud ≥ {p}%", { p: pThr }) : mode === "halo" ? T("high cloud %") : src === "mh" || src === "mid" ? T("mid cloud %") : T("cloud at {w} %", { w: winLabel(src) });
     const wrap = document.createElement("div"); wrap.className = "fpwrap";
     const vl = document.createElement("div"); vl.className = "vlab";
-    vl.innerHTML = pr ? `<span>← no</span><span>${yName}</span><span>yes →</span>` : `<span>← less</span><span>${yName}</span><span>more →</span>`;
+    vl.innerHTML = pr ? `<span>← ${T("no")}</span><span>${yName}</span><span>${T("yes")} →</span>` : `<span>← ${T("less")}</span><span>${yName}</span><span>${T("more")} →</span>`;
     const lab = document.createElement("div"); lab.className = "axlab";
-    lab.innerHTML = pr ? `<span>← yes</span><span>${xName}</span><span>no →</span>` : `<span>← more</span><span>${xName}</span><span>less →</span>`;
+    lab.innerHTML = pr ? `<span>← ${T("yes")}</span><span>${xName}</span><span>${T("no")} →</span>` : `<span>← ${T("more")}</span><span>${xName}</span><span>${T("less")} →</span>`;
     wrap.append(vl, r.g, lab);
     card.appendChild(wrap);
   }
   const yc = yearCurve(s, { month: month || 0 });
-  if (yc) { const d = document.createElement("div"); d.innerHTML = yc + `<div class="yclab">Year: high cloud ≥ 20% as thin, medium and sheet cover; line: ${measLabel()}${month ? `; shaded: ${MONTHS[month]}` : ""}. Click the curve for each year.</div>`; card.appendChild(d); }
+  if (yc) { const d = document.createElement("div"); d.innerHTML = yc + `<div class="yclab">${T("Year: high cloud ≥ 20% as thin, medium and sheet cover; line: {m}", { m: measLabel() })}${month ? T("; shaded: {mo}", { mo: MONTHS[month] }) : ""}. ${T("Click the curve for each year.")}</div>`; card.appendChild(d); }
   if (typeof gramLinks === "function") { const d = document.createElement("div"); d.innerHTML = gramLinks(s); card.appendChild(d); }
   return card;
 }
@@ -1026,22 +1061,23 @@ function update() {
       .classed("off", (s, i) => isNaN(vals[i])).classed("kghide", s => !kgPass(s))
       .classed("on", s => picked.includes(s.n));
   dots.filter(s => picked.includes(s.n)).raise();
-  const presT = pView === "cv" ? `Clear view: share of high-cloud ${LIGHT_LAB[light]} with no low cloud (present = ≥ ${pThr}%)`
-    : `Share of ${LIGHT_LAB[light]} with high cloud and no low cloud (present = ≥ ${pThr}%)`;
-  const title = mode === "halo" ? `high cloud ≥ ${hmin}%, low cloud ≤ ${lmax}%`
-    : src === "mh" ? `mid cloud ≥ ${ymin}%, high ≤ ${amax}%, ${LOWCLS_LAB[lowCls]} (ECMWF 9 km, 10 % steps, ${SETTINGS.years[0]}–${SETTINGS.years[1]})`
-    : src === "mid" ? `mid cloud ≥ ${ymin}%, low ≤ ${bmax}%, high ≤ ${amax}% (ECMWF 9 km, ${SETTINGS.years[0]}–${SETTINGS.years[1]})`
-    : `cloud at ${winLabel(src)} ≥ ${ymin}%, warmer cloud ≤ ${bmax}%, colder cloud ≤ ${amax}% (ECMWF 25 km, from ${LSET.start.slice(0, 4)})`;
-  document.getElementById("maptitle").textContent = mode === "halo" && hBy === "pres" ? presT : `Share of ${LIGHT_LAB[light]} inside the window: ${title}`;
+  const presT = pView === "cv" ? T("Clear view: share of high-cloud {h} with no low cloud (present = ≥ {p}%)", { h: LIGHT_LAB[light], p: pThr })
+    : T("Share of {h} with high cloud and no low cloud (present = ≥ {p}%)", { h: LIGHT_LAB[light], p: pThr });
+  const yrs = `${SETTINGS.years[0]}–${SETTINGS.years[1]}`;
+  const title = mode === "halo" ? T("high cloud ≥ {h}%, low cloud ≤ {l}%", { h: hmin, l: lmax })
+    : src === "mh" ? T("mid cloud ≥ {m}%, high ≤ {a}%, {c} (ECMWF 9 km, 10 % steps, {y})", { m: ymin, a: amax, c: LOWCLS_LAB[lowCls], y: yrs })
+    : src === "mid" ? T("mid cloud ≥ {m}%, low ≤ {b}%, high ≤ {a}% (ECMWF 9 km, {y})", { m: ymin, b: bmax, a: amax, y: yrs })
+    : T("cloud at {w} ≥ {m}%, warmer cloud ≤ {b}%, colder cloud ≤ {a}% (ECMWF 25 km, from {s})", { w: winLabel(src), m: ymin, b: bmax, a: amax, s: LSET.start.slice(0, 4) });
+  document.getElementById("maptitle").textContent = mode === "halo" && hBy === "pres" ? presT : T("Share of {h} inside the window: {t}", { h: LIGHT_LAB[light], t: title });
   document.getElementById("fphelp").textContent = mode === "halo" && hBy === "pres"
-    ? `Presence only: % of the hours counted with high and low cloud present (≥ ${pThr}%) or absent, cover not counted. The model's cover is rounded to 10 % steps, so "≥ 10%" means about 5 % or more.${pView === "hnl" ? " Outlined: the window." : ""}`
+    ? T("Presence only: % of the hours counted with high and low cloud present (≥ {p}%) or absent, cover not counted. The model's cover is rounded to 10 % steps, so \"≥ 10%\" means about 5 % or more.", { p: pThr }) + (pView === "hnl" ? " " + T("Outlined: the window.") : "")
     : mode === "halo"
-    ? "Each cell: % of the hours counted with that low (across) and high (up) cloud cover, 10 % steps. Outlined: the window."
-    : src === "mh" ? `Each cell: % of the hours counted with that mid (up) and high (across) cloud cover, 10 % steps, counting only hours with ${LOWCLS_LAB[lowCls]}. Outlined: the window.`
-    : `Each cell: % of the hours counted with that ${src === "mid" ? "mid" : "layer"} (up) and ${src === "mid" ? "low" : "warmer"} (across) cloud cover, 20 % steps, counting only hours with ${src === "mid" ? "high" : "colder"} cloud at most ${amax}%. Outlined: the window.`;
+    ? T("Each cell: % of the hours counted with that low (across) and high (up) cloud cover, 10 % steps. Outlined: the window.")
+    : src === "mh" ? T("Each cell: % of the hours counted with that mid (up) and high (across) cloud cover, 10 % steps, counting only hours with {c}. Outlined: the window.", { c: LOWCLS_LAB[lowCls] })
+    : T(src === "mid" ? "Each cell: % of the hours counted with that mid (up) and low (across) cloud cover, 20 % steps, counting only hours with high cloud at most {a}%. Outlined: the window." : "Each cell: % of the hours counted with that layer (up) and warmer (across) cloud cover, 20 % steps, counting only hours with colder cloud at most {a}%. Outlined: the window.", { a: amax });
   const cards = document.getElementById("cards"); cards.innerHTML = "";
   const chosen = picked.map(n => SITES.find(s => s.n === n)).filter(Boolean);
-  if (!chosen.length) cards.innerHTML = `<p class="empty">Add a site with the search box, or click a dot on the map.</p>`;
+  if (!chosen.length) cards.innerHTML = `<p class="empty">${T("Add a site with the search box, or click a dot on the map.")}</p>`;
   chosen.forEach(s => cards.appendChild(fpCard(s)));
   const ranked = SITES.map((s, i) => [s, vals[i]]).filter(x => !isNaN(x[1])).sort((a, b) => b[1] - a[1]);
   rankList(document.getElementById("top"), ranked.slice(0, 20));
@@ -1057,7 +1093,7 @@ function gramLink(s, year, month, months, label, extra = {}) {
 }
 function fcLink(s) {                                 // the latest ECMWF forecast: yesterday, today and four days ahead
   const q = new URLSearchParams({ name: s.n, lat: s.la, lon: s.lo, type: "height", forecast: 1 });
-  return `<a class="gramlink" href="${GRAM_URL}?${q}" target="_blank" rel="noopener">5-day forecast</a>`;
+  return `<a class="gramlink" href="${GRAM_URL}?${q}" target="_blank" rel="noopener">${T("5-day forecast")}</a>`;
 }
 function lastCompleteYear(month, months) {          // latest year whose chosen months have all passed
   const now = new Date(), y = now.getUTCFullYear(), m = now.getUTCMonth() + 1;
@@ -1074,10 +1110,10 @@ function gramLinks(s) {
     let list;
     if (sBy === "auto") {
       const a = autoSeasons(s); if (!a || a.none) return "";
-      list = [["best", a.longestAct.start, a.longestAct.len, a.n > 1 ? "longest active season" : "active season"], ["worst", a.longestQuiet.start, a.longestQuiet.len, a.n > 1 ? "longest quiet season" : "quiet season"]];
+      list = [["best", a.longestAct.start, a.longestAct.len, T(a.n > 1 ? "longest active season" : "active season")], ["worst", a.longestQuiet.start, a.longestQuiet.len, T(a.n > 1 ? "longest quiet season" : "quiet season")]];
     } else {
       const w = seasonOf(s); if (!w) return "";
-      list = [["best", w.actStart, sLen, "active season"], ["worst", w.quietStart, sLen, "quiet season"]];
+      list = [["best", w.actStart, sLen, T("active season")], ["worst", w.quietStart, sLen, T("quiet season")]];
     }
     const out = [];
     list.forEach(([k, st, len, lab]) => {
@@ -1092,7 +1128,7 @@ function gramLinks(s) {
 // ===================== Light: daylight, + civil twilight, or all hours =====================
 let light = "day";
 const LIGHT_SETS = { day: ["day"], twilight: ["day", "twilight"], all: ["day", "twilight", "night"] };
-const LIGHT_LAB = { day: "daylight hours (sun ≥ 0°)", twilight: "daylight and civil-twilight hours (sun ≥ −6°)", all: "all hours, day and night" };
+const LIGHT_LAB = { day: T("daylight hours (sun ≥ 0°)"), twilight: T("daylight and civil-twilight hours (sun ≥ −6°)"), all: T("all hours, day and night") };
 const lightLoaded = { day: true }, seasonLightLoaded = { day: true };
 const sumArr = (arrs) => { if (!arrs.length) return null; const out = arrs[0].map(r => Array.isArray(r) ? r.slice() : r); for (let k = 1; k < arrs.length; k++) arrs[k].forEach((r, i) => { if (Array.isArray(r)) r.forEach((v, j) => out[i][j] += v); else out[i] += r; }); return out; };
 async function ensureLight(cls) {
@@ -1121,15 +1157,15 @@ function applyLight() {
 }
 document.getElementById("light").addEventListener("change", async e => {
   const v = e.target.value, st = document.getElementById("status");
-  st.textContent = "Loading…";
+  st.textContent = T("Loading…");
   const prev = light;
   try {
     for (const c of LIGHT_SETS[v]) await ensureLight(c);
     light = v;
     if (mode === "layer" && src === "mh") await ensureMH();
     else if (mode === "layer" && src !== "mid") await ensureWin(src);
-  } catch (err) { light = prev; st.textContent = "Could not load those hours"; e.target.value = light; return; }
-  applyLight(); st.textContent = `${SITES.length} sites`; update();
+  } catch (err) { light = prev; st.textContent = T("Could not load those hours"); e.target.value = light; return; }
+  applyLight(); st.textContent = T("{n} sites", { n: SITES.length }); update();
 });
 
 // ===================== Seasons mode =====================
@@ -1138,8 +1174,8 @@ let SSET = null, seasonReady = false;
 let sMeas = "pres", sThr = 20, sView = "timing", sLen = 18, sDays = 50, sRegion = "all", sBy = "auto";
 const MIN_SWING = 0.12, MIN_RUN = 6, MIN_STEP = 0.07;   // automatic seasons: least swing of the 30-day curve, shortest season (pentads), least step between neighbouring seasons
 const NP = 73, LOW_MAX_DEFAULT = 40;
-const pDate = p => { const d = new Date(Date.UTC(2023, 0, 1 + Math.round(p * 5))); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
-const dDate = day => { const d = new Date(Date.UTC(2023, 0, 1 + ((Math.round(day) % 365) + 365) % 365)); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
+const pDate = p => { const d = new Date(Date.UTC(2023, 0, 1 + Math.round(p * 5))); return d.toLocaleDateString(LOC, { day: "numeric", month: "short", timeZone: "UTC" }); };
+const dDate = day => { const d = new Date(Date.UTC(2023, 0, 1 + ((Math.round(day) % 365) + 365) % 365)); return d.toLocaleDateString(LOC, { day: "numeric", month: "short", timeZone: "UTC" }); };
 const pSpan = (start, len) => `${dDate(start * 5)} – ${dDate((start + len) * 5 - 1)}`;
 
 async function loadSeason() {
@@ -1282,7 +1318,7 @@ function seasonCheck(s) {                          // {agree, luck, rel} for the
 const fmtLuck = l => isNaN(l) ? "–" : l < 0.005 ? "< 0.5%" : l < 0.1 ? (l * 100).toFixed(1) + "%" : Math.round(l * 100) + "%";
 function checkLine(s) {
   const k = seasonCheck(s); if (!k) return "";
-  return `<div>Season test: halves agree <b>${isNaN(k.agree) ? "–" : k.agree.toFixed(2)}</b> · chance by luck <b>${fmtLuck(k.luck)}</b> · reliability <b>${isNaN(k.rel) ? "–" : k.rel.toFixed(2)}</b></div>`;
+  return `<div>${T("Season test: halves agree <b>{a}</b> · chance by luck <b>{l}</b> · reliability <b>{r}</b>", { a: isNaN(k.agree) ? "–" : k.agree.toFixed(2), l: fmtLuck(k.luck), r: isNaN(k.rel) ? "–" : k.rel.toFixed(2) })}</div>`;
 }
 function daysAbove(s) {
   const c = series(s); if (!c) return NaN;
@@ -1304,10 +1340,10 @@ function seasonValue(s) {
   const w = seasonOf(s); if (!w) return NaN;
   return sView === "swing" ? w.act - w.quiet : sView === "active" ? w.act : w.quiet;
 }
-const TYPE_LAB = ["no clear season", "one season", "two seasons", "three or more"];
+const TYPE_LAB = ["no clear season", "one season", "two seasons", "three or more"].map(s => T(s));
 const TYPE_COL = ["#c9cfd4", "#2b8cbe", "#e6550d", "#756bb1"];
 const fmtSV = v => isNaN(v) ? "–" : sView === "days" ? `${Math.round(v)} d` : sView === "type" ? TYPE_LAB[v] : (sView === "timing" || sView === "swing" || sView === "agree" || sView === "reliab") ? v.toFixed(2) : pct(v);
-const measLabel = () => sMeas === "pres" ? `high cloud ≥ ${sThr}%` : `high cloud ≥ ${sThr}%, low ≤ ${(SSET && SSET.low_max) || LOW_MAX_DEFAULT}%`;
+const measLabel = () => sMeas === "pres" ? T("high cloud ≥ {t}%", { t: sThr }) : T("high cloud ≥ {t}%, low ≤ {l}%", { t: sThr, l: (SSET && SSET.low_max) || LOW_MAX_DEFAULT });
 function timingColor(c, rmax) {
   const hue = d3.interpolateRainbow(c.peak / NP), t = Math.min(1, c.R / rmax);
   return d3.interpolateRgb(getComputedStyle(document.documentElement).getPropertyValue("--land").trim() || "#ccc", hue)(0.12 + 0.88 * t);
@@ -1322,50 +1358,51 @@ function seasonUpdate() {
     const rmax = Math.max(0.05, good.length ? d3.quantile(good, 0.95) : 0.3);
     colorOf = (s, v) => timingColor(series(s), rmax);
     for (let i = 0; i < cv.width; i++) { ctx.fillStyle = d3.interpolateRainbow(i / cv.width); ctx.fillRect(i, 0, 1, cv.height); }
-    document.getElementById("lg0").textContent = "Jan"; document.getElementById("lg1").textContent = "Dec";
-    document.getElementById("lgnote").textContent = "Colour: when the high-cloud season peaks. Pale: hardly any season. Click a dot to add it below.";
+    document.getElementById("lg0").textContent = MONTHS[1]; document.getElementById("lg1").textContent = MONTHS[12];
+    document.getElementById("lgnote").textContent = T("Colour: when the high-cloud season peaks. Pale: hardly any season. Click a dot to add it below.");
   } else if (sView === "type") {
     colorOf = (s, v) => TYPE_COL[v];
     ctx.clearRect(0, 0, cv.width, cv.height);
     TYPE_COL.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * cv.width / 4, 0, cv.width / 4 - 2, cv.height); });
-    document.getElementById("lg0").textContent = "none"; document.getElementById("lg1").textContent = "1 · 2 · 3+";
-    document.getElementById("lgnote").textContent = "Grey: no clear season (the two halves of the record do not agree on a seasonal shape, or its swing could be weather alone). Blue: one active season a year; orange: two; purple: three or more.";
+    document.getElementById("lg0").textContent = T("none"); document.getElementById("lg1").textContent = "1 · 2 · 3+";
+    document.getElementById("lgnote").textContent = T("Grey: no clear season (the two halves of the record do not agree on a seasonal shape, or its swing could be weather alone). Blue: one active season a year; orange: two; purple: three or more.");
   } else {
     const max = sView === "days" ? 365 : (sView === "agree" || sView === "reliab") ? 1 : Math.max(0.02, good.length ? d3.quantile(good, 0.98) : 1);
     colorOf = (s, v) => d3.interpolateYlGnBu(0.08 + 0.92 * Math.min(1, v / max));
     for (let i = 0; i < cv.width; i++) { ctx.fillStyle = d3.interpolateYlGnBu(0.08 + 0.92 * i / cv.width); ctx.fillRect(i, 0, 1, cv.height); }
     document.getElementById("lg0").textContent = sView === "days" ? "0 d" : sView === "swing" ? "0" : "0%";
     document.getElementById("lg1").textContent = sView === "days" ? "365 d" : fmtSV(max);
-    document.getElementById("lgnote").textContent = "Click a dot to add its year curve below.";
+    document.getElementById("lgnote").textContent = T("Click a dot to add its year curve below.");
   }
   dots.attr("fill", (s, i) => isNaN(vals[i]) ? "none" : colorOf(s, vals[i]))
       .classed("off", (s, i) => isNaN(vals[i])).classed("kghide", s => !kgPass(s)).classed("on", s => picked.includes(s.n));
   dots.filter(s => picked.includes(s.n)).raise();
   const L = sLen * 5, auto = sBy === "auto";
   const titles = {
-    timing: `When the high-cloud season peaks (${measLabel()})`,
-    swing: auto ? `Seasonality index: highest minus lowest 30-day share (${measLabel()})` : `Seasonality index: best ${L} days minus worst ${L} days (${measLabel()})`,
-    type: `Number of active seasons a year, found from each site's curve (${measLabel()})`,
-    agree: `Does the season repeat? Agreement of the odd- and even-year averages, 2017–2025 (${measLabel()})`,
-    reliab: `Season reliability: share of each year's ups and downs that the average season explains (${measLabel()})`,
-    active: auto ? `Share of hours in each site's active season(s) (${measLabel()})` : `Share of hours in each site's best ${L} days (${measLabel()})`,
-    quiet: auto ? `Share of hours in each site's quiet season(s) (${measLabel()})` : `Share of hours in each site's worst ${L} days (${measLabel()})`,
-    days: `Days a year with at least ${sDays}% of the hours counted with ${measLabel()} (30-day average)`,
+    timing: T("When the high-cloud season peaks ({m})", { m: measLabel() }),
+    swing: auto ? T("Seasonality index: highest minus lowest 30-day share ({m})", { m: measLabel() }) : T("Seasonality index: best {L} days minus worst {L} days ({m})", { L, m: measLabel() }),
+    type: T("Number of active seasons a year, found from each site's curve ({m})", { m: measLabel() }),
+    agree: T("Does the season repeat? Agreement of the odd- and even-year averages, 2017–2025 ({m})", { m: measLabel() }),
+    reliab: T("Season reliability: share of each year's ups and downs that the average season explains ({m})", { m: measLabel() }),
+    active: auto ? T("Share of hours in each site's active season(s) ({m})", { m: measLabel() }) : T("Share of hours in each site's best {L} days ({m})", { L, m: measLabel() }),
+    quiet: auto ? T("Share of hours in each site's quiet season(s) ({m})", { m: measLabel() }) : T("Share of hours in each site's worst {L} days ({m})", { L, m: measLabel() }),
+    days: T("Days a year with at least {d}% of the hours counted with {m} (30-day average)", { d: sDays, m: measLabel() }),
   };
   document.getElementById("maptitle").textContent = titles[sView] + ` · ${LIGHT_LAB[light]} · ECMWF 9 km, ${SSET.years[0]}–${SSET.years[1]}`;
-  document.getElementById("fphelp").textContent = `Year curve: share of the hours counted (30-day average). Grey bands: high cloud ≥ 20% split into thin (20–40%), medium (50–70%) and sheet (80–100%) cover of the model's 9 km box. Line: ${measLabel()}. ${auto ? "Shaded: active seasons found from the curve; grey: quiet seasons." : `Shaded: best ${L} days; grey: worst ${L} days.`} Click a curve to see each year.`;
+  document.getElementById("fphelp").textContent = `${T("Year curve: share of the hours counted (30-day average). Grey bands: high cloud ≥ 20% split into thin (20–40%), medium (50–70%) and sheet (80–100%) cover of the model's 9 km box. Line: {m}.", { m: measLabel() })} ${auto ? T("Shaded: active seasons found from the curve; grey: quiet seasons.") : T("Shaded: best {L} days; grey: worst {L} days.", { L })} ${T("Click a curve to see each year.")}`;
   const cards = document.getElementById("cards"); cards.innerHTML = "";
   const chosen = picked.map(n => SITES.find(s => s.n === n)).filter(Boolean);
-  if (!chosen.length) cards.innerHTML = `<p class="empty">Add a site with the search box, or click a dot on the map.</p>`;
+  if (!chosen.length) cards.innerHTML = `<p class="empty">${T("Add a site with the search box, or click a dot on the map.")}</p>`;
   chosen.forEach(s => cards.appendChild(seasonCard(s)));
   const rankVal = sView === "type" ? SITES.map(s => { const c = series(s), a = autoSeasons(s); return c && a && !a.none && (c.A1 + c.A2) ? c.A2 / (c.A1 + c.A2) : NaN; }) : vals;
   const ranked = SITES.map((s, i) => [s, rankVal[i]]).filter(x => !isNaN(x[1])).sort((a, b) => b[1] - a[1]);
-  const fmtR = v => sView === "type" ? `half-year share ${v.toFixed(2)}` : fmtSV(v);
+  const fmtR = v => sView === "type" ? T("half-year share {v}", { v: v.toFixed(2) }) : fmtSV(v);
   const rl = (el, arr) => { el.innerHTML = ""; arr.forEach(([s, v]) => { const li = document.createElement("li"); li.innerHTML = `${s.n}<span>${fmtR(v)}</span>`; li.addEventListener("click", () => addSite(s.n)); el.appendChild(li); }); };
   const rname = { agree: "most repeatable season", reliab: "most reliable season", timing: "most seasonal", swing: "largest seasonal swing", type: "strongest second season", active: auto ? "highest active-season share" : "highest best-season share", quiet: auto ? "highest quiet-season share" : "highest worst-season share", days: "most days above the threshold" };
   const lname = { agree: "least repeatable season", reliab: "least reliable season", timing: "least seasonal", swing: "smallest seasonal swing", type: "most purely one-season", active: auto ? "lowest active-season share" : "lowest best-season share", quiet: auto ? "lowest quiet-season share" : "lowest worst-season share", days: "fewest days above the threshold" };
-  document.getElementById("toph").textContent = rname[sView][0].toUpperCase() + rname[sView].slice(1);
-  document.getElementById("both").textContent = lname[sView][0].toUpperCase() + lname[sView].slice(1);
+  const rn = T(rname[sView]), ln = T(lname[sView]);
+  document.getElementById("toph").textContent = rn[0].toUpperCase() + rn.slice(1);
+  document.getElementById("both").textContent = ln[0].toUpperCase() + ln.slice(1);
   rl(document.getElementById("top"), ranked.slice(0, 20));
   rl(document.getElementById("bot"), ranked.slice(-20).reverse());
   drawStrip();
@@ -1424,7 +1461,7 @@ function yearCurve(s, opts = {}) {
     let d = ""; c.smooth.forEach((v, p) => { if (isNaN(v)) return; d += (d && !isNaN(c.smooth[p - 1]) ? "L" : "M") + `${x(p + 0.5)},${y(v)}`; });
     svg += `<path d="${d}" class="ycl"/>`;
   }
-  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach((t, i) => {
+  MINI.forEach((t, i) => {
     svg += `<text x="${x((i + 0.5) * NP / 12)}" y="${Ht - 3}" class="yct" text-anchor="middle">${t}</text>`;
   });
   return svg + "</svg>";
@@ -1438,35 +1475,35 @@ function coverSplit(s, pentads) {                 // thin / medium / sheet share
 function seasonCard(s) {
   const card = document.createElement("div"); card.className = "card"; card.dataset.site = s.n;
   const c = series(s), w = seasonOf(s), L = sLen * 5;
-  let stats = "No seasonal data for this site.";
+  let stats = T("No seasonal data for this site.");
   if (c && sBy === "auto") {
-    const a = autoSeasons(s), cs = x => x ? `thin ${pct(x[0])} · medium ${pct(x[1])} · sheet ${pct(x[2])}` : "–";
-    const harmTxt = `peak ${pDate(c.peak)} · half-year share ${(c.A1 + c.A2) ? (c.A2 / (c.A1 + c.A2)).toFixed(2) : "–"} (0: one wave a year, 1: two)`;
+    const a = autoSeasons(s), cs = x => x ? T("thin {a} · medium {b} · sheet {c}", { a: pct(x[0]), b: pct(x[1]), c: pct(x[2]) }) : "–";
+    const harmTxt = T("peak {p} · half-year share {h} (0: one wave a year, 1: two)", { p: pDate(c.peak), h: (c.A1 + c.A2) ? (c.A2 / (c.A1 + c.A2)).toFixed(2) : "–" });
     if (!a || a.none) {
-      const k = a && a.test, why = k ? [k.agree < AGREE_MIN ? `the odd- and even-year halves agree only ${k.agree.toFixed(2)} (needs ${AGREE_MIN})` : "", !(k.luck < LUCK_MAX) ? `a swing this size comes from weather alone ${fmtLuck(k.luck)} of the time` : ""].filter(Boolean).join("; ")
-        : `the 30-day curve swings only ${a && !isNaN(a.amp) ? Math.round(a.amp * 100) : "–"} points`;
-      stats = `<div><b>No clear season</b>: ${why}.</div>${checkLine(s)}<div>${harmTxt}</div>`;
+      const k = a && a.test, why = k ? [k.agree < AGREE_MIN ? T("the odd- and even-year halves agree only {a} (needs {n})", { a: k.agree.toFixed(2), n: AGREE_MIN }) : "", !(k.luck < LUCK_MAX) ? T("a swing this size comes from weather alone {l} of the time", { l: fmtLuck(k.luck) }) : ""].filter(Boolean).join("; ")
+        : T("the 30-day curve swings only {n} points", { n: a && !isNaN(a.amp) ? Math.round(a.amp * 100) : "–" });
+      stats = `<div><b>${T("No clear season")}</b>: ${why}.</div>${checkLine(s)}<div>${harmTxt}</div>`;
     }
     else {
       const pts = (r) => Array.from({ length: r.len }, (_, j) => (r.start + j) % NP);
       const actP = a.runs.filter(r => r.hi).flatMap(pts), quiP = a.runs.filter(r => !r.hi).flatMap(pts);
-      stats = `<div><b>${TYPE_LAB[Math.min(3, a.n)][0].toUpperCase() + TYPE_LAB[Math.min(3, a.n)].slice(1)}</b> · seasonality index <b>${a.amp.toFixed(2)}</b> · break at ${pct(a.thr)}</div>` +
-        a.runs.slice().sort((p, q) => p.start - q.start).map(r => `<div>${r.hi ? "Active" : "Quiet"} ${pSpan(r.start, r.len)} (${r.len * 5} d): <b>${pct(r.share)}</b></div>`).join("") +
-        checkLine(s) + `<div>${harmTxt}</div><div>Days with ≥ ${sDays}%: <b>${Math.round(daysAbove(s))}</b></div>
-         <div>High-cloud cover, active: ${cs(coverSplit(s, actP))}</div><div>High-cloud cover, quiet: ${cs(coverSplit(s, quiP))}</div>`;
+      stats = `<div><b>${TYPE_LAB[Math.min(3, a.n)][0].toUpperCase() + TYPE_LAB[Math.min(3, a.n)].slice(1)}</b> · ${T("seasonality index <b>{v}</b> · break at {b}", { v: a.amp.toFixed(2), b: pct(a.thr) })}</div>` +
+        a.runs.slice().sort((p, q) => p.start - q.start).map(r => `<div>${r.hi ? T("Active") : T("Quiet")} ${pSpan(r.start, r.len)} (${r.len * 5} d): <b>${pct(r.share)}</b></div>`).join("") +
+        checkLine(s) + `<div>${harmTxt}</div><div>${T("Days with ≥ {d}%:", { d: sDays })} <b>${Math.round(daysAbove(s))}</b></div>
+         <div>${T("High-cloud cover, active:")} ${cs(coverSplit(s, actP))}</div><div>${T("High-cloud cover, quiet:")} ${cs(coverSplit(s, quiP))}</div>`;
     }
   } else if (c && w) {
     // coverage split in the best season, of hours with high cloud >= 20 %
     const split = st => { let th = 0, me = 0, sh = 0; for (let j = 0; j < sLen; j++) { const r = s.S.h[(st + j) % NP]; for (let b = 2; b <= 10; b++) { const k = r[b] + r[11 + b]; if (b <= 4) th += k; else if (b <= 7) me += k; else sh += k; } } const t = th + me + sh; return t ? [th / t, me / t, sh / t] : null; };
     const sa = split(w.actStart), sq = split(w.quietStart);
-    stats = `<div>Best ${L} days: <b>${pct(w.act)}</b> · ${pSpan(w.actStart, sLen)}</div>
-      <div>Worst ${L} days: <b>${pct(w.quiet)}</b> · ${pSpan(w.quietStart, sLen)}</div>
-      <div>Seasonality index <b>${(w.act - w.quiet).toFixed(2)}</b> · peak ${pDate(c.peak)} · concentration ${c.R.toFixed(2)}</div>
-      <div>Days with ≥ ${sDays}%: <b>${Math.round(daysAbove(s))}</b></div>
-      ${sa ? `<div>High-cloud cover, best season: thin ${pct(sa[0])} · medium ${pct(sa[1])} · sheet ${pct(sa[2])}</div>` : ""}
-      ${sq ? `<div>High-cloud cover, worst season: thin ${pct(sq[0])} · medium ${pct(sq[1])} · sheet ${pct(sq[2])}</div>` : ""}`;
+    stats = `<div>${T("Best {L} days:", { L })} <b>${pct(w.act)}</b> · ${pSpan(w.actStart, sLen)}</div>
+      <div>${T("Worst {L} days:", { L })} <b>${pct(w.quiet)}</b> · ${pSpan(w.quietStart, sLen)}</div>
+      <div>${T("Seasonality index <b>{v}</b> · peak {p} · concentration {r}", { v: (w.act - w.quiet).toFixed(2), p: pDate(c.peak), r: c.R.toFixed(2) })}</div>
+      <div>${T("Days with ≥ {d}%:", { d: sDays })} <b>${Math.round(daysAbove(s))}</b></div>
+      ${sa ? `<div>${T("High-cloud cover, best season:")} ${T("thin {a} · medium {b} · sheet {c}", { a: pct(sa[0]), b: pct(sa[1]), c: pct(sa[2]) })}</div>` : ""}
+      ${sq ? `<div>${T("High-cloud cover, worst season:")} ${T("thin {a} · medium {b} · sheet {c}", { a: pct(sq[0]), b: pct(sq[1]), c: pct(sq[2]) })}</div>` : ""}`;
   }
-  card.innerHTML = `<div class="head"><span class="name">${s.n}</span><span class="chip"><button type="button" aria-label="Remove ${s.n}">Remove</button></span></div>
+  card.innerHTML = `<div class="head"><span class="name">${s.n}</span><span class="chip"><button type="button" aria-label="${T("Remove {s}", { s: s.n })}">${T("Remove")}</button></span></div>
     <div class="meta">${fmtLat(s.la)} ${fmtLon(s.lo)}${s.el != null ? " · " + s.el + " m" : ""}${KG ? " · Köppen " + kgLabel(s.kg) : ""} · ${measLabel()}</div>
     ${yearCurve(s, { big: true, season: true }) || ""}
     <div class="sstats">${stats}</div>
@@ -1516,16 +1553,16 @@ const MODEL_CHANGES = [{ date: "2021-10-12", cyc: "47r3" }, { date: "2026-05-12"
 async function openYears(s) {
   const modal = document.getElementById("ymodal"), body = document.getElementById("ybody");
   document.getElementById("ytitle").textContent = s.n;
-  document.getElementById("ymeta").textContent = `${measLabel()} · ${LIGHT_LAB[light]} · 30-day averages`;
-  body.innerHTML = `<p class="empty">Loading the years…</p>`; modal.hidden = false;
+  document.getElementById("ymeta").textContent = `${measLabel()} · ${LIGHT_LAB[light]} · ${T("30-day averages")}`;
+  body.innerHTML = `<p class="empty">${T("Loading the years…")}</p>`; modal.hidden = false;
   let blk;
   try { blk = await yearBlock(s); } catch (e) { blk = null; }
-  if (!blk) { body.innerHTML = `<p class="empty">No year-by-year data for this site yet.</p>`; return; }
+  if (!blk) { body.innerHTML = `<p class="empty">${T("No year-by-year data for this site yet.")}</p>`; return; }
   const c = series(s), a = sBy === "auto" ? autoSeasons(s) : null, avg = c.smooth, valid = c.valid;
   const years = YIDX.years, rows = years.map((y, yi) => { const r = yearSeries(blk, yi); return { y, ...r, sm: smooth30(r.tot, r.m, valid) }; });
   // heat strip: years x pentads
   const cw = 9, ch = 14, padL = 36, padT = 16, W2 = padL + NP * cw, H2 = padT + rows.length * ch, dpr = Math.max(2, window.devicePixelRatio || 1);
-  let heat = `<canvas id="yheat" width="${W2 * dpr}" height="${H2 * dpr}" style="aspect-ratio:${W2}/${H2}"></canvas><div class="ylg"><span>0%</span><canvas id="yheatlg" width="160" height="8"></canvas><span>100%</span><span>share, 30-day average; blank: no data yet</span></div>`;
+  let heat = `<canvas id="yheat" width="${W2 * dpr}" height="${H2 * dpr}" style="aspect-ratio:${W2}/${H2}"></canvas><div class="ylg"><span>0%</span><canvas id="yheatlg" width="160" height="8"></canvas><span>100%</span><span>${T("share, 30-day average; blank: no data yet")}</span></div>`;
   // small multiples
   const ymax = Math.min(1, Math.max(0.1, Math.ceil(d3.max(rows.flatMap(r => r.sm.filter(v => !isNaN(v))).concat(avg.filter(v => !isNaN(v)))) * 10) / 10));
   const Wd = 700, Hr = 44, pl = 34, x = p => pl + (Wd - pl - 4) * p / NP, yv = (v, h) => 3 + (h - 6) * (1 - v / ymax);
@@ -1550,7 +1587,7 @@ async function openYears(s) {
     MODEL_CHANGES.filter(c => c.y === r.y).forEach(c => { mult += `<line x1="${x(c.pos)}" x2="${x(c.pos)}" y1="1" y2="${Hr - 1}" class="ymc"/><text x="${x(c.pos) + 3}" y="11" class="ymct">IFS ${c.cyc}</text>`; });
     mult += `</g>`;
   });
-  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach((tx, i) => { mult += `<text x="${x((i + 0.5) * NP / 12)}" y="${rows.length * Hr + 12}" class="yct" text-anchor="middle">${tx}</text>`; });
+  MINI.forEach((tx, i) => { mult += `<text x="${x((i + 0.5) * NP / 12)}" y="${rows.length * Hr + 12}" class="yct" text-anchor="middle">${tx}</text>`; });
   mult += `</svg>`;
   // numbers on the variability
   const shareIn = (r, ps) => { let T = 0, M = 0; ps.forEach(p => { if (valid[p]) { T += r.tot[p]; M += r.m[p]; } }); return T ? M / T : NaN; };
@@ -1560,11 +1597,11 @@ async function openYears(s) {
   if (whole.length) {
     const yearShare = whole.map(r => [r.y, shareIn(r, allP)]), mean = d3.mean(yearShare, d => d[1]);
     const hi = yearShare.reduce((m, d) => d[1] > m[1] ? d : m), lo = yearShare.reduce((m, d) => d[1] < m[1] ? d : m);
-    stats += `<div>Whole year: <b>${pct(mean)}</b> on average; highest <b>${hi[0]}</b> ${pct(hi[1])}, lowest <b>${lo[0]}</b> ${pct(lo[1])}</div>`;
+    stats += `<div>${T("Whole year: <b>{m}</b> on average; highest <b>{hy}</b> {h}, lowest <b>{ly}</b> {l}", { m: pct(mean), hy: hi[0], h: pct(hi[1]), ly: lo[0], l: pct(lo[1]) })}</div>`;
     if (a && !a.none) {
       const L = a.longestAct, actP = Array.from({ length: L.len }, (_, j) => (L.start + j) % NP);
       const sh = whole.map(r => [r.y, shareIn(r, actP)]), shHi = sh.reduce((m, d) => d[1] > m[1] ? d : m), shLo = sh.reduce((m, d) => d[1] < m[1] ? d : m);
-      stats += `<div>Main active season (${pSpan(L.start, L.len)}): highest <b>${shHi[0]}</b> ${pct(shHi[1])}, lowest <b>${shLo[0]}</b> ${pct(shLo[1])}, spread ${Math.round((shHi[1] - shLo[1]) * 100)} points</div>`;
+      stats += `<div>${T("Main active season ({s}): highest <b>{hy}</b> {h}, lowest <b>{ly}</b> {l}, spread {d} points", { s: pSpan(L.start, L.len), hy: shHi[0], h: pct(shHi[1]), ly: shLo[0], l: pct(shLo[1]), d: Math.round((shHi[1] - shLo[1]) * 100) })}</div>`;
       // start of each year's main active spell: the spell overlapping the average's main season most
       const starts = [];
       rows.forEach(r => {
@@ -1575,23 +1612,23 @@ async function openYears(s) {
       if (starts.length >= 3 && L.start + L.len <= NP) {
         const ss = starts.map(d => d[1]).sort((p, q) => p - q), ee = starts.filter(d => d[2] < NP).map(d => d[2]).sort((p, q) => p - q);
         const e = starts.reduce((m, d) => d[1] < m[1] ? d : m), l = starts.reduce((m, d) => d[1] > m[1] ? d : m);
-        stats += `<div>Main season starts: typically <b>${dDate(d3.median(ss) * 5)}</b>; earliest ${dDate(e[1] * 5)} (${e[0]}), latest ${dDate(l[1] * 5)} (${l[0]})</div>`;
-        if (ee.length >= 3) stats += `<div>and ends: typically <b>${dDate(d3.median(ee) * 5 - 1)}</b>, between ${dDate(ee[0] * 5 - 1)} and ${dDate(ee[ee.length - 1] * 5 - 1)}</div>`;
-      } else if (L.start + L.len > NP) stats += `<div>The main season runs over the turn of the year, so its yearly start dates are not compared here.</div>`;
-    } else stats += `<div>No clear season in the average curve, so season dates are not compared year by year.</div>`;
+        stats += `<div>${T("Main season starts: typically <b>{t}</b>; earliest {e} ({ey}), latest {l} ({ly})", { t: dDate(d3.median(ss) * 5), e: dDate(e[1] * 5), ey: e[0], l: dDate(l[1] * 5), ly: l[0] })}</div>`;
+        if (ee.length >= 3) stats += `<div>${T("and ends: typically <b>{t}</b>, between {a} and {b}", { t: dDate(d3.median(ee) * 5 - 1), a: dDate(ee[0] * 5 - 1), b: dDate(ee[ee.length - 1] * 5 - 1) })}</div>`;
+      } else if (L.start + L.len > NP) stats += `<div>${T("The main season runs over the turn of the year, so its yearly start dates are not compared here.")}</div>`;
+    } else stats += `<div>${T("No clear season in the average curve, so season dates are not compared year by year.")}</div>`;
     const k = seasonCheck(s);
-    if (k) stats += `<div>Halves agree <b>${isNaN(k.agree) ? "–" : k.agree.toFixed(2)}</b> (is the season there?) · chance by luck <b>${fmtLuck(k.luck)}</b> · reliability <b>${isNaN(k.rel) ? "–" : k.rel.toFixed(2)}</b> (will it be there in a given year?)</div>`;
-    stats += `<div>${whole.length} whole years (${whole[0].y}–${whole[whole.length - 1].y})${rows.length > whole.length ? `; ${rows[rows.length - 1].y} so far, to ${YIDX.last.slice(0, 10)}` : ""}.</div>`;
+    if (k) stats += `<div>${T("Halves agree <b>{a}</b> (is the season there?) · chance by luck <b>{l}</b> · reliability <b>{r}</b> (will it be there in a given year?)", { a: isNaN(k.agree) ? "–" : k.agree.toFixed(2), l: fmtLuck(k.luck), r: isNaN(k.rel) ? "–" : k.rel.toFixed(2) })}</div>`;
+    stats += `<div>${T("{n} whole years ({a}–{b})", { n: whole.length, a: whole[0].y, b: whole[whole.length - 1].y })}${rows.length > whole.length ? T("; {y} so far, to {d}", { y: rows[rows.length - 1].y, d: YIDX.last.slice(0, 10) }) : ""}.</div>`;
   }
-  body.innerHTML = `<div class="ysec">Average ${years[0]}–${years[years.length - 1] - (rows.length > whole.length ? 1 : 0)}</div>${yearCurve(s, { wide: true, season: mode === "season" }) || ""}
-    <div class="ysec">Year by year</div>${heat}<div class="yrows" style="margin-top:8px">${mult}</div>
-    <div class="ysec">Variability</div><div class="ystats">${stats}</div>
-    <p class="note" style="margin:10px 0 0">Year panels share one scale, 0 to ${Math.round(ymax * 100)}%. Thin grey line in each year: the multi-year average. Shaded: that year's spells above ${clear ? "the average curve's break value" : "the average curve's median (it has no clear season)"}${thr != null ? ` (${pct(thr)})` : ""}, gaps under 30 days closed. Shading that wanders from year to year means the season is not reliable. <span style="color:#c4402f">Red marks</span>: ECMWF model upgrades that changed how the model makes cloud (12 Oct 2021, IFS cycle 47r3; 12 May 2026, cycle 50r1), so years on either side are not fully comparable; see <a href="methods/#upgrades" target="_blank" rel="noopener">Methods</a>.</p>`;
+  body.innerHTML = `<div class="ysec">${T("Average {a}–{b}", { a: years[0], b: years[years.length - 1] - (rows.length > whole.length ? 1 : 0) })}</div>${yearCurve(s, { wide: true, season: mode === "season" }) || ""}
+    <div class="ysec">${T("Year by year")}</div>${heat}<div class="yrows" style="margin-top:8px">${mult}</div>
+    <div class="ysec">${T("Variability")}</div><div class="ystats">${stats}</div>
+    <p class="note" style="margin:10px 0 0">${T("Year panels share one scale, 0 to {m}%. Thin grey line in each year: the multi-year average. Shaded: that year's spells above {b}{t}, gaps under 30 days closed. Shading that wanders from year to year means the season is not reliable. <span style=\"color:#c4402f\">Red marks</span>: ECMWF model upgrades that changed how the model makes cloud (12 Oct 2021, IFS cycle 47r3; 12 May 2026, cycle 50r1), so years on either side are not fully comparable; see <a href=\"methods/#upgrades\" target=\"_blank\" rel=\"noopener\">Methods</a>.", { m: Math.round(ymax * 100), b: clear ? T("the average curve's break value") : T("the average curve's median (it has no clear season)"), t: thr != null ? ` (${pct(thr)})` : "" })}</p>`;
   // paint the heat strip
   const cv = document.getElementById("yheat"), ctx = cv.getContext("2d"), fg = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#666";
   ctx.scale(dpr, dpr);
   ctx.font = "10px IBM Plex Mono, monospace"; ctx.fillStyle = fg; ctx.textAlign = "center";
-  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach((tx, i) => ctx.fillText(tx, padL + (i + 0.5) * NP / 12 * cw, 10));
+  MINI.forEach((tx, i) => ctx.fillText(tx, padL + (i + 0.5) * NP / 12 * cw, 10));
   rows.forEach((r, i) => {
     ctx.textAlign = "right"; ctx.fillStyle = fg; ctx.fillText(String(r.y), padL - 5, padT + i * ch + 10);
     r.sm.forEach((v, p) => { if (isNaN(v)) return; ctx.fillStyle = d3.interpolateYlGnBu(0.08 + 0.92 * Math.min(1, v)); ctx.fillRect(padL + p * cw, padT + i * ch, cw, ch - 1); });
@@ -1629,7 +1666,7 @@ function drawStrip() {
   });
   const fg = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#666";
   ctx.font = "10px IBM Plex Mono, monospace"; ctx.fillStyle = fg; ctx.textAlign = "center";
-  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach((t, i) => ctx.fillText(t, padL + (i + 0.5) * NP / 12 * cellW, 10));
+  MINI.forEach((t, i) => ctx.fillText(t, padL + (i + 0.5) * NP / 12 * cellW, 10));
   for (let r = 0; r < rows; r++) {
     for (let p = 0; p < NP; p++) {
       let t = 0, m = 0;
@@ -1651,10 +1688,10 @@ function stripTip(ev) {
   if (!g) return;
   const r0 = cv.getBoundingClientRect(), sx = cv.width / r0.width, px = (ev.clientX - r0.left) * sx, py = (ev.clientY - r0.top) * sx;
   const p = Math.floor((px - m.padL) / m.cellW), r = Math.floor((py - m.padT) / m.cellH);
-  if (p < 0 || p >= NP || r < 0 || r >= g.N.length || !g.N[r]) { tipS.textContent = "Hover the strip for values."; return; }
+  if (p < 0 || p >= NP || r < 0 || r >= g.N.length || !g.N[r]) { tipS.textContent = T("Hover the strip for values."); return; }
   let t = 0, k = 0; for (let j = -3; j < 3; j++) { const q = (p + j + NP) % NP; t += g.T[r][q]; k += g.M[r][q]; }
   const la = m.top - r * m.band;
-  tipS.textContent = `${la - m.band}°–${la}° · around ${pDate(p + 0.5)} · ${t ? pct(k / t) : "–"} of the hours counted with ${measLabel()} · ${g.N[r]} sites`;
+  tipS.textContent = T("{a}°–{b}° · around {d} · {p} of the hours counted with {m} · {n} sites", { a: la - m.band, b: la, d: pDate(p + 0.5), p: t ? pct(k / t) : "–", m: measLabel(), n: g.N[r] });
 }
 
 document.getElementById("smeas").addEventListener("change", e => { sMeas = e.target.value; update(); });
@@ -1754,9 +1791,9 @@ function dSymLine(d) {
   const sym = (svg, name, color) => `<span class="dsym" role="img" tabindex="0" aria-label="${esc(name)}" title="${esc(name)}" data-name="${esc(name)}"${color ? ` style="color:${color}"` : ""}>${svg}</span>`;
   const city = d.light === "artificial" && d.lightsub === "city";
   const out = [];
-  if (d.light) out.push(sym(D_SYM[city ? "city" : d.light] || D_SYM.sun, city ? "City lights" : (D_SYMNAME[d.light] || d.light) + (d.light === "planet" && d.body ? ": " + d.body : ""), D_LIGHT[d.light]));
-  (d.cloud || []).forEach(c => out.push(sym(D_SYM[c] || D_SYM.crystal, D_SYMNAME[c] || c)));
-  (d.surface || []).forEach(s => out.push(sym(D_SYM[s] || D_SYM.crystal, D_SYMNAME[s] || "On " + s.toLowerCase())));
+  if (d.light) out.push(sym(D_SYM[city ? "city" : d.light] || D_SYM.sun, city ? T("City lights") : T(D_SYMNAME[d.light] || d.light) + (d.light === "planet" && d.body ? ": " + d.body : ""), D_LIGHT[d.light]));
+  (d.cloud || []).forEach(c => out.push(sym(D_SYM[c] || D_SYM.crystal, T(D_SYMNAME[c] || c))));
+  (d.surface || []).forEach(s => out.push(sym(D_SYM[s] || D_SYM.crystal, D_SYMNAME[s] ? T(D_SYMNAME[s]) : T("On {s}", { s: T(s).toLowerCase() }))));
   return `<div class="dlight">${out.join("")}<span class="dsymlab" aria-hidden="true"></span></div>`;
 }
 function wireSyms(el) {
@@ -1778,7 +1815,7 @@ document.querySelectorAll("#dlight button").forEach(b => b.insertAdjacentHTML("a
 document.querySelectorAll("#dcloud button").forEach(b => D_SYM[b.dataset.v] && b.insertAdjacentHTML("afterbegin", `<span class="bsym">${D_SYM[b.dataset.v]}</span>`));
 // a display's dates, the end shortened to what differs: 2016-01-06–07, 2016-01-31–02-01
 const dRange = d => {
-  const a = d.date || "date unknown", b = d.enddate;
+  const a = d.date || T("date unknown"), b = d.enddate;
   if (!b || b === a || !/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(b)) return b && b !== a ? `${a}–${b}` : a;
   return `${a}–${a.slice(0, 7) === b.slice(0, 7) ? b.slice(8) : a.slice(0, 4) === b.slice(0, 4) ? b.slice(5) : b}`;
 };
@@ -1788,6 +1825,7 @@ let DISP = null, DFORMS = {}, dispLoading = null, dispPicked = [], dispSel = [],
 const dState = { q: "", y0: null, y1: null, light: new Set(["sun", "moon", "planet", "fireball", "artificial"]), cloud: new Set(["High", "Mid", "Punch hole cloud", "Low", "Ice fog", "Contrail", "Thrown snow", "Falling from trees", "Surface"]), firsts: false };
 // ---------- news: the newest item as one line above the controls; click for the full text, photos and earlier items ----------
 const NEWS = __NEWS__;
+const nT = (it, k) => (LANG === "es" && it[k + "_es"]) || it[k];      // a news item's title or text in the page's language, English when there is no translation
 const NEWS_POS = "top";
 (function newsInit() {
   const box = document.getElementById("news"), dlg = document.getElementById("newsbox");
@@ -1796,19 +1834,22 @@ const NEWS_POS = "top";
   // links in news text: [label](https://…); the strip shows the label only, the opened news a working link
   const linked = s => e(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, l, u) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`);
   const plain = s => String(s ?? "").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1");
-  const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
   const n = NEWS[0];
   // where the strip sits: "top" (under the header, Marko's choice) or "below" (under the map)
   if (NEWS_POS === "below") { const mp = document.getElementById("displegend").closest(".panel"); mp.after(box); box.classList.add("below"); }
-  const FK = { world: ["world first", "★"], national: ["national first", ""], possible: ["possible national first", "?"] };
-  const flag1 = f => FK[f.kind] ? `<div class="nflag ${f.kind}"><div class="fw"><img src="data/flags/${e(f.cc)}.svg" alt="${e(f.country)}">${FK[f.kind][1] ? `<span class="mark" aria-hidden="true">${FK[f.kind][1]}</span>` : ""}</div><span>${FK[f.kind][0]}</span></div>` : "";
+  const FK = { world: [T("world first"), "★"], national: [T("national first"), ""], possible: [T("possible national first"), "?"] };
+  const cty = f => (REGION && f.cc && REGION.of(f.cc.toUpperCase())) || f.country;
+  const credit = ph => (LANG === "es" && ph.credit_es) || (TR && /^Credit: /.test(ph.credit) ? T("Credit: {n}", { n: ph.credit.slice(8) }) : T(ph.credit));
+  const flag1 = f => FK[f.kind] ? `<div class="nflag ${f.kind}"><div class="fw"><img src="data/flags/${e(f.cc)}.svg" alt="${e(cty(f))}">${FK[f.kind][1] ? `<span class="mark" aria-hidden="true">${FK[f.kind][1]}</span>` : ""}</div><span>${FK[f.kind][0]}</span></div>` : "";
   const flagOf = it => (it.flags || []).length ? `<div class="nflags">${it.flags.map(flag1).join("")}</div>` : "";
-  box.innerHTML = flagOf(n) + `<div class="ntext"><span class="nlabel">News</span>${e(fmt(n.date))} · <span class="ntitle">${e(n.title)}</span> ${e(plain(n.text))}</div>` +
+  box.innerHTML = flagOf(n) + `<div class="ntext"><span class="nlabel">${T("News")}</span>${e(fmt(n.date))} · <span class="ntitle">${e(nT(n, "title"))}</span> ${e(plain(nT(n, "text")))}</div>` +
     (n.photos?.length ? `<div class="nthumbs">${n.photos.filter(ph => ph.strip !== false).slice(0, 3).map(ph => `<img src="data/news/${e(ph.file)}" alt="" loading="lazy">`).join("")}</div>` : "");
   box.hidden = false;
-  dlg.innerHTML = `<button type="button" class="nclose" aria-label="Close">×</button>` + NEWS.map((it, i) => `<article id="news-${i}">
-    <div class="nhead">${flagOf(it)}<div><div class="ndate">${e(fmt(it.date))}</div><h3>${e(it.title)}</h3></div></div><p>${linked(it.text)}</p>${(it.displays || []).length ? `<p><button type="button" class="ngo" data-ids="${e(it.displays.join(","))}">${it.displays.length > 1 ? `Open the ${it.displays.length} display cards` : "Open the display card"}</button></p>` : ""}
-    ${it.photos?.length ? `<div class="nphotos">${it.photos.slice(0, 3).map(ph => `<figure><img src="data/news/${e(ph.file)}" alt="${e(ph.alt || "")}" loading="lazy">${ph.credit ? `<figcaption>${e(ph.credit)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}</article>`).join("");
+  dlg.setAttribute("aria-label", T("News"));
+  dlg.innerHTML = `<button type="button" class="nclose" aria-label="${T("Close")}">×</button>` + NEWS.map((it, i) => `<article id="news-${i}">
+    <div class="nhead">${flagOf(it)}<div><div class="ndate">${e(fmt(it.date))}</div><h3>${e(nT(it, "title"))}</h3></div></div>${nT(it, "text").split(/\n\s*\n/).map(p => `<p>${linked(p)}</p>`).join("")}${(it.displays || []).length ? `<p><button type="button" class="ngo" data-ids="${e(it.displays.join(","))}">${it.displays.length > 1 ? T("Open the {n} display cards", { n: it.displays.length }) : T("Open the display card")}</button></p>` : ""}
+    ${it.photos?.length ? `<div class="nphotos">${it.photos.slice(0, 3).map(ph => `<figure><img src="data/news/${e(ph.file)}" alt="${e((LANG === "es" && ph.alt_es) || ph.alt || "")}" loading="lazy">${ph.credit ? `<figcaption>${e(credit(ph))}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}</article>`).join("");
   const open = () => dlg.showModal();
   // a display card's "In the news" link opens the news at that item
   window.openNews = i => { dlg.showModal(); const a = document.getElementById(`news-${i}`); if (a) setTimeout(() => { dlg.scrollTop = a.offsetTop - 12; }, 30); };
@@ -1835,9 +1876,10 @@ document.getElementById("aboutbtn").addEventListener("click", ev => {
   b.setAttribute("aria-expanded", on); a.hidden = !on;
 });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-const obsH = n => /^unknown$/i.test(String(n).trim()) ? "<i>unknown</i>" : esc(n);
+const obsH = n => /^unknown$/i.test(String(n).trim()) ? `<i>${T("unknown")}</i>` : esc(n);
 const obsList = a => a.map(obsH).join(", ");
-const dName = d => [d.place, d.country].filter(Boolean).join(", ") || "Unknown place";
+const cName = d => (REGION && d.cc && (() => { try { return REGION.of(d.cc.toUpperCase()); } catch (e) { return null; } })()) || d.country;   // the country in the page's language
+const dName = d => [d.place, cName(d)].filter(Boolean).join(", ") || T("Unknown place");
 const dObs = d => [...new Set(d.items.flatMap(it => it.by))];
 // the card's source lines: items with the same link share one line, their observers combined (each name once);
 function dDocs(d) {
@@ -1900,7 +1942,7 @@ function markSVG(f, x, y, size) {
 }
 const markIcon = (odd, dodd) => `<svg width="14" height="14" viewBox="0 -14 14 14" aria-hidden="true" style="vertical-align:-2px">${markSVG({ odd, dodd }, -1, 0, 16)}</svg>`;
 // a small camera: displays recorded by an automatic camera
-const camSVG = (x, y, w) => `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${(w / 14).toFixed(3)})" aria-label="automatic camera">` +
+const camSVG = (x, y, w) => `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${(w / 14).toFixed(3)})" aria-label="${T("automatic camera")}">` +
   `<path d="M1.5 4h3l1.2-2h3.6l1.2 2h2a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="rgb(var(--ink))" stroke="var(--panel)" stroke-width="1.4" paint-order="stroke"/>` +
   `<circle cx="7.5" cy="8" r="2.6" fill="var(--panel)"/><circle cx="7.5" cy="8" r="1.3" fill="rgb(var(--ink))"/></g>`;
 const camIcon = `<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true" style="vertical-align:-1px">${camSVG(0, 0, 14)}</svg>`;
@@ -1928,7 +1970,7 @@ function dotSVG(list, R) {
   const r = R;                                            // one round dot, the same size as a hexagon, whatever the count
   return `<circle r="${r.toFixed(2)}" fill="${col}"/><text y="${R * 0.33}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="${R * 0.95}" fill="${D_TEXT[col] || "#1c2329"}">${list.length}</text>` + badges(aggFlags(list), r);
 }
-const dLabel = d => `${hCount(d)} halos${d.novel.length ? " ★" : ""}`;      // the marks (R, O, M, E, B) are left out of text for now: O reads as zero
+const dLabel = d => `${T("{n} halos", { n: hCount(d) })}${d.novel.length ? " ★" : ""}`;      // the marks (R, O, M, E, B) are left out of text for now: O reads as zero
 const dYear = d => +String(d.date || "").slice(0, 4);
 function dPos(d) {
   if (d.lat !== "" && d.lon !== "" && d.lat != null && !isNaN(+d.lat)) return { ll: [+d.lon, +d.lat], approx: false };
@@ -1940,31 +1982,32 @@ function dPos(d) {
 }
 
 // ---- reading the search box: plain phrases become filters, the rest is matched as words ----
-const STOP = new Set("the a an by of in on at from with and or all any every show me list find where which what were was is are that those these display displays halo halos arc arcs observed seen photographed recorded".split(" "));
+const STOP = new Set(("the a an by of in on at from with and or all any every show me list find where which what were was is are that those these display displays halo halos arc arcs observed seen photographed recorded " +
+  "el la los las un una unos unas de del en con y o al a por todo todos toda todas ver mostrar muestra muestrame lista buscar donde que cual cuales fue fueron es son ese esos esas este estos estas despliegue despliegues arco arcos observado observados observada observadas visto vistos vista vistas fotografiado fotografiados registrado registrados").split(" "));
 function parseQuery(q) {
-  let s = " " + q.toLowerCase().replace(/[“”"’'?!.,;:]/g, " ") + " ";
+  let s = " " + norm(q).replace(/[“”"’'?!¿¡.,;:]/g, " ") + " ";
   const f = { wf: false, nf: false, nfp: false, y0: null, y1: null, light: null, cloud: null, words: [], chips: [] };
   const take = (re, fn) => { s = s.replace(re, (...m) => { fn(m); return " "; }); };
-  take(/\bpossible national firsts?\b/g, () => { f.nfp = true; f.chips.push("possible national firsts"); });
-  take(/\bnational firsts?\b/g, () => { f.nf = true; f.chips.push("national firsts"); });
-  take(/\b(world firsts?|novel halos?|new halos?|discover(y|ies))\b/g, () => { f.wf = true; f.chips.push("world firsts"); });
-  take(/\b(between|from)\s+(\d{4})\s+(and|to|-|–)\s+(\d{4})\b/g, m => { f.y0 = +m[2]; f.y1 = +m[4]; });
+  take(/\b(possible national firsts?|posibles? primicias? nacionale?s?)\b/g, () => { f.nfp = true; f.chips.push(T("possible national firsts")); });
+  take(/\b(national firsts?|primicias? nacionale?s?)\b/g, () => { f.nf = true; f.chips.push(T("national firsts")); });
+  take(/\b(world firsts?|novel halos?|new halos?|discover(y|ies)|primicias? mundiale?s?|halos? nuevos?|descubrimientos?)\b/g, () => { f.wf = true; f.chips.push(T("world firsts")); });
+  take(/\b(between|from|entre|de|desde)\s+(\d{4})\s+(and|to|y|a|hasta|-|–)\s+(\d{4})\b/g, m => { f.y0 = +m[2]; f.y1 = +m[4]; });
   take(/\b(\d{4})\s*[-–]\s*(\d{4})\b/g, m => { f.y0 = +m[1]; f.y1 = +m[2]; });
-  take(/\b(before|until|till)\s+(\d{4})\b/g, m => { f.y1 = +m[2] - (m[1] === "before" ? 1 : 0); });
-  take(/\b(after|since)\s+(\d{4})\b/g, m => { f.y0 = +m[2] + (m[1] === "after" ? 1 : 0); });
+  take(/\b(before|until|till|antes de|hasta)\s+(\d{4})\b/g, m => { f.y1 = +m[2] - (m[1] === "before" || m[1] === "antes de" ? 1 : 0); });
+  take(/\b(after|since|despues de|desde)\s+(\d{4})\b/g, m => { f.y0 = +m[2] + (m[1] === "after" || m[1] === "despues de" ? 1 : 0); });
   take(/\b(1[5-9]\d\d|20\d\d)\b/g, m => { f.y0 = f.y1 = +m[1]; });
-  take(/\b(moon ?light|moon|lunar)\b/g, () => { f.light = "moon"; });
-  take(/\b(artificial( light)?|lamp|spot ?lights?|search ?lights?|street ?lights?|lights?)\b/g, () => { f.light = "artificial"; });
-  take(/\b(sun ?light|solar|sun)\b/g, () => { f.light = "sun"; });
-  take(/\b(ice fog|diamond dust)\b/g, () => { f.cloud = "Ice fog"; });
-  take(/\b(contrails?|aircraft trails?)\b/g, () => { f.cloud = "Contrail"; });
-  take(/\b(high cloud|cirrus)\b/g, () => { f.cloud = "High"; });
-  take(/\b(punch ?holes?( clouds?)?|fallstreak holes?|hole ?punch( clouds?)?|cavum|cava)\b/g, () => { f.cloud = "Punch hole cloud"; });
-  take(/\b(mid( |-)?(level )?cloud|altocumulus)\b/g, () => { f.cloud = "Mid"; });
-  take(/\b(low cloud|stratocumulus)\b/g, () => { f.cloud = "Low"; });
-  if (f.y0 || f.y1) f.chips.push(f.y0 === f.y1 ? String(f.y0) : f.y0 && f.y1 ? `${f.y0}–${f.y1}` : f.y0 ? `from ${f.y0}` : `up to ${f.y1}`);
-  if (f.light) f.chips.push(f.light === "artificial" ? "artificial light" : f.light);
-  if (f.cloud) f.chips.push(f.cloud);
+  take(/\b(moon ?light|moon|lunar|lunares|luz de (la )?luna|luna)\b/g, () => { f.light = "moon"; });
+  take(/\b(artificial( light)?|lamp|spot ?lights?|search ?lights?|street ?lights?|lights?|luz artificial|luces artificiales|lamparas?|focos?|farolas?|reflectores?|luces)\b/g, () => { f.light = "artificial"; });
+  take(/\b(sun ?light|solar|sun|solares|luz del sol|sol)\b/g, () => { f.light = "sun"; });
+  take(/\b(ice fog|diamond dust|niebla de hielo|polvo de diamante)\b/g, () => { f.cloud = "Ice fog"; });
+  take(/\b(contrails?|aircraft trails?|estelas?( de (avion|aviones|condensacion))?)\b/g, () => { f.cloud = "Contrail"; });
+  take(/\b(high cloud|cirrus|nubes? altas?|cirros?)\b/g, () => { f.cloud = "High"; });
+  take(/\b(punch ?holes?( clouds?)?|fallstreak holes?|hole ?punch( clouds?)?|cavum|cava|nubes? con agujeros?|agujeros? en (la |las )?nubes?)\b/g, () => { f.cloud = "Punch hole cloud"; });
+  take(/\b(mid( |-)?(level )?cloud|altocumulus|nubes? medias?)\b/g, () => { f.cloud = "Mid"; });
+  take(/\b(low cloud|stratocumulus|nubes? bajas?|estratocumulos?)\b/g, () => { f.cloud = "Low"; });
+  if (f.y0 || f.y1) f.chips.push(f.y0 === f.y1 ? String(f.y0) : f.y0 && f.y1 ? `${f.y0}–${f.y1}` : f.y0 ? T("from {y}", { y: f.y0 }) : T("up to {y}", { y: f.y1 }));
+  if (f.light) f.chips.push(T(f.light === "artificial" ? "artificial light" : f.light));
+  if (f.cloud) f.chips.push(T(f.cloud));
   f.words = s.split(/\s+/).filter(w => w && !STOP.has(w));
   if (f.words.length) f.chips.push(f.words.map(w => `“${w}”`).join(" "));
   return f;
@@ -1982,7 +2025,7 @@ function dPass(d, Q) {
   if (Q.nf && !(d.nfc.length || d.nfp.length)) return false;
   if (Q.nfp && !d.nfp.length) return false;
   if (Q.words.length) {
-    const hay = [d.place, d.country, d.date, ...dObs(d), ...d.halos, ...d.halos.map(hName)].join(" | ").toLowerCase();
+    const hay = norm([d.place, d.country, cName(d), d.date, ...dObs(d), ...d.halos, ...d.halos.map(hName)].join(" | "));
     if (!Q.words.every(w => hay.includes(w) || (w.length > 3 && w.endsWith("s") && hay.includes(w.slice(0, -1))))) return false;
   }
   return true;
@@ -2046,7 +2089,7 @@ function insetSVG(m) {                       // small zoomed-in map of a merged 
 }
 function placeTitle(list) {
   const names = [...new Set(list.map(dName))];
-  return names.length <= 2 ? names.join(" · ") : `${names.slice(0, 2).join(" · ")} and ${names.length - 2} more`;
+  return names.length <= 2 ? names.join(" · ") : T("{a} and {n} more", { a: names.slice(0, 2).join(" · "), n: names.length - 2 });
 }
 const dispBrief = d => dispTrinity(d);         // the same for a display picked in the pop-up of a place
 // one display: who, where, when come first, in plain type: place, date, and the observer of the pop-up picture
@@ -2055,17 +2098,17 @@ function dispTrinity(d) {
   const lead = (pic || d.items.find(it => it.by && it.by.length) || { by: [] }).by;
   const first = lead[0], all = [...new Set(d.items.flatMap(it => it.by || []).filter(known))];
   const others = all.filter(n => n !== first).length, hasFirsts = d.novel.length + d.nfc.length + d.nfp.length > 0;
-  const pby = pic ? pic.by || [] : [], credit = !pby.length ? "<i>unknown</i>" : pby.length <= 2 ? joinNames(pby) : `${obsH(pby[0])} and ${pby.length - 1} others`;
+  const pby = pic ? pic.by || [] : [], credit = !pby.length ? `<i>${T("unknown")}</i>` : pby.length <= 2 ? joinNames(pby) : T("{a} and {n} others", { a: obsH(pby[0]), n: pby.length - 1 });
   // no credit when everyone behind the display took the picture: a lone observer, or one team for all the items
   const everyone = new Set(d.items.flatMap(it => it.by && it.by.length ? it.by : ["unknown"]));
   const sameCrew = !pic?.sim && pby.length > 0 && everyone.size === new Set(pby).size && pby.every(n => everyone.has(n));
-  const when = d.date ? esc(d.date) + (d.enddate && d.enddate !== d.date ? " – " + esc(d.enddate) : "") : "<i>date unknown</i>";
+  const when = d.date ? esc(d.date) + (d.enddate && d.enddate !== d.date ? " – " + esc(d.enddate) : "") : `<i>${T("date unknown")}</i>`;
   // the picture carries its own credit, set upright beside it; with firsts the observers are named there, so the third line goes
-  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" alt="">${sameCrew ? "" : `<span class="vcred">${pic.sim ? "Simulation" : credit}</span>`}</div>` : "") +
-    `<div class="tri">${esc(dName(d))}${d._pos.approx ? " (country only)" : ""}</div>` +
+  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" alt="">${sameCrew ? "" : `<span class="vcred">${pic.sim ? T("Simulation") : credit}</span>`}</div>` : "") +
+    `<div class="tri">${esc(dName(d))}${d._pos.approx ? " " + T("(country only)") : ""}</div>` +
     `<div class="tri">${when}</div>` +
-    (hasFirsts ? "" : `<div class="tri">${first ? obsH(first) : "<i>observer unknown</i>"}${others ? ` <span class="more">and ${others} other${others === 1 ? "" : "s"}</span>` : ""}</div>`) +
-    (d.auto ? `<div class="c">${camIcon} automatic camera</div>` : "") +
+    (hasFirsts ? "" : `<div class="tri">${first ? obsH(first) : `<i>${T("observer unknown")}</i>`}${others ? ` <span class="more">${T(others === 1 ? "and {n} other" : "and {n} others", { n: others })}</span>` : ""}</div>`) +
+    (d.auto ? `<div class="c">${camIcon} ${T("automatic camera")}</div>` : "") +
     firstsHTML(d);
 }
 // firsts are credited to the observers whose items show them (an item with no Shows list shows every halo);
@@ -2088,17 +2131,17 @@ function firstsBy(d, codes, lead) {
   if (none.length) groups.push({ key: "", names: [], codes: none });
   return groups;
 }
-const joinNames = a => a.length < 2 ? a.map(obsH).join("") : a.slice(0, -1).map(obsH).join(", ") + " and " + obsH(a[a.length - 1]);
+const joinNames = a => a.length < 2 ? a.map(obsH).join("") : a.slice(0, -1).map(obsH).join(", ") + " " + T("and") + " " + obsH(a[a.length - 1]);
 function firstsHTML(d) {                      // ★ for world firsts; the country's flag for national firsts, faded with a ? when possible
   const flag = possible => {
-    if (!d.cc) return `<span class="c" style="flex:none">${possible ? "possible " : ""}national first</span>`;
-    const img = `<img class="flag${possible ? " poss" : ""}" src="data/flags/${esc(d.cc)}.svg" alt="${esc(d.country || "")}">`;
+    if (!d.cc) return `<span class="c" style="flex:none">${T(possible ? "possible national first" : "national first")}</span>`;
+    const img = `<img class="flag${possible ? " poss" : ""}" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}">`;
     return possible ? `<span class="fq">${img}<b>?</b></span>` : img;
   };
   const pic = d.items.find(it => it.pop && it.thumb), lead = ((pic || d.items.find(it => it.by && it.by.length) || { by: [] }).by || [])[0];
   const lines = (codes, sym, cls = "", label = "") => firstsBy(d, codes, lead).map(g => `<div class="nfl${cls}">${sym}<span>${label ? `<span class="ftag">${label}</span>` : ""}${g.names.length ? `<span class="who">${joinNames(g.names)}</span>: ` : ""}<span class="c">${g.codes.map(c => esc(hName(c))).join(", ")}</span></span></div>`).join("");
   // every flag that means a first says so in words, as in the news (elsewhere a flag only names the country)
-  return lines(d.novel, `<span class="wstar" aria-hidden="true">★</span>`, " wf", "world first") + lines(d.nfc, flag(false), "", "national first") + lines(d.nfp, flag(true), "", "possible national first");
+  return lines(d.novel, `<span class="wstar" aria-hidden="true">★</span>`, " wf", T("world first")) + lines(d.nfc, flag(false), "", T("national first")) + lines(d.nfp, flag(true), "", T("possible national first"));
 }
 // several displays at one place: a pop-up with their hexagons that the pointer can enter (or that a click pins);
 // hovering a hexagon shows that display, clicking it opens its card
@@ -2118,14 +2161,14 @@ function placeTip(ev, c, pin) {
   const shown = m.slice(0, 24), allCam = m.every(d => d.auto), oneYear = new Set(m.map(d => (d.date || "").slice(0, 4))).size === 1;
   const lab = d => { if (!oneYear || !d.date) return (d.date || "").slice(0, 4); const [y, mo, da] = d.date.split("-"); return `${+da} ${MONTHS[+mo] || ""}`; };   // one year: day and month
   tip.classList.add("dtip", "live"); tip.classList.remove("wide", "firsts"); tip.classList.toggle("pinned", tipPinned);
-  tip.innerHTML = (tipPinned ? `<button type="button" class="tx" aria-label="Close">×</button>` : "") +
-    `<div>${esc(placeTitle(m))}</div><div class="c">${m.length} displays, ${esc(ds[0])} – ${esc(ds[ds.length - 1])}</div>` +
-    (allCam ? `<div class="c">${camIcon} automatic camera</div>` : "") +
-    (wf || nf ? `<div class="c">${[wf ? `${wf} world first halo${wf === 1 ? "" : "s"}` : "", nf ? `${nf} national first halo${nf === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}</div>` : "") +
+  tip.innerHTML = (tipPinned ? `<button type="button" class="tx" aria-label="${T("Close")}">×</button>` : "") +
+    `<div>${esc(placeTitle(m))}</div><div class="c">${T("{n} displays, {a} – {b}", { n: m.length, a: esc(ds[0]), b: esc(ds[ds.length - 1]) })}</div>` +
+    (allCam ? `<div class="c">${camIcon} ${T("automatic camera")}</div>` : "") +
+    (wf || nf ? `<div class="c">${[wf ? T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf }) : "", nf ? T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf }) : ""].filter(Boolean).join(" · ")}</div>` : "") +
     `<div class="hexrow">${shown.map(d => `<button type="button" data-id="${esc(d.id)}" aria-label="${esc(d.date + " · " + dLabel(d))}"><svg width="42" height="42" viewBox="-21 -21 42 42" aria-hidden="true">${hexSVG(d, 13, { nocam: allCam })}</svg><span>${esc(lab(d))}</span></button>`).join("")}</div>` +
-    (m.length > shown.length ? `<div class="c">and ${m.length - shown.length} more</div>` : "") +
-    `<div class="tdet c">hover a hexagon to see the display, click it for its card</div>` +
-    `<div class="c" style="margin-top:4px"><a href="#" class="tall">show all ${m.length} as cards</a></div>`;
+    (m.length > shown.length ? `<div class="c">${T("and {n} more", { n: m.length - shown.length })}</div>` : "") +
+    `<div class="tdet c">${T("hover a hexagon to see the display, click it for its card")}</div>` +
+    `<div class="c" style="margin-top:4px"><a href="#" class="tall">${T("show all {n} as cards", { n: m.length })}</a></div>`;
   tip.hidden = false;
   const det = tip.querySelector(".tdet"), byId = new Map(m.map(d => [String(d.id), d]));
   tip.querySelectorAll(".hexrow button").forEach(b => {
@@ -2157,16 +2200,16 @@ function dispTip(ev, c) {
     tip.innerHTML = dispTrinity(m[0]);
   } else if (nPlaces(m) > 1) {
     const wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length + d.nfp.length, 0);
-    tip.innerHTML = `<div>${m.length} displays at ${nPlaces(m)} places</div>` +
-      (wf || nf ? `<div class="c">${[wf ? `${wf} world first halo${wf === 1 ? "" : "s"}` : "", nf ? `${nf} national first halo${nf === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}</div>` : "") +
-      insetSVG(m) + `<div class="c">${zk < 15.9 ? "click to zoom in here" : "click to list them"}</div>`;
+    tip.innerHTML = `<div>${T("{n} displays at {p} places", { n: m.length, p: nPlaces(m) })}</div>` +
+      (wf || nf ? `<div class="c">${[wf ? T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf }) : "", nf ? T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf }) : ""].filter(Boolean).join(" · ")}</div>` : "") +
+      insetSVG(m) + `<div class="c">${zk < 15.9 ? T("click to zoom in here") : T("click to list them")}</div>`;
   } else {
     const ds = m.map(d => d.date).sort(), wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length + d.nfp.length, 0), a = aggFlags(m);
-    const lead = dQ.wf ? `${wf} world first halo${wf === 1 ? "" : "s"} in these ${m.length} displays` : dQ.nf || dQ.nfp ? `${nf} national first halo${nf === 1 ? "" : "s"} in these ${m.length} displays` : `${m.length} displays, ${esc(ds[0])} – ${esc(ds[ds.length - 1])}`;
+    const lead = dQ.wf ? T(wf === 1 ? "{n} world first halo in these {m} displays" : "{n} world first halos in these {m} displays", { n: wf, m: m.length }) : dQ.nf || dQ.nfp ? T(nf === 1 ? "{n} national first halo in these {m} displays" : "{n} national first halos in these {m} displays", { n: nf, m: m.length }) : T("{n} displays, {a} – {b}", { n: m.length, a: esc(ds[0]), b: esc(ds[ds.length - 1]) });
     tip.innerHTML = `<div>${esc(placeTitle(m))}</div><div class="c">${lead}</div>` +
-      (!dQ.wf && wf ? `<div class="c">${wf} world first halo${wf === 1 ? "" : "s"}</div>` : "") + (!(dQ.nf || dQ.nfp) && nf ? `<div class="c">${nf} national first halo${nf === 1 ? "" : "s"}</div>` : "") +
-      (a.lit.size ? `<div class="c">rare forms in ${D_CLASSES.filter(x => a.lit.has(x)).join(", ")}</div>` : "") +
-      `<div class="c" style="margin-top:4px">${m.slice(0, 5).map(d => `${esc(d.date)} · ${esc(d.place || d.country)} · ${esc(dLabel(d))}`).join("<br>")}${m.length > 5 ? `<br>and ${m.length - 5} more` : ""}</div><div class="c">click to see them all</div>`;
+      (!dQ.wf && wf ? `<div class="c">${T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf })}</div>` : "") + (!(dQ.nf || dQ.nfp) && nf ? `<div class="c">${T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf })}</div>` : "") +
+      (a.lit.size ? `<div class="c">${T("rare forms in {list}", { list: D_CLASSES.filter(x => a.lit.has(x)).map(x => T(x)).join(", ") })}</div>` : "") +
+      `<div class="c" style="margin-top:4px">${m.slice(0, 5).map(d => `${esc(d.date)} · ${esc(d.place || cName(d))} · ${esc(dLabel(d))}`).join("<br>")}${m.length > 5 ? `<br>${T("and {n} more", { n: m.length - 5 })}` : ""}</div><div class="c">${T("click to see them all")}</div>`;
   }
   tip.hidden = false;
   const r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -2196,14 +2239,14 @@ function dGram(d) {
     else { const t = new Date(a + ":00Z"); t.setUTCMinutes(t.getUTCMinutes() + (m[2] ? 30 : 60)); b = t.toISOString().slice(0, 16); }
     q.set("mark", `${a}${z}/${b}${z}`);
   }
-  return `<a href="${GRAM_URL}?${q}" target="_blank" rel="noopener">${type === "height" ? "cloud-by-height" : "low/mid/high"} gram for the display days</a>`;
+  return `<a href="${GRAM_URL}?${q}" target="_blank" rel="noopener">${type === "height" ? T("cloud-by-height gram for the display days") : T("low/mid/high gram for the display days")}</a>`;
 }
 // notes: the first words in the card, the whole text in a pop-up on hover (tap on a phone)
 const NOTE_WORDS = 8;
 function noteHTML(n) {
   const w = String(n).trim().split(/\s+/);
-  if (w.length <= NOTE_WORDS) return `<div class="dnotes"><span class="lab">Notes:</span> ${esc(n)}</div>`;
-  return `<div class="dnotes" tabindex="0" data-full="${esc(n)}"><span class="lab">Notes:</span> ${esc(w.slice(0, NOTE_WORDS).join(" "))} …</div>`;
+  if (w.length <= NOTE_WORDS) return `<div class="dnotes"><span class="lab">${T("Notes:")}</span> ${esc(n)}</div>`;
+  return `<div class="dnotes" tabindex="0" data-full="${esc(n)}"><span class="lab">${T("Notes:")}</span> ${esc(w.slice(0, NOTE_WORDS).join(" "))} …</div>`;
 }
 const notePop = Object.assign(document.createElement("div"), { className: "notepop", hidden: true });
 document.body.appendChild(notePop);
@@ -2225,27 +2268,27 @@ addEventListener("scroll", () => { notePop.hidden = true; }, { passive: true });
 function dCard(d) {
   const el = document.createElement("div"); el.className = "dcard";
   const f = dFlags(d);
-  const firsts = [...d.novel.map(c => ["wf", "World first", c]), ...d.nfc.map(c => ["nf", "National first", c]), ...d.nfp.map(c => ["nf", "Possible national first", c])];
+  const firsts = [...d.novel.map(c => ["wf", T("World first"), c]), ...d.nfc.map(c => ["nf", T("National first"), c]), ...d.nfp.map(c => ["nf", T("Possible national first"), c])];
   const sc = it => ([...d.novel, ...d.nfc, ...d.nfp].some(c => dShows(it, c)) ? 2 : 0) + (it.pop ? 1 : 0);
   const thumbs = d.items.filter(it => it.thumb && it.card !== false).sort((a, b) => sc(b) - sc(a));
   el.innerHTML = `<div class="dh"><svg width="84" height="64" viewBox="-32 -32 84 64" aria-hidden="true">${hexSVG(d, 22, { big: true })}</svg>
-      <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(d.country || "")}">` : ""}</div>
-        <div class="dwho"><span class="dico" title="Observer${dObs(d).length > 1 ? "s" : ""}">${ICO_WHO}</span><span>${dObs(d).length ? dObs(d).map(n => String(n).length <= 24 ? `<span class="nw">${obsH(n)}</span>` : obsH(n)).join(", ") : "<i>observer unknown</i>"}</span></div>
-        <div class="dwho"><span class="dico" title="Date">${ICO_WHEN}</span><span><span class="nw">${esc(dRange(d))}</span>${d.time ? ` · <span class="nw">${esc(d.time)}</span>` : ""}</span></div>
-        <div class="dmeta">${hCount(d)} halos${d.auto ? ` · ${camIcon} automatic camera` : ""}${d.maxsim ? ` · at most ${esc(d.maxsim)} at the same time` : ""}${d._pos && d._pos.approx ? " · location: country only" : ""}</div></div>
-      <button type="button" class="dx" aria-label="Close this card">×</button></div>` +
-    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : "no documentation shows it"}</div>`).join("")}</div>` : "") +
-    `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " (uncertain)" : ""}${(d.onsurface || []).includes(c) ? " (on the surface)" : ""}</span>`).join("")}</div>` +
+      <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(cName(d) || "")}">` : ""}</div>
+        <div class="dwho"><span class="dico" title="${T(dObs(d).length > 1 ? "Observers" : "Observer")}">${ICO_WHO}</span><span>${dObs(d).length ? dObs(d).map(n => String(n).length <= 24 ? `<span class="nw">${obsH(n)}</span>` : obsH(n)).join(", ") : `<i>${T("observer unknown")}</i>`}</span></div>
+        <div class="dwho"><span class="dico" title="${T("Date")}">${ICO_WHEN}</span><span><span class="nw">${esc(dRange(d))}</span>${d.time ? ` · <span class="nw">${esc(d.time)}</span>` : ""}</span></div>
+        <div class="dmeta">${T("{n} halos", { n: hCount(d) })}${d.auto ? ` · ${camIcon} ${T("automatic camera")}` : ""}${d.maxsim ? " · " + T("at most {m} at the same time", { m: esc(d.maxsim) }) : ""}${d._pos && d._pos.approx ? " · " + T("location: country only") : ""}</div></div>
+      <button type="button" class="dx" aria-label="${T("Close this card")}">×</button></div>` +
+    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
+    `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " " + T("(uncertain)") : ""}${(d.onsurface || []).includes(c) ? " " + T("(on the surface)") : ""}</span>`).join("")}</div>` +
     dSymLine(d) +
     // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
-    `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">source</a>`
-      : `<span style="white-space:nowrap">source ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
+    `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">${T("source")}</a>`
+      : `<span style="white-space:nowrap">${T("source")} ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
     // news items that list this display (news.json "displays"), linked back from the card
-    (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs">In the news: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(n.title)}</a>` : "").filter(Boolean).join(" · ")}</div>` : "") +
-    ((d.more || []).length ? `<div class="ddocs">More from this ${d.light === "sun" ? "day" : "night"}: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
-    `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? "No gram: the model data starts in 2017." : d._pos && d._pos.approx ? "No gram: the exact place is not known." : "")}</div>` +
+    (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs">${T("In the news")}: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(nT(n, "title"))}</a>` : "").filter(Boolean).join(" · ")}</div>` : "") +
+    ((d.more || []).length ? `<div class="ddocs">${T(d.light === "sun" ? "More from this day" : "More from this night")}: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
+    `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? T("No gram: the model data starts in 2017.") : d._pos && d._pos.approx ? T("No gram: the exact place is not known.") : "")}</div>` +
     (d.notes ? noteHTML(d.notes) : "") +
-    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? "Simulation of the display" : "Picture by " + it.by.join(", "))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? "Simulation" : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
+    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") }))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? T("Simulation") : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== d.id); dispCards(); dispList(); });
   wireNote(el);
   wireSyms(el);
@@ -2255,10 +2298,10 @@ function locCard() {
   const list = dispLoc.ids.map(id => DISP.find(d => d.id === id)).filter(Boolean).sort((a, b) => dKey(a).localeCompare(dKey(b)));
   const el = document.createElement("div"); el.className = "dcard dloc";
   const ds = list.map(d => d.date);
-  el.innerHTML = `<div class="dh"><div class="dt"><div class="dname">${esc(dispLoc.title)}</div><div class="dmeta">${list.length} displays · ${esc(ds[0])} – ${esc(ds[ds.length - 1])}</div></div>
-      <button type="button" class="dx" aria-label="Close this place">×</button></div>
+  el.innerHTML = `<div class="dh"><div class="dt"><div class="dname">${esc(dispLoc.title)}</div><div class="dmeta">${T("{n} displays · {a} – {b}", { n: list.length, a: esc(ds[0]), b: esc(ds[ds.length - 1]) })}</div></div>
+      <button type="button" class="dx" aria-label="${T("Close this place")}">×</button></div>
     <div class="strip">${list.map(d => `<button type="button" data-id="${esc(d.id)}" aria-pressed="${dispPicked.includes(d.id)}" title="${esc(dName(d) + " · " + dLabel(d))}"><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">${hexSVG(d, 13)}</svg><span>${esc(d.date)}</span></button>`).join("")}</div>
-    <div class="dmeta">Click a hexagon to open that display.</div>`;
+    <div class="dmeta">${T("Click a hexagon to open that display.")}</div>`;
   el.querySelector(".dx").addEventListener("click", () => { dispLoc = null; dispCards(); dispList(); });
   el.querySelectorAll(".strip button").forEach(b => b.addEventListener("click", () => dPick(b.dataset.id)));
   return el;
@@ -2267,47 +2310,47 @@ function dispCards() {
   const cards = document.getElementById("cards"); cards.innerHTML = "";
   const list = dispPicked.map(id => DISP.find(d => d.id === id)).filter(Boolean);
   if (dispLoc) cards.appendChild(locCard());
-  if (!list.length && !dispLoc) cards.innerHTML = `<p class="empty">Click a hexagon or a numbered dot on the map, or a row in the list below.</p>`;
+  if (!list.length && !dispLoc) cards.innerHTML = `<p class="empty">${T("Click a hexagon or a numbered dot on the map, or a row in the list below.")}</p>`;
   list.forEach(d => cards.appendChild(dCard(d)));
 }
 function dispLegend() {
   const side = k => { const R = 15, a0 = Math.PI / 180 * (-120 + 60 * k), a1 = a0 + Math.PI / 3; return [(R + 9) * Math.cos((a0 + a1) / 2), (R + 9) * Math.sin((a0 + a1) / 2)]; };
   const hex = `<svg width="120" height="76" viewBox="-60 -38 120 76" aria-hidden="true"><polygon points="${hexPts(15).map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="var(--panel)" stroke="rgb(var(--ink))" stroke-width="1.2"/><text y="4" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="600" fill="rgb(var(--ink))">17</text>` +
-    D_CLASSES.map((c, k) => { const [x, y] = side(k); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${x > 2 ? "start" : x < -2 ? "end" : "middle"}" font-size="9" fill="var(--muted)">${c}</text>`; }).join("") + `</svg>`;
+    D_CLASSES.map((c, k) => { const [x, y] = side(k); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${x > 2 ? "start" : x < -2 ? "end" : "middle"}" font-size="9" fill="var(--muted)">${T(c)}</text>`; }).join("") + `</svg>`;
   const sw = (fill, stroke) => `<svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><polygon points="${hexPts(7).map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="${fill}" ${stroke ? `stroke="${stroke}" stroke-width="1.3"` : ""}/></svg>`;
   document.getElementById("displegend").innerHTML =
-    `<span class="k">${hex}<span>One display. The number is how many halos it had. A side is drawn for each crystal orientation that made halos: black when one of them was rare, grey when all were common.</span></span>` +
-    `<span class="k"><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" fill="${D_MIXED}"/><text y="3.5" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#1c2329">4</text></svg> several nearby displays; point at it for a closer view, click to zoom in. Grey when their light sources differ.</span>` +
-    `<span class="k">${sw(D_LIGHT.sun)} sun</span><span class="k">${sw(D_LIGHT.moon)} moon</span><span class="k">${sw(D_LIGHT.planet)} planet/star</span><span class="k">${sw(D_LIGHT.fireball)} fireball</span><span class="k">${sw(D_LIGHT.artificial)} artificial light</span>` +
-    `<span class="k"><b style="color:#d0306a">★</b> world first</span><span class="k"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="#2f7d4f"/></svg> national first <svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="var(--panel)"/></svg> possible; in pop-ups the country's flag, faded with ? when possible</span>` +
-    `<span class="k">${camIcon} automatic camera</span>` +
-    `<span class="k"><b>R</b> surface reflection ${markIcon(1, 0)} odd radius ${markIcon(0, 1)} double-odd radius <b>M</b> multiple scattering <b>E</b> elliptical <b>B</b> Bottlinger's ring</span>`;
+    `<span class="k">${hex}<span>${T("One display. The number is how many halos it had. A side is drawn for each crystal orientation that made halos: black when one of them was rare, grey when all were common.")}</span></span>` +
+    `<span class="k"><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" fill="${D_MIXED}"/><text y="3.5" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#1c2329">4</text></svg> ${T("several nearby displays; point at it for a closer view, click to zoom in. Grey when their light sources differ.")}</span>` +
+    `<span class="k">${sw(D_LIGHT.sun)} ${T("sun")}</span><span class="k">${sw(D_LIGHT.moon)} ${T("moon")}</span><span class="k">${sw(D_LIGHT.planet)} ${T("planet/star")}</span><span class="k">${sw(D_LIGHT.fireball)} ${T("fireball")}</span><span class="k">${sw(D_LIGHT.artificial)} ${T("artificial light")}</span>` +
+    `<span class="k"><b style="color:#d0306a">★</b> ${T("world first")}</span><span class="k"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="#2f7d4f"/></svg> ${T("national first")} <svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="var(--panel)"/></svg> ${T("possible; in pop-ups the country's flag, faded with ? when possible")}</span>` +
+    `<span class="k">${camIcon} ${T("automatic camera")}</span>` +
+    `<span class="k"><b>R</b> ${T("surface reflection")} ${markIcon(1, 0)} ${T("odd radius")} ${markIcon(0, 1)} ${T("double-odd radius")} <b>M</b> ${T("multiple scattering")} <b>E</b> ${T("elliptical")} <b>B</b> ${T("Bottlinger's ring")}</span>`;
 }
 function dispList() {
   const body = document.getElementById("dlistbody");
   let list = dispSel.slice();
   if (dispLoc) list = dispLoc.ids.map(id => DISP.find(d => d.id === id)).filter(Boolean);
   if (dScope === "added" && !dispLoc) list.sort((a, b) => +b.id - +a.id); else list.sort((a, b) => dKey(b).localeCompare(dKey(a)));
-  body.innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${dispPicked.includes(d.id) ? "on" : ""}"><td class="num">${esc(d.date)}</td><td>${esc(dName(d))}${d._pos ? "" : ' <span class="dmeta">(not on map)</span>'}</td><td class="num">${hCount(d)}</td>` +
-    `<td>${[...d.novel.map(c => "★ " + hName(c)), ...d.nfc.map(hName), ...d.nfp.map(c => hName(c) + " (possible)")].map(esc).join("; ")}</td><td>${obsList(dObs(d))}</td></tr>`).join("") ||
-    `<tr><td colspan="5" class="empty">No display matches.</td></tr>`;
+  body.innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${dispPicked.includes(d.id) ? "on" : ""}"><td class="num">${esc(d.date)}</td><td>${esc(dName(d))}${d._pos ? "" : ` <span class="dmeta">${T("(not on map)")}</span>`}</td><td class="num">${hCount(d)}</td>` +
+    `<td>${[...d.novel.map(c => "★ " + hName(c)), ...d.nfc.map(hName), ...d.nfp.map(c => hName(c) + " " + T("(possible)"))].map(esc).join("; ")}</td><td>${obsList(dObs(d))}</td></tr>`).join("") ||
+    `<tr><td colspan="5" class="empty">${T("No display matches.")}</td></tr>`;
   body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => dPick(tr.dataset.id)));
-  document.getElementById("displisth").innerHTML = dispLoc ? `Displays at ${esc(dispLoc.title)}: ${list.length} <button type="button" class="linkbtn" id="dlistall">show the whole list</button>` : `Displays: ${list.length}${dScope === "recent" ? " recent" : dScope === "added" ? ", latest additions first" : ` of ${DISP.length}`}`;
+  document.getElementById("displisth").innerHTML = dispLoc ? `${T("Displays at {p}: {n}", { p: esc(dispLoc.title), n: list.length })} <button type="button" class="linkbtn" id="dlistall">${T("show the whole list")}</button>` : (dScope === "recent" ? T("Displays: {n} recent", { n: list.length }) : dScope === "added" ? T("Displays: {n}, latest additions first", { n: list.length }) : T("Displays: {n} of {t}", { n: list.length, t: DISP.length }));
   const all = document.getElementById("dlistall"); if (all) all.addEventListener("click", () => { dispLoc = null; dispCards(); dispList(); });
 }
 let dQ = parseQuery("");
 async function dispUpdate() {
   if (!DISP) {
-    document.getElementById("maptitle").textContent = "Loading the displays…";
+    document.getElementById("maptitle").textContent = T("Loading the displays…");
     if (!dispLoading) dispLoading = (async () => {
       await loadScript("data/displays.js");
       const D = window.FP_DISPLAYS; window.FP_DISPLAYS = null;
       DFORMS = D.forms; DISP = D.displays;
       const ys = DISP.map(dYear).filter(Boolean), yr = [Math.min(...ys), Math.max(...ys)];
-      ["dy0", "dy1"].forEach((id, k) => { const el = document.getElementById(id); el.innerHTML = `<option value="">${k ? "latest" : "earliest"}</option>` + d3.range(yr[0], yr[1] + 1).map(y => `<option>${y}</option>`).join(""); });
+      ["dy0", "dy1"].forEach((id, k) => { const el = document.getElementById(id); el.innerHTML = `<option value="">${k ? T("latest") : T("earliest")}</option>` + d3.range(yr[0], yr[1] + 1).map(y => `<option>${y}</option>`).join(""); });
       dispLegend(); setStatus();
     })();
-    try { await dispLoading; } catch (e) { document.getElementById("maptitle").textContent = "The displays could not be loaded."; return; }
+    try { await dispLoading; } catch (e) { document.getElementById("maptitle").textContent = T("The displays could not be loaded."); return; }
   }
   DISP.forEach(d => { d._pos = dPos(d); });
   placeGroups();
@@ -2323,10 +2366,10 @@ async function dispUpdate() {
     const inWin = units.filter(u => (u.d.enddate || u.d.date) >= cut);
     const chosen = inWin.length >= LIVE_MIN ? inWin : units.slice(0, LIVE_MIN), keys = new Set(chosen.map(u => u.k));
     pool = byNew.filter(d => keys.has(unitOf(d)));
-    const cams = chosen.some(u => u.cam) ? "; an automatic camera counts as one" : "";
-    dLiveNote = inWin.length >= LIVE_MIN ? `the last ${LIVE_DAYS} days${cams}`
-      : chosen.length === units.length ? `all ${pool.length} displays, as there are fewer than ${LIVE_MIN}${cams ? " (an automatic camera counting as one)" : ""}`
-      : `the ${chosen.length} latest displays${chosen.length ? `, since ${chosen[chosen.length - 1].d.date}` : ""}${cams}`;
+    const cams = chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "";
+    dLiveNote = inWin.length >= LIVE_MIN ? T("the last {n} days", { n: LIVE_DAYS }) + cams
+      : chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: LIVE_MIN }) + (cams ? " " + T("(an automatic camera counting as one)") : "")
+      : T("the {n} latest displays", { n: chosen.length }) + (chosen.length ? T(", since {d}", { d: chosen[chosen.length - 1].d.date }) : "") + cams;
     dLatest = byNew[0] || null;
   } else if (dScope === "added") {     // the 20 displays most recently entered in the Log (by running number); an automatic camera counts as one
     const byAdded = DISP.slice().sort((a, b) => +b.id - +a.id);
@@ -2334,14 +2377,14 @@ async function dispUpdate() {
     byAdded.forEach(d => { const k = dUnit(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto }); } });
     const chosen = units.slice(0, ADDED_N), keys = new Set(chosen.map(u => u.k));
     pool = byAdded.filter(d => keys.has(dUnit(d)));
-    const cams = chosen.some(u => u.cam) ? "; an automatic camera counts as one" : "";
-    dLiveNote = chosen.length === units.length ? `all ${pool.length} displays, as there are fewer than ${ADDED_N}${cams}` : `the ${chosen.length} displays most recently added to the log${cams}`;
+    const cams = chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "";
+    dLiveNote = chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: ADDED_N }) + cams : T("the {n} displays most recently added to the log", { n: chosen.length }) + cams;
   }
   dispSel = pool.filter(d => dPass(d, dQ));
   const off = dispSel.filter(d => !d._pos).length;
-  document.getElementById("maptitle").textContent = (dScope === "recent" ? `Live map: ${dLiveNote}` : dScope === "added" ? `Latest additions: ${dLiveNote}` : `All displays: ${dispSel.length} of ${DISP.length} shown`) + (off ? ` (${off} without a location)` : "");
+  document.getElementById("maptitle").textContent = (dScope === "recent" ? T("Live map: {n}", { n: dLiveNote }) : dScope === "added" ? T("Latest additions: {n}", { n: dLiveNote }) : T("All displays: {n} of {t} shown", { n: dispSel.length, t: DISP.length })) + (off ? " " + T("({n} without a location)", { n: off }) : "");
   const und = document.getElementById("dunder");
-  und.hidden = !dState.q.trim(); und.innerHTML = dQ.chips.length ? "Searching for: " + dQ.chips.map(c => `<span>${esc(c)}</span>`).join("") : "";
+  und.hidden = !dState.q.trim(); und.innerHTML = dQ.chips.length ? T("Searching for:") + " " + dQ.chips.map(c => `<span>${esc(c)}</span>`).join("") : "";
   dispDraw(); dispList(); dispCards();
 }
 function setScope(s) { dScope = s; document.querySelectorAll("#dscope button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === s)); }
@@ -2356,11 +2399,11 @@ document.getElementById("dq").addEventListener("input", e => { dState.q = e.targ
 document.getElementById("dfirsts").addEventListener("change", e => { dState.firsts = e.target.checked; if (e.target.checked) setScope("all"); dispLoc = null; dispUpdate(); });
 
 function start() {
-load().catch(e => { document.getElementById('status').textContent = 'Could not load the data: ' + e.message; throw e; }).then(() => {
+load().catch(e => { const st = document.getElementById('status'); st.dataset.err = '1'; st.textContent = T('Could not load the data:') + ' ' + e.message; throw e; }).then(() => {
   const opts = [];
-  if (SITES.some(s => s.m3)) opts.push(["mid", `ECMWF mid-cloud band · 9 km · ${SETTINGS.years[0]}–${SETTINGS.years[1]}`]);
-  if (SITES.some(s => s.m3)) opts.push(["mh", `ECMWF mid × high, 10 % steps · 9 km · ${SETTINGS.years[0]}–${SETTINGS.years[1]}`]);
-  if (LWIN.length) opts.push(["temp", `Temperature range · 25 km · ${LSET.start.slice(0, 4)}–`]);
+  if (SITES.some(s => s.m3)) opts.push(["mid", T("ECMWF mid-cloud band · 9 km · {y}", { y: `${SETTINGS.years[0]}–${SETTINGS.years[1]}` })]);
+  if (SITES.some(s => s.m3)) opts.push(["mh", T("ECMWF mid × high, 10 % steps · 9 km · {y}", { y: `${SETTINGS.years[0]}–${SETTINGS.years[1]}` })]);
+  if (LWIN.length) opts.push(["temp", T("Temperature range · 25 km · {y}–", { y: LSET.start.slice(0, 4) })]);
   opts.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; srcEl.appendChild(o); });
   if (!opts.length) document.querySelector('#modes [data-mode="layer"]').disabled = true;
   srcKind = opts.length ? opts[0][0] : "mid"; src = "mid";
@@ -2377,17 +2420,17 @@ load().catch(e => { document.getElementById('status').textContent = 'Could not l
     .on("click", (ev, s) => addSite(s.n));
   setStatus();
   document.getElementById("foot").textContent =
-    `High cloud and mid-band modes: 9 km low/mid/high cloud cover, hourly, ${SETTINGS.years[0]}–${SETTINGS.years[1]}. ` +
-    `ECMWF splits low/mid/high by pressure relative to the surface (0.8 and 0.45 of surface pressure), so at high-altitude sites its "mid" band reaches cirrus heights; those sites are hidden in mid-band mode unless included. ` +
-    (LSET ? `Temperature-range mode: 25 km pressure-level temperature and cloud cover (cloud derived from humidity), interpolated between 13 levels, from ${LSET.start}` +
-      (LSET.aloft_only ? "; a range that reaches the ground (surface air no warmer than its warm edge) counts as no layer. " : ". ") : "") +
-    `Daylight: sun at least ${SETTINGS.sun_min_deg}° above the horizon. `;
-  document.getElementById("foot").append(Object.assign(document.createElement("a"), { href: "methods/", textContent: "How the data are made: Methods" }));
+    T("High cloud and mid-band modes: 9 km low/mid/high cloud cover, hourly, {y}.", { y: `${SETTINGS.years[0]}–${SETTINGS.years[1]}` }) + " " +
+    T("ECMWF splits low/mid/high by pressure relative to the surface (0.8 and 0.45 of surface pressure), so at high-altitude sites its \"mid\" band reaches cirrus heights; those sites are hidden in mid-band mode unless included.") + " " +
+    (LSET ? T("Temperature-range mode: 25 km pressure-level temperature and cloud cover (cloud derived from humidity), interpolated between 13 levels, from {s}", { s: LSET.start }) +
+      (LSET.aloft_only ? T("; a range that reaches the ground (surface air no warmer than its warm edge) counts as no layer.") + " " : ". ") : "") +
+    T("Daylight: sun at least {d}° above the horizon.", { d: SETTINGS.sun_min_deg }) + " ";
+  document.getElementById("foot").append(Object.assign(document.createElement("a"), { href: "methods/", textContent: T("How the data are made: Methods") }));
   update();
   bordersLoad().then(() => { if (mode === "displays") update(); });
   kgLoad().then(() => update());
   loadSeason().then(loadChecks);
-}).catch(e => { document.getElementById("status").textContent = "Could not load the data: " + e.message; });
+}).catch(e => { const st = document.getElementById("status"); st.dataset.err = "1"; st.textContent = T("Could not load the data:") + " " + e.message; });
 }
 // the Atlas opens on the live map of displays; their small data file loads at once, the cloud data after the page
 setMode("displays");

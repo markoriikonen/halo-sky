@@ -79,3 +79,7 @@ if kgdir and kgdir.exists():
     dst = Path(out, "data", "kg"); shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
     shutil.copy(kgdir / "kg0.png", dst / "kg0.png")
     for k in ("kg1", "kg2"): shutil.copytree(kgdir / k, dst / k)
+
+# the page itself is finished by build_page.py: news, borders by point of view and the Spanish words
+import subprocess
+subprocess.run([sys.executable, str(here / "build_page.py"), out], check=True)
