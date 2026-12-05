@@ -1,6 +1,6 @@
 # Glosario / Glossary: Halo Sky Atlas en español
 
-Términos que el sitio traduce siempre igual. Todas las palabras de la página están en `es.json` (clave = texto inglés, valor = texto español).
+Términos que el sitio traduce siempre igual. Las palabras del Atlas están en `es.json` y las del Gram en `gram/es.js` (clave = texto inglés, valor = texto español).
 *Terms the site always translates the same way. Every word of the page is in `es.json` (key = English text, value = Spanish text).*
 
 **Para revisar (Franklin):** cualquier término de esta lista puede cambiarse; basta con decir cuál y por qué.
@@ -30,7 +30,9 @@ Términos que el sitio traduce siempre igual. Todas las palabras de la página e
 | source | fuente | Enlace a la publicación original. |
 | More from this day / night | Más de este día / esta noche | |
 | News | Noticias | |
-| Gram (Halo Sky Gram) | Gram | Nombre propio de la herramienta. |
+| Gram (Halo Sky Gram) | Gram | Nombre propio de la herramienta: "el Gram de alturas", "Dibujar el Gram". |
+| height gram / low-mid-high gram | Gram de alturas / Gram de nubes bajas/medias/altas | |
+| model run | ejecución (del modelo) | ¿"corrida" o "pasada"? |
 
 ## Luz y cristales / Light and crystals
 
