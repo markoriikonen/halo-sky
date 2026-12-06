@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-05",
+ "exported": "2026-12-06",
  "count": 35,
  "records": [
   {
@@ -606,9 +606,7 @@
     "photo",
     "video"
    ],
-   "doubtful": [
-    "LDP"
-   ],
+   "doubtful": [],
    "enddate": "",
    "halos": [
     "TA",
@@ -668,9 +666,20 @@
      "image": "20260916_Carora_Venezuela_10.png",
      "link": "https://x.com/brossamadoz/status/2100225072682197344",
      "perm": "no",
-     "pop": true,
+     "pop": false,
      "shows": null,
      "type": "video"
+    },
+    {
+     "by": [
+      "Wiston Alberto"
+     ],
+     "card": true,
+     "image": "20260916_Carora_Winston_Albert1.jpg",
+     "link": "https://x.com/brossamadoz/status/2129236172350030319",
+     "perm": "yes",
+     "pop": true,
+     "shows": null
     }
    ],
    "lat": 10.18143,
@@ -679,22 +688,25 @@
    "lon": -70.07376,
    "maxsim": "",
    "more": "",
-   "nfc": [],
+   "nfc": [
+    "LDP"
+   ],
    "nfp": [],
    "notes": "A suggestion of lower deepcave Parry in videos of Julio Pérez and enriquegomezradio.",
    "novel": [],
    "observers": [
     "unknown",
     "Yoselys Oviedo",
-    "Julio Pérez"
+    "Julio Pérez",
+    "Wiston Alberto"
    ],
    "onsurface": [],
    "place": "Carora",
    "surface": [],
    "time": "",
-   "updated": "2026-12-03T08:50:10.933Z",
-   "_version": 14,
-   "_updatedAt": "2026-12-03T08:50:09.30934Z"
+   "updated": "2026-12-06T06:30:00.000Z",
+   "_version": 16,
+   "_updatedAt": "2026-12-06T06:18:09.428534Z"
   },
   {
    "cloud": [
