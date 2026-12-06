@@ -131,3 +131,12 @@ Marko is building naming alternatives as spreadsheets, one workbook per group: o
 - **Choice trees:** the reader chooses term and scheme once per tree, and derived tables follow: odd radius plate arcs with their flip arcs; Parry arcs with flip Parry, Hastings, flip Hastings and all the rotated arcs. The derived tables' Schemes tabs explain how each scheme behaves there; they are not separate menus.
 - **Inheritance rules:** a flip name is "flip" + the parent's name + ' or '' for an apostrophe pair (' = reflection off the horizontal face on the other side from the parent's pyramid or inclined faces, '' = the same side; only two-raypath arcs with a horizontal-face reflection are split). A Hastings raypath is the Parry raypath with basal face 1 written second (35 → 315, 364 → 3164). Rotated arcs take the mother's name plus a/b and rb/br (rb/br in parentheses outside Alphas & nums); their Orientation-raypath name uses the general raypath, "Par like3647". Orientation-raypath keeps "pla" or "Par", which name the orientation.
 - **Observation status:** x = observed, p = pending confirmation, ? = uncertain, empty = not observed. Codes 300–487 in the workbooks are placeholders until Marko's numeric halo codes are set.
+
+## Editing the Log from here (6 Dec 2026)
+
+- The assistant can fix a record directly (db_write with ifVersion), but **the Log page Marko has open keeps its own copy of each record**: if he saves a record there after the assistant changed it, his save brings back the old values (this happened to the Carora name fix). After any edit made from here, ask Marko to reload the Log, and before publishing read the record again to check that the change is still there.
+
+## Plans for the cloud move
+
+- After the move to Supabase, Marko wants voting on the status of critical halos (for example whether a national or world first stands), so that the site's judgements are no longer his alone. A first stays a first even though an earlier record may be found one day; it is not marked uncertain for that reason.
+
