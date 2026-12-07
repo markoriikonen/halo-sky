@@ -80,8 +80,10 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
                       "thumb": thumb, **({"tw": tw, "th": th} if thumb else {}), "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
-    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created", "episode"]
+    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "maxsim", "notes", "auto", "created", "episode"]
     rec = {k: d.get(k) for k in keep}
+    # one kind of national first since 7 Dec 2026: a "possible" one left in a record counts as a national first
+    rec["nfc"] = list(dict.fromkeys((d.get("nfc") or []) + (d.get("nfp") or [])))
     note = (d.get("notes") or "").strip()
     tr = NOTES_ES.get(str(d["id"]))
     if note and tr and tr.get("en", "").strip() == note: rec["notes_es"] = tr["es"]
@@ -142,12 +144,33 @@ for eid, mem in sorted(by_ep.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]
     episodes.append(ep)
 if episodes: print(f"  {len(episodes)} halo episode(s): " + "; ".join(f"{e['id']} = displays {', '.join(map(str, e['members']))}" for e in episodes))
 
+# firsts: for each halo, one certain first per country (and one certain world first), and any uncertain ones before it;
+# a first is also odd when an earlier display in the log already has that halo as certain
+firsts_odd = []
+def _name(c): return (forms.get(c) or [c])[0]
+for kind, key, scope in (("national first", "nfc", lambda d: d.get("country") or "?"), ("world first", "novel", lambda d: "world")):
+    groups = {}
+    for d in displays:
+        for c in d.get(key) or []: groups.setdefault((scope(d), c), []).append(d)
+    for (where, c), ds in groups.items():
+        sure = [d for d in ds if c not in (d.get("doubtful") or [])]
+        if len(sure) > 1: firsts_odd.append(f"{_name(c)}: more than one certain {kind} ({where}): displays {', '.join(d['id'] for d in sure)}")
+        if sure:
+            later = [d for d in ds if d not in sure and (d.get("date") or "") > (sure[0].get("date") or "")]
+            if later: firsts_odd.append(f"{_name(c)}: uncertain {kind} after the certain one ({where}): displays {', '.join(d['id'] for d in later)} after {sure[0]['id']}")
+        for d in ds:
+            earlier = [e for e in displays if e is not d and scope(e) == where and c in (e.get("halos") or []) and c not in (e.get("doubtful") or [])
+                       and (e.get("date") or "") < (d.get("date") or "")]
+            if earlier: firsts_odd.append(f"{_name(c)}: {kind} at display {d['id']}, but display {earlier[0]['id']} ({earlier[0].get('date')}) has it earlier ({where})")
+
 used = sorted({c for d in displays for c in d["halos"]})
 data = {"forms": {c: forms[c] for c in used if c in forms}, "unknown": [c for c in used if c not in forms], "displays": displays, "episodes": episodes}
 (site / "data" / "displays.js").write_text("window.FP_DISPLAYS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 print(f"{len(displays)} displays, {sum(1 for d in displays for i in d['items'] if i['thumb'])} thumbnails -> {site / 'data'}")
 for m in missing:
     print(f"  missing picture: display {m[0]} item {m[1]}: {m[2]}")
+for m in firsts_odd:
+    print("  firsts:", m)
 if notes_untranslated:
     print("  notes without a current Spanish translation (displays/notes_es.json):", ", ".join(map(str, notes_untranslated)))
 if no_cc:

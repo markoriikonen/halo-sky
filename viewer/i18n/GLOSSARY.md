@@ -22,7 +22,7 @@ Términos que el sitio traduce siempre igual. Las palabras del Atlas están en `
 | halo display | **despliegue de halos** | El término más importante: da nombre al modo *Despliegues*. Alternativas: exhibición, display. |
 | display card | ficha del despliegue | |
 | observer | observador / observadores | |
-| world first / national first / possible national first | primicia mundial / primicia nacional / posible primicia nacional | |
+| world first / national first | primicia mundial / primicia nacional | "possible national first" was dropped on 7 Dec 2026 |
 | automatic camera | cámara automática | |
 | Live map / Latest additions / All displays | Mapa en vivo / Últimas incorporaciones / Todos los despliegues | |
 | uncertain | (incierto) | Halo marcado como dudoso. |

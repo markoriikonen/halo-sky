@@ -52,9 +52,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: u
 .nflag { flex: none; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 11px; line-height: 1.25; color: var(--muted); }
 .nflag .fw { position: relative; }
 .nflag img { width: 52px; height: 39px; border-radius: 3px; box-shadow: 0 0 0 1px var(--rule); display: block; }
-.nflag.possible img { opacity: .4; box-shadow: none; outline: 1px dashed var(--muted); outline-offset: 2px; }
 .nflag .mark { position: absolute; right: -11px; top: -11px; font-size: 16px; font-weight: 700; line-height: 1; }
-.nflag.possible .mark { color: var(--fg); }
 .nflag.world .mark { color: #d0306a; font-size: 19px; }
 .ntext { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
 .nlabel { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
@@ -225,14 +223,11 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .tip .tri .more { color: var(--muted); }
 .tip .nfl { display: flex; align-items: flex-start; gap: 7px; margin-top: 4px; }
 .tip .flag { width: 21px; height: 16px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px var(--rule); margin-top: 1px; }
-.tip .fq { position: relative; flex: none; display: inline-flex; }
 .tip.dtip.firsts { max-width: 290px; }
 .tip .nfl .who { font-size: 13px; }
 .tip .nfl .ftag { display: block; font-size: 11px; line-height: 1.3; color: var(--muted); }
 .dcard .cflag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px var(--rule); vertical-align: -2px; margin-left: 7px; }
 .tip .wstar { flex: none; width: 21px; text-align: center; color: #d0306a; font-size: 18px; line-height: 17px; }
-.tip .flag.poss { opacity: .45; box-shadow: none; outline: 1px dashed var(--muted); outline-offset: 1px; }
-.tip .fq b { position: absolute; right: -7px; top: -7px; width: 13px; height: 13px; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 1px var(--rule); font: 600 10px/13px var(--f-body); text-align: center; color: var(--fg); }
 .tip .inset .iland { fill: var(--panel); stroke: var(--coast); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .tip .inset .ibord { fill: none; stroke: var(--coast); stroke-width: .5; vector-effect: non-scaling-stroke; opacity: .8; }
 .dunder { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
@@ -1857,7 +1852,7 @@ const NEWS_POS = "top";
   const n = NEWS[0];
   // where the strip sits: "top" (under the header, Marko's choice) or "below" (under the map)
   if (NEWS_POS === "below") { const mp = document.getElementById("displegend").closest(".panel"); mp.after(box); box.classList.add("below"); }
-  const FK = { world: [T("world first"), "★"], national: [T("national first"), ""], possible: [T("possible national first"), "?"] };
+  const FK = { world: [T("world first"), "★"], national: [T("national first"), ""] };
   const cty = f => (REGION && f.cc && REGION.of(f.cc.toUpperCase())) || f.country;
   const credit = ph => (LANG === "es" && ph.credit_es) || (TR && /^Credit: /.test(ph.credit) ? T("Credit: {n}", { n: ph.credit.slice(8) }) : T(ph.credit));
   const flag1 = f => FK[f.kind] ? `<div class="nflag ${f.kind}"><div class="fw"><img src="data/flags/${e(f.cc)}.svg" alt="${e(cty(f))}">${FK[f.kind][1] ? `<span class="mark" aria-hidden="true">${FK[f.kind][1]}</span>` : ""}</div><span>${FK[f.kind][0]}</span></div>` : "";
@@ -1927,7 +1922,7 @@ const hName = c => (DFORMS[c] || [c])[0];
 const hCount = d => d.halos.filter(c => !d.doubtful.includes(c)).length;
 const dKey = d => (d.date || "") + "T" + (String(d.time || "").match(/^\d{1,2}(:\d{2})?/) || ["00"])[0].padStart(2, "0");
 function dFlags(d) {
-  const lat = Math.abs(+d.lat), f = { lit: new Set(), com: new Set(), odd: 0, dodd: 0, ms: 0, R: 0, E: 0, B: 0, wf: d.novel.length > 0, nfc: d.nfc.length > 0, nfp: d.nfp.length > 0, auto: !!d.auto };
+  const lat = Math.abs(+d.lat), f = { lit: new Set(), com: new Set(), odd: 0, dodd: 0, ms: 0, R: 0, E: 0, B: 0, wf: d.novel.length > 0, nfc: d.nfc.length > 0, auto: !!d.auto };
   d.halos.forEach(c => {
     const F = DFORMS[c]; if (!F || d.doubtful.includes(c)) return;
     const [, cls, rare, mark] = F;
@@ -1938,8 +1933,8 @@ function dFlags(d) {
   return f;
 }
 function aggFlags(list) {
-  const a = { lit: new Set(), com: new Set(), odd: 0, dodd: 0, ms: 0, R: 0, E: 0, B: 0, wf: false, nfc: false, nfp: false, auto: false };
-  list.forEach(d => { const f = dFlags(d); f.lit.forEach(c => a.lit.add(c)); f.com.forEach(c => a.com.add(c)); ["odd", "dodd", "ms", "R", "E", "B"].forEach(k => a[k] = a[k] || f[k]); ["wf", "nfc", "nfp", "auto"].forEach(k => a[k] = a[k] || f[k]); });
+  const a = { lit: new Set(), com: new Set(), odd: 0, dodd: 0, ms: 0, R: 0, E: 0, B: 0, wf: false, nfc: false, auto: false };
+  list.forEach(d => { const f = dFlags(d); f.lit.forEach(c => a.lit.add(c)); f.com.forEach(c => a.com.add(c)); ["odd", "dodd", "ms", "R", "E", "B"].forEach(k => a[k] = a[k] || f[k]); ["wf", "nfc", "auto"].forEach(k => a[k] = a[k] || f[k]); });
   return a;
 }
 const markStr = f => (f.R ? "R" : "") + (f.dodd ? "⊕" : f.odd ? "O" : "") + (f.ms ? "M" : "") + (f.E ? "E" : "") + (f.B ? "B" : "");
@@ -1969,7 +1964,7 @@ function badges(f, R, opts = {}) {   // star or pennant top right, marks bottom 
   let s = "";
   if (f.auto && !opts.nocam) s += camSVG(-R * 1.75, -R * 1.35, R * 0.95);
   if (f.wf) s += `<text x="${R * 0.72}" y="${-R * 0.5}" font-size="${R * 1.05}" fill="#d0306a" stroke="var(--panel)" stroke-width="${R * 0.12}" paint-order="stroke">★</text>`;
-  else if (f.nfc || f.nfp) s += `<g transform="translate(${R * 0.9},${-R * 1.25})"><path d="M0 0v${R * 1.1}M0 0l${R * 0.75} ${R * 0.28}-${R * 0.75} ${R * 0.28}z" stroke="#2f7d4f" stroke-width="${R * 0.14}" fill="${f.nfc ? "#2f7d4f" : "var(--panel)"}"/></g>`;
+  else if (f.nfc) s += `<g transform="translate(${R * 0.9},${-R * 1.25})"><path d="M0 0v${R * 1.1}M0 0l${R * 0.75} ${R * 0.28}-${R * 0.75} ${R * 0.28}z" stroke="#2f7d4f" stroke-width="${R * 0.14}" fill="#2f7d4f"/></g>`;
   s += markSVG(f, R * 0.7, R * 1.05, R * 0.72);
   return s;
 }
@@ -2013,10 +2008,9 @@ const STOP = new Set(("the a an by of in on at from with and or all any every sh
   "el la los las un una unos unas de del en con y o al a por todo todos toda todas ver mostrar muestra muestrame lista buscar donde que cual cuales fue fueron es son ese esos esas este estos estas despliegue despliegues arco arcos observado observados observada observadas visto vistos vista vistas fotografiado fotografiados registrado registrados").split(" "));
 function parseQuery(q) {
   let s = " " + norm(q).replace(/[“”"’'?!¿¡.,;:]/g, " ") + " ";
-  const f = { wf: false, nf: false, nfp: false, y0: null, y1: null, light: null, cloud: null, words: [], chips: [] };
+  const f = { wf: false, nf: false, y0: null, y1: null, light: null, cloud: null, words: [], chips: [] };
   const take = (re, fn) => { s = s.replace(re, (...m) => { fn(m); return " "; }); };
-  take(/\b(possible national firsts?|posibles? primicias? nacionale?s?)\b/g, () => { f.nfp = true; f.chips.push(T("possible national firsts")); });
-  take(/\b(national firsts?|primicias? nacionale?s?)\b/g, () => { f.nf = true; f.chips.push(T("national firsts")); });
+  take(/\b(possible national firsts?|posibles? primicias? nacionale?s?|national firsts?|primicias? nacionale?s?)\b/g, () => { f.nf = true; f.chips.push(T("national firsts")); });
   take(/\b(world firsts?|novel halos?|new halos?|discover(y|ies)|primicias? mundiale?s?|halos? nuevos?|descubrimientos?)\b/g, () => { f.wf = true; f.chips.push(T("world firsts")); });
   take(/\b(between|from|entre|de|desde)\s+(\d{4})\s+(and|to|y|a|hasta|-|–)\s+(\d{4})\b/g, m => { f.y0 = +m[2]; f.y1 = +m[4]; });
   take(/\b(\d{4})\s*[-–]\s*(\d{4})\b/g, m => { f.y0 = +m[1]; f.y1 = +m[2]; });
@@ -2047,10 +2041,9 @@ function dPass(d, Q) {
   const pl = [...d.cloud, ...((d.surface || []).length ? ["Surface"] : [])];
   if (pl.length && !pl.some(c => dState.cloud.has(c))) return false;
   if (Q.cloud && !d.cloud.includes(Q.cloud)) return false;
-  if (dState.firsts && !(d.novel.length || d.nfc.length || d.nfp.length)) return false;
+  if (dState.firsts && !(d.novel.length || d.nfc.length)) return false;
   if (Q.wf && !d.novel.length) return false;
-  if (Q.nf && !(d.nfc.length || d.nfp.length)) return false;
-  if (Q.nfp && !d.nfp.length) return false;
+  if (Q.nf && !d.nfc.length) return false;
   if (Q.words.length) {
     const hay = norm([d.place, d.country, cName(d), d.date, ...dObs(d), ...d.halos, ...d.halos.map(hName)].join(" | "));
     if (!Q.words.every(w => hay.includes(w) || (w.length > 3 && w.endsWith("s") && hay.includes(w.slice(0, -1))))) return false;
@@ -2138,7 +2131,7 @@ function dispTrinity(d) {
   const pic = d.items.find(it => it.pop && it.thumb), known = n => !/^unknown$/i.test(String(n).trim());
   const lead = (pic || d.items.find(it => it.by && it.by.length) || { by: [] }).by;
   const first = lead[0], all = [...new Set(d.items.flatMap(it => it.by || []).filter(known))];
-  const others = all.filter(n => n !== first).length, hasFirsts = d.novel.length + d.nfc.length + d.nfp.length > 0;
+  const others = all.filter(n => n !== first).length, hasFirsts = d.novel.length + d.nfc.length > 0;
   const pby = pic ? pic.by || [] : [], credit = !pby.length ? `<i>${T("unknown")}</i>` : pby.length <= 2 ? joinNames(pby) : T("{a} and {n} others", { a: obsH(pby[0]), n: pby.length - 1 });
   // no credit when everyone behind the display took the picture: a lone observer, or one team for all the items
   const everyone = new Set(d.items.flatMap(it => it.by && it.by.length ? it.by : ["unknown"]));
@@ -2175,16 +2168,12 @@ function firstsBy(d, codes, lead) {
   return groups;
 }
 const joinNames = a => a.length < 2 ? a.map(obsH).join("") : a.slice(0, -1).map(obsH).join(", ") + " " + T("and") + " " + obsH(a[a.length - 1]);
-function firstsHTML(d) {                      // ★ for world firsts; the country's flag for national firsts, faded with a ? when possible
-  const flag = possible => {
-    if (!d.cc) return `<span class="c" style="flex:none">${T(possible ? "possible national first" : "national first")}</span>`;
-    const img = `<img class="flag${possible ? " poss" : ""}" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}">`;
-    return possible ? `<span class="fq">${img}<b>?</b></span>` : img;
-  };
+function firstsHTML(d) {                      // ★ for world firsts; the country's flag for national firsts
+  const flag = () => d.cc ? `<img class="flag" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}">` : `<span class="c" style="flex:none">${T("national first")}</span>`;
   const pic = d.items.find(it => it.pop && it.thumb), lead = ((pic || d.items.find(it => it.by && it.by.length) || { by: [] }).by || [])[0];
-  const lines = (codes, sym, cls = "", label = "") => firstsBy(d, codes, lead).map(g => `<div class="nfl${cls}">${sym}<span>${label ? `<span class="ftag">${label}</span>` : ""}${g.names.length ? `<span class="who">${joinNames(g.names)}</span>: ` : ""}<span class="c">${g.codes.map(c => esc(hName(c))).join(", ")}</span></span></div>`).join("");
+  const lines = (codes, sym, cls = "", label = "") => firstsBy(d, codes, lead).map(g => `<div class="nfl${cls}">${sym}<span>${label ? `<span class="ftag">${label}</span>` : ""}${g.names.length ? `<span class="who">${joinNames(g.names)}</span>: ` : ""}<span class="c">${g.codes.map(c => esc(hName(c)) + (d.doubtful.includes(c) ? " " + T("(uncertain)") : "")).join(", ")}</span></span></div>`).join("");
   // every flag that means a first says so in words, as in the news (elsewhere a flag only names the country)
-  return lines(d.novel, `<span class="wstar" aria-hidden="true">★</span>`, " wf", T("world first")) + lines(d.nfc, flag(false), "", T("national first")) + lines(d.nfp, flag(true), "", T("possible national first"));
+  return lines(d.novel, `<span class="wstar" aria-hidden="true">★</span>`, " wf", T("world first")) + lines(d.nfc, flag(), "", T("national first"));
 }
 // several displays at one place: a pop-up with their hexagons that the pointer can enter (or that a click pins);
 // hovering a hexagon shows that display, clicking it opens its card
@@ -2234,7 +2223,7 @@ function placeTip(ev, c, pin) {
   if (tipPinned && !pin) return;               // a pinned pop-up stays until closed
   if (tipKey === c.key && !pin) { clearTimeout(tipHideT); return; }
   clearTimeout(tipHideT); tipKey = c.key; tipPinned = !!pin;
-  const ds = m.map(d => d.date).sort(), wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length + d.nfp.length, 0);
+  const ds = m.map(d => d.date).sort(), wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length, 0);
   const shown = m.slice(0, 24), allCam = m.every(d => d.auto), oneYear = new Set(m.map(d => (d.date || "").slice(0, 4))).size === 1;
   const lab = d => { if (!oneYear || !d.date) return (d.date || "").slice(0, 4); const [y, mo, da] = d.date.split("-"); return `${+da} ${MONTHS[+mo] || ""}`; };   // one year: day and month
   tip.classList.add("dtip", "live"); tip.classList.remove("wide", "firsts"); tip.classList.toggle("pinned", tipPinned);
@@ -2272,19 +2261,19 @@ function dispTip(ev, c) {
   if (tipPinned) return;
   if (tip.classList.contains("live")) closeTip();
   tip.classList.add("dtip"); tip.classList.toggle("wide", m.length > 1 && nPlaces(m) > 1);
-  tip.classList.toggle("firsts", m.length === 1 && !!(m[0].novel.length + m[0].nfc.length + m[0].nfp.length));
+  tip.classList.toggle("firsts", m.length === 1 && !!(m[0].novel.length + m[0].nfc.length));
   if (m.length === 1) {
     tip.innerHTML = dispTrinity(m[0]);
   } else if (nPlaces(m) > 1) {
-    const wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length + d.nfp.length, 0);
+    const wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length, 0);
     tip.innerHTML = `<div>${T("{n} displays at {p} places", { n: m.length, p: nPlaces(m) })}</div>` +
       (wf || nf ? `<div class="c">${[wf ? T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf }) : "", nf ? T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf }) : ""].filter(Boolean).join(" · ")}</div>` : "") +
       insetSVG(m) + `<div class="c">${zk < 15.9 ? T("click to zoom in here") : T("click to list them")}</div>`;
   } else {
-    const ds = m.map(d => d.date).sort(), wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length + d.nfp.length, 0), a = aggFlags(m);
-    const lead = dQ.wf ? T(wf === 1 ? "{n} world first halo in these {m} displays" : "{n} world first halos in these {m} displays", { n: wf, m: m.length }) : dQ.nf || dQ.nfp ? T(nf === 1 ? "{n} national first halo in these {m} displays" : "{n} national first halos in these {m} displays", { n: nf, m: m.length }) : T("{n} displays, {a} – {b}", { n: m.length, a: esc(ds[0]), b: esc(ds[ds.length - 1]) });
+    const ds = m.map(d => d.date).sort(), wf = m.reduce((s, d) => s + d.novel.length, 0), nf = m.reduce((s, d) => s + d.nfc.length, 0), a = aggFlags(m);
+    const lead = dQ.wf ? T(wf === 1 ? "{n} world first halo in these {m} displays" : "{n} world first halos in these {m} displays", { n: wf, m: m.length }) : dQ.nf ? T(nf === 1 ? "{n} national first halo in these {m} displays" : "{n} national first halos in these {m} displays", { n: nf, m: m.length }) : T("{n} displays, {a} – {b}", { n: m.length, a: esc(ds[0]), b: esc(ds[ds.length - 1]) });
     tip.innerHTML = `<div>${esc(placeTitle(m))}</div><div class="c">${lead}</div>` +
-      (!dQ.wf && wf ? `<div class="c">${T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf })}</div>` : "") + (!(dQ.nf || dQ.nfp) && nf ? `<div class="c">${T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf })}</div>` : "") +
+      (!dQ.wf && wf ? `<div class="c">${T(wf === 1 ? "{n} world first halo" : "{n} world first halos", { n: wf })}</div>` : "") + (!dQ.nf && nf ? `<div class="c">${T(nf === 1 ? "{n} national first halo" : "{n} national first halos", { n: nf })}</div>` : "") +
       (a.lit.size ? `<div class="c">${T("rare forms in {list}", { list: D_CLASSES.filter(x => a.lit.has(x)).map(x => T(x)).join(", ") })}</div>` : "") +
       `<div class="c" style="margin-top:4px">${m.slice(0, 5).map(d => `${esc(d.date)} · ${esc(d.place || cName(d))} · ${esc(dLabel(d))}`).join("<br>")}${m.length > 5 ? `<br>${T("and {n} more", { n: m.length - 5 })}` : ""}</div><div class="c">${T("click to see them all")}</div>`;
   }
@@ -2350,8 +2339,8 @@ addEventListener("scroll", () => { notePop.hidden = true; }, { passive: true });
 function dCard(d) {
   const el = document.createElement("div"); el.className = "dcard";
   const f = dFlags(d);
-  const firsts = [...d.novel.map(c => ["wf", T("World first"), c]), ...d.nfc.map(c => ["nf", T("National first"), c]), ...d.nfp.map(c => ["nf", T("Possible national first"), c])];
-  const sc = it => ([...d.novel, ...d.nfc, ...d.nfp].some(c => dShows(it, c)) ? 2 : 0) + (it.pop ? 1 : 0);
+  const firsts = [...d.novel.map(c => ["wf", T("World first"), c]), ...d.nfc.map(c => ["nf", T("National first"), c])];
+  const sc = it => ([...d.novel, ...d.nfc].some(c => dShows(it, c)) ? 2 : 0) + (it.pop ? 1 : 0);
   const thumbs = d.items.filter(it => it.thumb && it.card !== false).sort((a, b) => sc(b) - sc(a));
   el.innerHTML = `<div class="dh"><svg width="84" height="64" viewBox="-32 -32 84 64" aria-hidden="true">${hexSVG(d, 22, { big: true })}</svg>
       <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(cName(d) || "")}">` : ""}</div>
@@ -2360,7 +2349,7 @@ function dCard(d) {
         <div class="dmeta">${T("{n} halos", { n: hCount(d) })}${d.auto ? ` · ${camIcon} ${T("automatic camera")}` : ""}${d.maxsim ? " · " + T("at most {m} at the same time", { m: esc(d.maxsim) }) : ""}${d._pos && d._pos.approx ? " · " + T("location: country only") : ""}</div></div>
       <button type="button" class="dx" aria-label="${T("Close this card")}">×</button></div>` +
     (dEp(d) ? `<div class="depi">${EPI_ICON}<span>${T("One of {n} places of a halo episode", { n: dEp(d).members.length })} · <a href="#" data-ep="${esc(d.episode)}">${T("see the episode")}</a></span></div>` : "") +
-    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
+    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}" title="${T("A first is the earliest known to the log; an earlier one can always turn up.")}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))}${d.doubtful.includes(c) ? " " + T("(uncertain)") : ""} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " " + T("(uncertain)") : ""}${(d.onsurface || []).includes(c) ? " " + T("(on the surface)") : ""}</span>`).join("")}</div>` +
     dSymLine(d) +
     // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
@@ -2386,7 +2375,7 @@ function epCard(e) {
   const sure = c => mem.some(d => d.halos.includes(c) && !d.doubtful.includes(c));              // uncertain only where every place has it uncertain
   const nSure = halos.filter(sure).length;
   const firsts = [];
-  mem.forEach(d => { d.novel.forEach(c => firsts.push(["wf", T("World first"), c, d])); d.nfc.forEach(c => firsts.push(["nf", T("National first"), c, d])); d.nfp.forEach(c => firsts.push(["nf", T("Possible national first"), c, d])); });
+  mem.forEach(d => { d.novel.forEach(c => firsts.push(["wf", T("World first"), c, d])); d.nfc.forEach(c => firsts.push(["nf", T("National first"), c, d])); });
   const ds = mem.flatMap(d => [d.date, d.enddate]).filter(Boolean).sort();
   const span = ds.length ? dRange({ date: ds[0], enddate: ds[ds.length - 1] }) : T("date unknown");
   const pos = mem.filter(d => d._pos && !d._pos.approx); let far = 0;
@@ -2402,7 +2391,7 @@ function epCard(e) {
         <div class="dmeta">${T("{n} places", { n: mem.length })}${e.name ? " · " + esc(span) : ""}${far >= 1 ? " · " + T("up to {k} km apart", { k: Math.round(far).toLocaleString(LOC) }) : ""} · ${T("{n} halos across all places", { n: nSure })}</div></div>
       <button type="button" class="dx" aria-label="${T("Close this episode")}">×</button></div>` +
     (ph ? `<div class="dthumbs"><figure><img src="data/disp/${esc(ph.thumb)}" alt="${esc(ph.sim ? T("Simulation of the display") : T("Picture by {n}", { n: ph.by.join(", ") }))}" loading="lazy"><figcaption>${ph.sim ? T("Simulation") : obsList(ph.by)}${phd ? " · " + esc(phd.place || cName(phd)) : ""}</figcaption></figure></div>` : "") +
-    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c, d]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))}${k === "nf" && d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}" title="${esc(cName(d) || "")}">` : ""}</div>`).join("")}</div>` : "") +
+    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c, d]) => `<div><span class="${k}" title="${T("A first is the earliest known to the log; an earlier one can always turn up.")}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))}${d.doubtful.includes(c) ? " " + T("(uncertain)") : ""}${k === "nf" && d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}" title="${esc(cName(d) || "")}">` : ""}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${halos.map(c => `<span class="${sure(c) ? "" : "doubt"}" title="${esc(c)}">${esc(hName(c))}${sure(c) ? "" : " " + T("(uncertain)")}</span>`).join("")}</div>` +
     dSymLine(symd) +
     (pos.length > 1 ? insetSVG(pos, 270, 220, 14) : "") +
@@ -2443,7 +2432,8 @@ function dispLegend() {
     `<span class="k">${hex}<span>${T("One display. The number is how many halos it had. A side is drawn for each crystal orientation that made halos: black when one of them was rare, grey when all were common.")}</span></span>` +
     `<span class="k"><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" fill="${D_MIXED}"/><text y="3.5" text-anchor="middle" font-size="10" font-family="IBM Plex Mono, monospace" font-weight="600" fill="#1c2329">4</text></svg> ${T("several nearby displays; point at it for a closer view, click to zoom in. Grey when their light sources differ.")}</span>` +
     `<span class="k">${sw(D_LIGHT.sun)} ${T("sun")}</span><span class="k">${sw(D_LIGHT.moon)} ${T("moon")}</span><span class="k">${sw(D_LIGHT.planet)} ${T("planet/star")}</span><span class="k">${sw(D_LIGHT.fireball)} ${T("fireball")}</span><span class="k">${sw(D_LIGHT.artificial)} ${T("artificial light")}</span>` +
-    `<span class="k"><b style="color:#d0306a">★</b> ${T("world first")}</span><span class="k"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="#2f7d4f"/></svg> ${T("national first")} <svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="var(--panel)"/></svg> ${T("possible; in pop-ups the country's flag, faded with ? when possible")}</span>` +
+    `<span class="k"><b style="color:#d0306a">★</b> ${T("world first")}</span><span class="k"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="#2f7d4f"/></svg> ${T("national first; in pop-ups the country's flag")}</span>` +
+    `<span class="k">${T("A first is the earliest known to the log; an earlier one can always turn up.")}</span>` +
     `<span class="k">${camIcon} ${T("automatic camera")}</span>` +
     (EPIS.size ? `<span class="k">${EPI_ICON} ${T("halo episode: one weather situation seen at several places; point at one of its hexagons to see the others")}</span>` : "") +
     `<span class="k"><b>R</b> ${T("surface reflection")} ${markIcon(1, 0)} ${T("odd radius")} ${markIcon(0, 1)} ${T("double-odd radius")} <b>M</b> ${T("multiple scattering")} <b>E</b> ${T("elliptical")} <b>B</b> ${T("Bottlinger's ring")}</span>`;
@@ -2454,7 +2444,7 @@ function dispList() {
   if (dispLoc) list = dispLoc.ids.map(id => DISP.find(d => d.id === id)).filter(Boolean);
   if (dScope === "added" && !dispLoc) list.sort((a, b) => +b.id - +a.id); else list.sort((a, b) => dKey(b).localeCompare(dKey(a)));
   body.innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${dispPicked.includes(d.id) ? "on" : ""}"><td class="num">${esc(d.date)}</td><td>${esc(dName(d))}${dEp(d) ? ` <span title="${T("halo episode")}">${EPI_ICON}</span>` : ""}${d._pos ? "" : ` <span class="dmeta">${T("(not on map)")}</span>`}</td><td class="num">${hCount(d)}</td>` +
-    `<td>${[...d.novel.map(c => "★ " + hName(c)), ...d.nfc.map(hName), ...d.nfp.map(c => hName(c) + " " + T("(possible)"))].map(esc).join("; ")}</td><td>${obsList(dObs(d))}</td></tr>`).join("") ||
+    `<td>${[...d.novel.map(c => "★ " + hName(c)), ...d.nfc.map(c => hName(c) + (d.doubtful.includes(c) ? " " + T("(uncertain)") : ""))].map(esc).join("; ")}</td><td>${obsList(dObs(d))}</td></tr>`).join("") ||
     `<tr><td colspan="5" class="empty">${T("No display matches.")}</td></tr>`;
   body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => dPick(tr.dataset.id)));
   document.getElementById("displisth").innerHTML = dispLoc ? `${T("Displays at {p}: {n}", { p: esc(dispLoc.title), n: list.length })} <button type="button" class="linkbtn" id="dlistall">${T("show the whole list")}</button>` : (dScope === "recent" ? T("Displays: {n} recent", { n: list.length }) : dScope === "added" ? T("Displays: {n}, latest additions first", { n: list.length }) : T("Displays: {n} of {t}", { n: list.length, t: DISP.length }));
@@ -2467,7 +2457,7 @@ async function dispUpdate() {
     if (!dispLoading) dispLoading = (async () => {
       await loadScript("data/displays.js");
       const D = window.FP_DISPLAYS; window.FP_DISPLAYS = null;
-      DFORMS = D.forms; DISP = D.displays; EPIS = new Map((D.episodes || []).map(e => [e.id, e]));
+      DFORMS = D.forms; DISP = D.displays; DISP.forEach(d => { d.nfc = [...new Set([...(d.nfc || []), ...(d.nfp || [])])]; delete d.nfp; }); EPIS = new Map((D.episodes || []).map(e => [e.id, e]));
       const ys = DISP.map(dYear).filter(Boolean), yr = [Math.min(...ys), Math.max(...ys)];
       ["dy0", "dy1"].forEach((id, k) => { const el = document.getElementById(id); el.innerHTML = `<option value="">${k ? T("latest") : T("earliest")}</option>` + d3.range(yr[0], yr[1] + 1).map(y => `<option>${y}</option>`).join(""); });
       dispLegend(); setStatus();

@@ -1,6 +1,5 @@
 {
   "_about": "Spanish words of the Halo Sky Atlas page. Each key is the English text exactly as the page has it; {n}, {p} and the like are numbers or names the page fills in and must stay as they are. A missing entry shows the English. Halo names are not translated. Terms are kept the same everywhere: see GLOSSARY.md.",
-
   "Halo Sky Atlas": "Halo Sky Atlas",
   "Where and when the sky favours ice-crystal halos, and where noteworthy halo displays have been seen: cloud fingerprints for about 2,600 sites from ECMWF model data, and a world map of actual halo displays.": "Dónde y cuándo el cielo favorece los halos de cristales de hielo, y dónde se han visto despliegues de halos notables: huellas de nubes de unos 2600 lugares a partir de datos del modelo ECMWF y un mapa mundial de despliegues de halos reales.",
   "Where and when the sky favours ice-crystal halos, and where noteworthy halo displays have been seen.": "Dónde y cuándo el cielo favorece los halos de cristales de hielo, y dónde se han visto despliegues de halos notables.",
@@ -16,7 +15,6 @@
   "Open the display card": "Abrir la ficha del despliegue",
   "Credit: {n}": "Foto: {n}",
   "Simulated with Lumice": "Simulación hecha con Lumice",
-
   "Mode": "Modo",
   "High cloud": "Nube alta",
   "Mid layer": "Capa media",
@@ -129,7 +127,6 @@
   "Observer": "Observador",
   "Most hours in the window": "Más horas en la ventana",
   "Fewest hours in the window": "Menos horas en la ventana",
-
   "{n} display": "{n} despliegue",
   "{n} displays": "{n} despliegues",
   "{n} sites": "{n} lugares",
@@ -149,7 +146,6 @@
   "C · temperate": "C · templado",
   "D · cold": "D · frío",
   "E · polar": "E · polar",
-
   "peak {p} · concentration {r}": "máximo {p} · concentración {r}",
   "no data": "sin datos",
   "clear view": "vista despejada",
@@ -216,7 +212,6 @@
   "daylight hours (sun ≥ 0°)": "horas de luz (sol ≥ 0°)",
   "daylight and civil-twilight hours (sun ≥ −6°)": "horas de luz y de crepúsculo civil (sol ≥ −6°)",
   "all hours, day and night": "todas las horas, de día y de noche",
-
   "Season test: halves agree <b>{a}</b> · chance by luck <b>{l}</b> · reliability <b>{r}</b>": "Prueba de la temporada: las mitades coinciden <b>{a}</b> · probabilidad por azar <b>{l}</b> · fiabilidad <b>{r}</b>",
   "high cloud ≥ {t}%": "nube alta ≥ {t} %",
   "high cloud ≥ {t}%, low ≤ {l}%": "nube alta ≥ {t} %, baja ≤ {l} %",
@@ -302,7 +297,6 @@
   "the average curve's break value": "el valor de corte de la curva media",
   "the average curve's median (it has no clear season)": "la mediana de la curva media (no tiene una temporada clara)",
   "{a}°–{b}° · around {d} · {p} of the hours counted with {m} · {n} sites": "{a}°–{b}° · hacia el {d} · {p} de las horas contadas con {m} · {n} lugares",
-
   "City lights": "Luces de ciudad",
   "On {s}": "Sobre {s}",
   "Artificial light": "Luz artificial",
@@ -329,7 +323,6 @@
   "Parry": "Parry",
   "Tricker": "Tricker",
   "Lowitz": "Lowitz",
-
   "date unknown": "fecha desconocida",
   "unknown": "desconocido",
   "Unknown place": "Lugar desconocido",
@@ -347,13 +340,10 @@
   "and {n} more": "y {n} más",
   "world first": "primicia mundial",
   "national first": "primicia nacional",
-  "possible national first": "posible primicia nacional",
   "World first": "Primicia mundial",
   "National first": "Primicia nacional",
-  "Possible national first": "Posible primicia nacional",
   "world firsts": "primicias mundiales",
   "national firsts": "primicias nacionales",
-  "possible national firsts": "posibles primicias nacionales",
   "{n} halos": "{n} halos",
   "{n} displays, {a} – {b}": "{n} despliegues, {a} – {b}",
   "{n} displays · {a} – {b}": "{n} despliegues · {a} – {b}",
@@ -392,7 +382,6 @@
   "Click a hexagon or a numbered dot on the map, or a row in the list below.": "Haz clic en un hexágono o en un punto numerado del mapa, o en una fila de la lista de abajo.",
   "One display. The number is how many halos it had. A side is drawn for each crystal orientation that made halos: black when one of them was rare, grey when all were common.": "Un despliegue. El número es cuántos halos tuvo. Se dibuja un lado por cada orientación de cristales que produjo halos: negro si uno de ellos era raro, gris si todos eran comunes.",
   "several nearby displays; point at it for a closer view, click to zoom in. Grey when their light sources differ.": "varios despliegues cercanos; pasa el puntero para verlos de cerca, haz clic para acercar. Gris cuando sus fuentes de luz son distintas.",
-  "possible; in pop-ups the country's flag, faded with ? when possible": "posible; en las ventanas emergentes, la bandera del país, atenuada y con ? si es posible",
   "surface reflection": "reflexión en una superficie",
   "odd radius": "radio impar",
   "double-odd radius": "radio doble impar",
@@ -400,7 +389,6 @@
   "elliptical": "elíptico",
   "Bottlinger's ring": "anillo de Bottlinger",
   "(not on map)": "(no está en el mapa)",
-  "(possible)": "(posible)",
   "No display matches.": "Ningún despliegue coincide.",
   "Displays at {p}: {n}": "Despliegues en {p}: {n}",
   "show the whole list": "mostrar la lista completa",
@@ -425,7 +413,6 @@
   "Searching for:": "Buscando:",
   "from {y}": "desde {y}",
   "up to {y}": "hasta {y}",
-
   "ECMWF mid-cloud band · 9 km · {y}": "Banda de nubes medias del ECMWF · 9 km · {y}",
   "ECMWF mid × high, 10 % steps · 9 km · {y}": "ECMWF media × alta, pasos de 10 % · 9 km · {y}",
   "Temperature range · 25 km · {y}–": "Rango de temperatura · 25 km · {y}–",
@@ -435,7 +422,6 @@
   "; a range that reaches the ground (surface air no warmer than its warm edge) counts as no layer.": "; un rango que llega al suelo (aire en superficie no más cálido que su borde cálido) cuenta como sin capa.",
   "Daylight: sun at least {d}° above the horizon.": "Horas de luz: sol al menos {d}° sobre el horizonte.",
   "How the data are made: Methods": "Cómo se hacen los datos: Métodos (en inglés)",
-
   "one of {n} places of a halo episode": "uno de los {n} lugares de un episodio de halos",
   "One of {n} places of a halo episode": "Uno de los {n} lugares de un episodio de halos",
   "see the episode": "ver el episodio",
@@ -448,5 +434,7 @@
   "Joined as one episode:": "Unidos como un episodio:",
   "The places are joined by the judgement of whoever keeps the log; each has its own card.": "Los lugares se unen según el criterio de quien lleva el registro; cada uno tiene su propia ficha.",
   "halo episode: one weather situation seen at several places; point at one of its hexagons to see the others": "episodio de halos: una misma situación meteorológica vista en varios lugares; pasa el puntero sobre uno de sus hexágonos para ver los demás",
-  "; a halo episode counts as one": "; un episodio de halos cuenta como uno"
+  "; a halo episode counts as one": "; un episodio de halos cuenta como uno",
+  "national first; in pop-ups the country's flag": "primicia nacional; en las ventanas emergentes, la bandera del país",
+  "A first is the earliest known to the log; an earlier one can always turn up.": "Una primicia es la más antigua que conoce el registro; siempre puede aparecer una anterior."
 }

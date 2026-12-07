@@ -154,11 +154,11 @@
    "light": "sun",
    "lon": "",
    "maxsim": "",
-   "nfc": [],
-   "nfp": [
+   "nfc": [
     "LDP",
     "USP"
    ],
+   "nfp": [],
    "notes": "",
    "novel": [],
    "observers": [
@@ -166,9 +166,9 @@
    ],
    "place": "",
    "time": "10:00-10:30",
-   "updated": "2026-11-29T02:02:38.849Z",
-   "_version": 10,
-   "_updatedAt": "2026-11-29T02:02:37.611413Z"
+   "updated": "2026-12-07T13:36:00.000Z",
+   "_version": 11,
+   "_updatedAt": "2026-12-07T13:35:36.886232Z"
   },
   {
    "cloud": [
@@ -316,13 +316,13 @@
    "light": "sun",
    "lon": -57.6,
    "maxsim": "",
-   "nfc": [],
-   "nfp": [
+   "nfc": [
     "9CB",
     "9CA",
     "WA",
     "W"
    ],
+   "nfp": [],
    "notes": "",
    "novel": [],
    "observers": [
@@ -332,9 +332,9 @@
    ],
    "place": "Asunción",
    "time": "",
-   "updated": "2026-12-07T11:25:00.000Z",
-   "_version": 12,
-   "_updatedAt": "2026-12-07T11:15:33.483865Z"
+   "updated": "2026-12-07T13:36:00.000Z",
+   "_version": 13,
+   "_updatedAt": "2026-12-07T13:35:36.897065Z"
   },
   {
    "cloud": [
@@ -578,11 +578,11 @@
    "light": "sun",
    "lon": -103.34733,
    "maxsim": "",
-   "nfc": [],
-   "nfp": [
+   "nfc": [
     "HA",
     "LIT"
    ],
+   "nfp": [],
    "notes": "",
    "novel": [],
    "observers": [
@@ -590,10 +590,10 @@
    ],
    "place": "Guadalajara",
    "time": "14:00",
-   "updated": "2026-11-29T02:01:02.190Z",
+   "updated": "2026-12-07T13:36:00.000Z",
    "auto": false,
-   "_version": 9,
-   "_updatedAt": "2026-11-29T02:01:00.956924Z"
+   "_version": 10,
+   "_updatedAt": "2026-12-07T13:35:36.905338Z"
   },
   {
    "auto": false,
@@ -770,12 +770,12 @@
    "light": "sun",
    "lon": -76.3242,
    "maxsim": "",
-   "nfc": [],
-   "nfp": [
+   "nfc": [
     "20H",
     "9H",
     "24H"
    ],
+   "nfp": [],
    "notes": "For Liztap96, at 10:00 sun 63° in Nuevo Progreso. 20° is clear but is there also 24°? The photo by unknown has better column orientation contribution. Is 9° slightly elliptical? Marked it as column arc. Sun elev would seem to be for about 60°, too. ",
    "novel": [],
    "observers": [
@@ -784,9 +784,9 @@
    ],
    "place": "Nuevo Progreso",
    "time": "10:00",
-   "updated": "2026-11-15T07:36:02.353Z",
-   "_version": 10,
-   "_updatedAt": "2026-11-15T07:36:01.443073Z"
+   "updated": "2026-12-07T13:36:00.000Z",
+   "_version": 11,
+   "_updatedAt": "2026-12-07T13:35:36.913266Z"
   },
   {
    "auto": false,
@@ -850,10 +850,10 @@
    "lon": -55.92566,
    "maxsim": "",
    "more": "",
-   "nfc": [],
-   "nfp": [
+   "nfc": [
     "LDP"
    ],
+   "nfp": [],
    "notes": "",
    "novel": [],
    "observers": [
@@ -864,9 +864,9 @@
    "place": "Posadas",
    "surface": [],
    "time": "",
-   "updated": "2026-12-07T11:25:37.398Z",
-   "_version": 8,
-   "_updatedAt": "2026-12-07T11:25:36.863958Z"
+   "updated": "2026-12-07T13:36:00.000Z",
+   "_version": 9,
+   "_updatedAt": "2026-12-07T13:35:36.920267Z"
   },
   {
    "cloud": [
