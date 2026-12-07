@@ -61,7 +61,7 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
     items = []
     for k, it in enumerate(d.get("items", []), 1):
         src = (it.get("image") or "").strip()
-        thumb = ""
+        thumb = ""; tw = th = 0
         if src:
             if src.lower().startswith("http"):
                 cands = sorted(imgdir.glob(f"web-{d['id']}-{k}.*"))
@@ -74,12 +74,12 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                     bg.paste(im, mask=im.convert("RGBA").split()[-1]); im = bg
                 name = f"{d['id']}-{k}.jpg"
                 im.convert("RGB").save(out_img / name, quality=82, optimize=True)
-                thumb = name
+                thumb = name; tw, th = im.size      # the size goes with it, so the map pop-up knows its own size before the picture loads
                 image_of[(str(d["id"]), name)] = src
             else:
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
-                      "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
+                      "thumb": thumb, **({"tw": tw, "th": th} if thumb else {}), "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
     keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created", "episode"]
     rec = {k: d.get(k) for k in keep}
     note = (d.get("notes") or "").strip()

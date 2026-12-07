@@ -2094,7 +2094,7 @@ function epiShow(c, cl) {
 function epiHide() { gEpi.selectAll("*").remove(); }
 function dispDraw() {
   const cl = clusters(dispSel);
-  epiHide();
+  epiHide(); tipSpot = null;
   gDisp.selectAll("g.disp").data(cl, c => c.key).join("g").attr("class", "disp")
     .html(c => c.m.length === 1 ? hexSVG(c.m[0], 10) : dotSVG(c.m, 10))       // no mark for the latest: the map is a record, not a live feed
     .attr("transform", c => `translate(${c.xy[0]},${c.xy[1]}) scale(${dScale()})`)
@@ -2145,7 +2145,8 @@ function dispTrinity(d) {
   const sameCrew = !pic?.sim && pby.length > 0 && everyone.size === new Set(pby).size && pby.every(n => everyone.has(n));
   const when = d.date ? esc(d.date) + (d.enddate && d.enddate !== d.date ? " – " + esc(d.enddate) : "") : `<i>${T("date unknown")}</i>`;
   // the picture carries its own credit, set upright beside it; with firsts the observers are named there, so the third line goes
-  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" alt="">${sameCrew ? "" : `<span class="vcred">${pic.sim ? T("Simulation") : credit}</span>`}</div>` : "") +
+  const sz = pic && pic.tw ? (k => `style="width:${Math.round(pic.tw * k)}px;height:${Math.round(pic.th * k)}px"`)(Math.min(1, 150 / pic.tw, 150 / pic.th)) : "";   // sized before it loads, so the pop-up can be placed at once
+  return (pic ? `<div class="tpic${sameCrew ? " solo" : ""}"><img class="tipimg" src="data/disp/${esc(pic.thumb)}" ${sz} alt="">${sameCrew ? "" : `<span class="vcred">${pic.sim ? T("Simulation") : credit}</span>`}</div>` : "") +
     `<div class="tri">${esc(dName(d))}${d._pos.approx ? " " + T("(country only)") : ""}</div>` +
     `<div class="tri">${when}</div>` +
     (hasFirsts ? "" : `<div class="tri">${first ? obsH(first) : `<i>${T("observer unknown")}</i>`}${others ? ` <span class="more">${T(others === 1 ? "and {n} other" : "and {n} others", { n: others })}</span>` : ""}</div>`) +
@@ -2194,6 +2195,40 @@ function leaveTip() {                          // the pointer left a dot or the 
   if (tipPinned) return;
   clearTimeout(tipHideT); tipHideT = setTimeout(closeTip, 350);
 }
+// where a display pop-up goes: of a few spots round the dot, the one that covers least of what should stay in view.
+// The episode's other places and the dashed lines to them count most, any other dot a little; the first spot wins when all are clean.
+let tipSpot = null;                            // the spot chosen for the dot now pointed at, so the pop-up does not jump while the pointer moves on it
+function keepClear(c) {
+  const r = box.getBoundingClientRect();
+  const rel = el => { const b = el.getBoundingClientRect(); return { x0: b.left - r.left, y0: b.top - r.top, x1: b.right - r.left, y1: b.bottom - r.top }; };
+  const mine = new Set(c.m.map(d => d.id));
+  const want = new Set([...new Set(c.m.map(d => d.episode).filter(id => EPIS.has(id)))].flatMap(id => EPIS.get(id).members).filter(id => !mine.has(id)));
+  const k = { me: null, strong: [], weak: [], pts: [] };
+  gDisp.selectAll("g.disp").each(function (o) { const b = rel(this); if (o.key === c.key) k.me = b; else if (o.m.some(d => want.has(d.id))) k.strong.push(b); else k.weak.push(b); });
+  if (k.me) k.strong.forEach(b => {          // the dashed line to each other place, as points every 6 px
+    const ax = (k.me.x0 + k.me.x1) / 2, ay = (k.me.y0 + k.me.y1) / 2, bx = (b.x0 + b.x1) / 2, by = (b.y0 + b.y1) / 2, n = Math.ceil(Math.hypot(bx - ax, by - ay) / 6);
+    for (let i = 1; i < n; i++) k.pts.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n]);
+  });
+  return k;
+}
+function cleanSpot(c, cands) {                 // cands: [left, top] in the map box, best first when nothing is in the way
+  const id = c.key + "|" + d3.zoomTransform(svg.node()) + "|" + cands.length;
+  if (tipSpot && tipSpot.id === id) return tipSpot;
+  const r = box.getBoundingClientRect(), W = tip.offsetWidth, H = tip.offsetHeight, k = keepClear(c);
+  const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+  const grow = (b, g) => ({ x0: b.x0 - g, y0: b.y0 - g, x1: b.x1 + g, y1: b.y1 + g });
+  let best = null;
+  cands.forEach(([l, t], i) => {
+    const L = Math.min(Math.max(4, l), r.width - W - 4), Tp = Math.max(4, Math.min(t, r.height - H - 4)), R = { x0: L, y0: Tp, x1: L + W, y1: Tp + H };
+    let sc = i * 3 + (Math.abs(L - l) + Math.abs(Tp - t)) * 0.5;               // a later spot, or one pushed in from the edge, costs a little
+    k.strong.forEach(b => { sc += 40 * ov(R, grow(b, 6)); });
+    k.pts.forEach(([x, y]) => { if (x > R.x0 && x < R.x1 && y > R.y0 && y < R.y1) sc += 2500; });
+    k.weak.forEach(b => { sc += ov(R, b); });
+    if (k.me) sc += 60 * ov(R, k.me);                                           // never over the dot itself
+    if (!best || sc < best.sc) best = { sc, left: L, top: Tp };
+  });
+  return (tipSpot = { id, left: best.left, top: best.top });
+}
 function placeTip(ev, c, pin) {
   const m = c.m;
   if (tipPinned && !pin) return;               // a pinned pop-up stays until closed
@@ -2225,9 +2260,9 @@ function placeTip(ev, c, pin) {
   // beside the dot, its lower left corner close to it, so the pointer can step in
   const r = box.getBoundingClientRect(), g = ev.currentTarget.getBoundingClientRect();
   const dx = (g.left + g.right) / 2 - r.left, dy = (g.top + g.bottom) / 2 - r.top, gap = g.width / 2 + 2;
-  let left = dx + gap, top = dy - tip.offsetHeight + gap;
-  if (left + tip.offsetWidth > r.width - 4) left = dx - gap - tip.offsetWidth;
-  tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, Math.min(top, r.height - tip.offsetHeight - 4)) + "px";
+  const W = tip.offsetWidth, H = tip.offsetHeight;
+  const sp = cleanSpot(c, [[dx + gap, dy - H + gap], [dx - gap - W, dy - H + gap], [dx + gap, dy - gap], [dx - gap - W, dy - gap]]);
+  tip.style.left = sp.left + "px"; tip.style.top = sp.top + "px";
 }
 document.addEventListener("pointerdown", e => { if (tipPinned && !tip.contains(e.target) && !e.target.closest("g.disp")) closeTip(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && tip.classList.contains("live")) closeTip(); });
@@ -2254,8 +2289,13 @@ function dispTip(ev, c) {
       `<div class="c" style="margin-top:4px">${m.slice(0, 5).map(d => `${esc(d.date)} · ${esc(d.place || cName(d))} · ${esc(dLabel(d))}`).join("<br>")}${m.length > 5 ? `<br>${T("and {n} more", { n: m.length - 5 })}` : ""}</div><div class="c">${T("click to see them all")}</div>`;
   }
   tip.hidden = false;
-  const r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-  tip.style.left = Math.min(Math.max(4, x + 12), r.width - tip.offsetWidth - 4) + "px"; tip.style.top = Math.max(4, y - tip.offsetHeight - 10) + "px";
+  // a picture of unknown size (none such from the build) lets the next pointer move place the pop-up again once it has loaded
+  tip.querySelectorAll("img.tipimg:not([style])").forEach(im => { if (!im.complete) im.addEventListener("load", () => { if (tipSpot && tipSpot.id.startsWith(c.key + "|")) tipSpot = null; }, { once: true }); });
+  const r = box.getBoundingClientRect(), g = ev.currentTarget.getBoundingClientRect(), W = tip.offsetWidth, H = tip.offsetHeight;
+  const cx = (g.left + g.right) / 2 - r.left, cy = (g.top + g.bottom) / 2 - r.top, h = g.width / 2, v = g.height / 2;
+  const sp = cleanSpot(c, [[cx + h, cy - H - v * 0.8], [cx - h - W, cy - H - v * 0.8], [cx + h, cy + v * 0.8], [cx - h - W, cy + v * 0.8],
+    [cx + h + 6, cy - H / 2], [cx - h - 6 - W, cy - H / 2], [cx - W / 2, cy - H - v - 6], [cx - W / 2, cy + v + 6]]);
+  tip.style.left = sp.left + "px"; tip.style.top = sp.top + "px";
 }
 function openLoc(c) {
   dispLoc = { ids: c.m.map(d => d.id), title: placeTitle(c.m) };
