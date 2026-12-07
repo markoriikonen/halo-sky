@@ -30,6 +30,7 @@ Términos que el sitio traduce siempre igual. Las palabras del Atlas están en `
 | source | fuente | Enlace a la publicación original. |
 | More from this day / night | Más de este día / esta noche | |
 | News | Noticias | |
+| halo episode (displays at several places judged to be one weather situation) | episodio de halos | Como "episodio de lluvias". Cada lugar sigue siendo un despliegue. |
 | Gram (Halo Sky Gram) | Gram | Nombre propio de la herramienta: "el Gram de alturas", "Dibujar el Gram". |
 | height gram / low-mid-high gram | Gram de alturas / Gram de nubes bajas/medias/altas | |
 | model run | ejecución (del modelo) | ¿"corrida" o "pasada"? |

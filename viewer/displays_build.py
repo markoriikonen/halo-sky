@@ -1,13 +1,15 @@
 """
 displays_build.py  -  halo displays for the Fingerprints viewer's Displays mode
 
-Run:   python displays_build.py <displays folder> <forms.json> <images folder> <site folder>
+Run:   python displays_build.py <displays folder> <forms.json> <images folder> <site folder> [<episodes.json>]
 
 <displays folder>  one JSON file per display, as read from the Halo Display Log
 <forms.json>       the halo forms list the Display Log uses ([code, name, group, subgroup, class, rare, mark])
 <images folder>    the photos named in the documentation items (file names, or web-<id>-<n>.<ext>
                    for pictures given as web addresses, saved there by fetch_display_images.py)
 <site folder>      the built viewer: writes data/displays.js and data/disp/*.jpg thumbnails
+<episodes.json>    optional: the Log's episodes collection (displays/log/episodes.json), for halo episodes:
+                   displays at several places that Marko judges to come from one weather situation
 
 Prints the pictures it could not find.
 """
@@ -52,6 +54,7 @@ NOTES_ES = {k: v for k, v in json.load(open(here.parent / "displays" / "notes_es
     if (here.parent / "displays" / "notes_es.json").exists() else {}
 notes_untranslated = []
 missing, displays = [], []
+image_of = {}                     # (display id, thumbnail) -> the image file the Log names, for the episode photo
 for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)):
     j = json.load(open(f, encoding="utf-8"))
     d = j.get("data", j)
@@ -72,11 +75,12 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                 name = f"{d['id']}-{k}.jpg"
                 im.convert("RGB").save(out_img / name, quality=82, optimize=True)
                 thumb = name
+                image_of[(str(d["id"]), name)] = src
             else:
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
                       "thumb": thumb, "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
-    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created"]
+    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "nfp", "maxsim", "notes", "auto", "created", "episode"]
     rec = {k: d.get(k) for k in keep}
     note = (d.get("notes") or "").strip()
     tr = NOTES_ES.get(str(d["id"]))
@@ -103,8 +107,43 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
         no_cc.add(d["country"])
     displays.append(rec)
 
+# halo episodes: displays sharing an episode id; the episode's own record gives its name, reason and chosen photo
+EP_META = {}
+if len(sys.argv) > 5 and Path(sys.argv[5]).exists():
+    raw = json.load(open(sys.argv[5], encoding="utf-8"))
+    for e in (raw.get("records", []) if isinstance(raw, dict) else raw):
+        EP_META[str(e.get("id"))] = e
+episodes, by_ep = [], {}
+for d in displays:
+    if d.get("episode"): by_ep.setdefault(str(d["episode"]), []).append(d)
+for eid, mem in sorted(by_ep.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)):
+    if len(mem) < 2:                                  # an episode needs at least two places
+        for d in mem: d["episode"] = ""
+        continue
+    mem.sort(key=lambda d: (d.get("date") or "", d.get("time") or "", d.get("place") or ""))
+    meta, photo = EP_META.get(eid, {}), None
+    want = str(meta.get("photo") or "")
+    if "|" in want:
+        did, img = want.split("|", 1)
+        for d in mem:
+            for it in d["items"]:
+                if str(d["id"]) == did and it["thumb"] and image_of.get((did, it["thumb"])) == img:
+                    photo = {"id": d["id"], "thumb": it["thumb"], "by": it["by"], "sim": it["sim"]}
+    if not photo:                                     # none chosen: the first place's map pop-up picture
+        for d in mem:
+            it = next((i for i in d["items"] if i["pop"] and i["thumb"]), None) or next((i for i in d["items"] if i["thumb"]), None)
+            if it:
+                photo = {"id": d["id"], "thumb": it["thumb"], "by": it["by"], "sim": it["sim"]}; break
+    ep = {"id": eid, "name": (meta.get("name") or "").strip(), "reason": (meta.get("reason") or "").strip(), "members": [d["id"] for d in mem], "photo": photo}
+    for k in ("name", "reason"):                      # Spanish, from displays/notes_es.json entries "E1.name", "E1.reason"
+        tr = NOTES_ES.get(f"{eid}.{k}")
+        if ep[k] and tr and tr.get("en", "").strip() == ep[k]: ep[k + "_es"] = tr["es"]
+        elif ep[k]: notes_untranslated.append(f"{eid}.{k}")
+    episodes.append(ep)
+if episodes: print(f"  {len(episodes)} halo episode(s): " + "; ".join(f"{e['id']} = displays {', '.join(map(str, e['members']))}" for e in episodes))
+
 used = sorted({c for d in displays for c in d["halos"]})
-data = {"forms": {c: forms[c] for c in used if c in forms}, "unknown": [c for c in used if c not in forms], "displays": displays}
+data = {"forms": {c: forms[c] for c in used if c in forms}, "unknown": [c for c in used if c not in forms], "displays": displays, "episodes": episodes}
 (site / "data" / "displays.js").write_text("window.FP_DISPLAYS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 print(f"{len(displays)} displays, {sum(1 for d in displays for i in d['items'] if i['thumb'])} thumbnails -> {site / 'data'}")
 for m in missing:

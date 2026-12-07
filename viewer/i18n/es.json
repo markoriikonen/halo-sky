@@ -434,5 +434,19 @@
   "Temperature-range mode: 25 km pressure-level temperature and cloud cover (cloud derived from humidity), interpolated between 13 levels, from {s}": "Modo de rango de temperatura: temperatura y cobertura nubosa en niveles de presión a 25 km (nube derivada de la humedad), interpoladas entre 13 niveles, desde {s}",
   "; a range that reaches the ground (surface air no warmer than its warm edge) counts as no layer.": "; un rango que llega al suelo (aire en superficie no más cálido que su borde cálido) cuenta como sin capa.",
   "Daylight: sun at least {d}° above the horizon.": "Horas de luz: sol al menos {d}° sobre el horizonte.",
-  "How the data are made: Methods": "Cómo se hacen los datos: Métodos (en inglés)"
+  "How the data are made: Methods": "Cómo se hacen los datos: Métodos (en inglés)",
+
+  "one of {n} places of a halo episode": "uno de los {n} lugares de un episodio de halos",
+  "One of {n} places of a halo episode": "Uno de los {n} lugares de un episodio de halos",
+  "see the episode": "ver el episodio",
+  "Halo episode": "Episodio de halos",
+  "halo episode": "episodio de halos",
+  "{n} places": "{n} lugares",
+  "up to {k} km apart": "hasta {k} km de distancia entre ellos",
+  "{n} halos across all places": "{n} halos en el conjunto de los lugares",
+  "Close this episode": "Cerrar este episodio",
+  "Joined as one episode:": "Unidos como un episodio:",
+  "The places are joined by the judgement of whoever keeps the log; each has its own card.": "Los lugares se unen según el criterio de quien lleva el registro; cada uno tiene su propia ficha.",
+  "halo episode: one weather situation seen at several places; point at one of its hexagons to see the others": "episodio de halos: una misma situación meteorológica vista en varios lugares; pasa el puntero sobre uno de sus hexágonos para ver los demás",
+  "; a halo episode counts as one": "; un episodio de halos cuenta como uno"
 }

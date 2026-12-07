@@ -267,6 +267,22 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .dcard .dsymlab { font-size: 13px; color: var(--muted); }
 .dseg .bsym { display: inline-block; vertical-align: -3px; margin-right: 5px; }
 .dseg .bsym svg { width: 15px; height: 15px; display: block; }
+.ecard { border: 2px dashed var(--muted); background: var(--bg); }
+.ecard .ekind { display: inline-flex; gap: 7px; align-items: center; font: 600 11px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ecard .ereason { font-size: 13px; }
+.ecard .ejudge { font-size: 12px; color: var(--muted); }
+.ecard .inset { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); }
+.ecard .inset .iland, .ecard .inset .ibord { fill: var(--panel); stroke: var(--coast); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.ecard .inset .ibord { fill: none; stroke-width: .5; opacity: .8; }
+.ecard .emem { display: grid; gap: 2px; }
+.ecard .emem button { display: flex; gap: 8px; align-items: center; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; padding: 3px 4px; cursor: pointer; color: var(--fg); font: inherit; font-size: 13.5px; }
+.ecard .emem button:hover { border-color: var(--rule); background: var(--panel); }
+.ecard .emem .dmeta { display: block; }
+.depi { font-size: 13px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.depi a, .ecard a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.epico { flex: none; color: var(--muted); vertical-align: -2px; }
+.epilink { stroke: rgb(var(--ink)); stroke-width: 1.4; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; opacity: .7; }
+.epiring { fill: none; stroke: rgb(var(--ink)); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .dcard .dx { position: absolute; top: 12px; right: 12px; font: 18px/1 var(--f-body); background: none; border: 1px solid var(--rule); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; color: var(--fg); }
 .dfirst { font-size: 13px; display: grid; gap: 2px; }
 .dfirst .wf { color: #b8325a; font-weight: 600; } .dfirst .nf { color: #2f7d4f; font-weight: 600; }
@@ -774,6 +790,7 @@ const coastTop = gZoom.append("path").datum(LAND50).attr("class", "coastline").a
 const gBorders = gZoom.append("path").attr("class", "borders");
 const gDots = gZoom.append("g");
 const gDisp = gZoom.append("g").attr("hidden", true);
+const gEpi = gDisp.append("g").attr("class", "epi").style("pointer-events", "none");     // links of a halo episode, under the dots
 // detailed (1:10 million) coastline, loaded the first time the map is zoomed in past DETAIL_ZOOM
 const DETAIL_ZOOM = 3.5;
 let land10State = "none", coastRes = false;
@@ -1819,8 +1836,10 @@ const dRange = d => {
   if (!b || b === a || !/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(b)) return b && b !== a ? `${a}–${b}` : a;
   return `${a}–${a.slice(0, 7) === b.slice(0, 7) ? b.slice(8) : a.slice(0, 4) === b.slice(0, 4) ? b.slice(5) : b}`;
 };
-const dUnit = d => d.auto ? `cam:${(d.place || "").toLowerCase()}:${Math.round(+d.lat * 10)}:${Math.round(+d.lon * 10)}` : `id:${d.id}`;
+const dEp = d => d.episode && EPIS.get(d.episode);
+const dUnit = d => dEp(d) ? `ep:${d.episode}` : d.auto ? `cam:${(d.place || "").toLowerCase()}:${Math.round(+d.lat * 10)}:${Math.round(+d.lon * 10)}` : `id:${d.id}`;
 const C_ALIAS = { "us": "united states of america", "usa": "united states of america", "united states": "united states of america", "czech republic": "czechia", "uk": "united kingdom", "great britain": "united kingdom" };
+let EPIS = new Map();                     // halo episodes: displays at several places judged to be one weather situation
 let DISP = null, DFORMS = {}, dispLoading = null, dispPicked = [], dispSel = [], dispLoc = null, dScope = "recent", dLatest = null, dLiveNote = "";
 const dState = { q: "", y0: null, y1: null, light: new Set(["sun", "moon", "planet", "fireball", "artificial"]), cloud: new Set(["High", "Mid", "Punch hole cloud", "Low", "Ice fog", "Contrail", "Thrown snow", "Falling from trees", "Surface"]), firsts: false };
 // ---------- news: the newest item as one line above the controls; click for the full text, photos and earlier items ----------
@@ -1956,6 +1975,8 @@ function badges(f, R, opts = {}) {   // star or pennant top right, marks bottom 
 }
 const D_SIDE_COMMON = "rgba(var(--ink), .45)";              // a side with only common halos of that orientation
 const hexPts = R => [...Array(6)].map((_, k) => { const a = Math.PI / 180 * (-120 + 60 * k); return [R * Math.cos(a), R * Math.sin(a)]; });
+const EPI_ICON = `<svg class="epico" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M5 7H23" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>` +
+  [4.5, 14, 23.5].map(x => `<polygon points="${hexPts(3.8).map(p => (p[0] + x).toFixed(1) + "," + (p[1] + 7).toFixed(1)).join(" ")}" fill="var(--panel)" stroke="currentColor" stroke-width="1.3"/>`).join("") + `</svg>`;
 function hexSVG(d, R, opts = {}) {
   const f = dFlags(d), docOnly = false, col = D_LIGHT[d.light] || D_MIXED;
   const pts = hexPts(R), n = hCount(d);
@@ -2052,12 +2073,24 @@ function clusters(list, near = dNear()) {
   return out;
 }
 function dispScale() { dispDraw(); }
+// a display of a halo episode: dashed lines to the episode's other places, and a ring round each (only while pointed at, so lines never stand for a track)
+function epiShow(c, cl) {
+  epiHide();
+  const eps = [...new Set(c.m.map(d => d.episode).filter(id => EPIS.has(id)))];
+  if (c.m.length !== 1 || !eps.length) return;
+  const e = EPIS.get(eps[0]), others = e.members.filter(id => id !== c.m[0].id);
+  const spots = [...new Map(others.map(id => cl.find(o => o.m.some(d => d.id === id))).filter(o => o && o !== c).map(o => [o.key, o])).values()];
+  gEpi.selectAll("line").data(spots).join("line").attr("class", "epilink").attr("x1", c.xy[0]).attr("y1", c.xy[1]).attr("x2", o => o.xy[0]).attr("y2", o => o.xy[1]);
+  gEpi.selectAll("circle").data(spots).join("circle").attr("class", "epiring").attr("cx", o => o.xy[0]).attr("cy", o => o.xy[1]).attr("r", 14 * dScale());
+}
+function epiHide() { gEpi.selectAll("*").remove(); }
 function dispDraw() {
   const cl = clusters(dispSel);
+  epiHide();
   gDisp.selectAll("g.disp").data(cl, c => c.key).join("g").attr("class", "disp")
     .html(c => c.m.length === 1 ? hexSVG(c.m[0], 10) : dotSVG(c.m, 10))       // no mark for the latest: the map is a record, not a live feed
     .attr("transform", c => `translate(${c.xy[0]},${c.xy[1]}) scale(${dScale()})`)
-    .on("pointerenter pointermove", (ev, c) => dispTip(ev, c)).on("pointerleave", leaveTip)
+    .on("pointerenter pointermove", (ev, c) => { dispTip(ev, c); if (ev.type === "pointerenter") epiShow(c, cl); }).on("pointerleave", () => { leaveTip(); epiHide(); })
     .on("click", (ev, c) => {
       ev.stopPropagation();
       if (c.m.length > 1 && nPlaces(c.m) === 1) { placeTip(ev, c, true); return; }
@@ -2109,6 +2142,7 @@ function dispTrinity(d) {
     `<div class="tri">${when}</div>` +
     (hasFirsts ? "" : `<div class="tri">${first ? obsH(first) : `<i>${T("observer unknown")}</i>`}${others ? ` <span class="more">${T(others === 1 ? "and {n} other" : "and {n} others", { n: others })}</span>` : ""}</div>`) +
     (d.auto ? `<div class="c">${camIcon} ${T("automatic camera")}</div>` : "") +
+    (dEp(d) ? `<div class="c">${EPI_ICON} ${T("one of {n} places of a halo episode", { n: dEp(d).members.length })}</div>` : "") +
     firstsHTML(d);
 }
 // firsts are credited to the observers whose items show them (an item with no Shows list shows every halo);
@@ -2277,6 +2311,7 @@ function dCard(d) {
         <div class="dwho"><span class="dico" title="${T("Date")}">${ICO_WHEN}</span><span><span class="nw">${esc(dRange(d))}</span>${d.time ? ` · <span class="nw">${esc(d.time)}</span>` : ""}</span></div>
         <div class="dmeta">${T("{n} halos", { n: hCount(d) })}${d.auto ? ` · ${camIcon} ${T("automatic camera")}` : ""}${d.maxsim ? " · " + T("at most {m} at the same time", { m: esc(d.maxsim) }) : ""}${d._pos && d._pos.approx ? " · " + T("location: country only") : ""}</div></div>
       <button type="button" class="dx" aria-label="${T("Close this card")}">×</button></div>` +
+    (dEp(d) ? `<div class="depi">${EPI_ICON}<span>${T("One of {n} places of a halo episode", { n: dEp(d).members.length })} · <a href="#" data-ep="${esc(d.episode)}">${T("see the episode")}</a></span></div>` : "") +
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))} — ${dCredit(d, c).length ? obsList(dCredit(d, c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${d.halos.map(c => `<span class="${d.doubtful.includes(c) ? "doubt" : ""}" title="${esc(c)}">${esc(hName(c))}${d.doubtful.includes(c) ? " " + T("(uncertain)") : ""}${(d.onsurface || []).includes(c) ? " " + T("(on the surface)") : ""}</span>`).join("")}</div>` +
     dSymLine(d) +
@@ -2290,10 +2325,48 @@ function dCard(d) {
     (d.notes ? noteHTML((LANG === "es" && d.notes_es) || d.notes) : "") +
     (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") }))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? T("Simulation") : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== d.id); dispCards(); dispList(); });
+  el.querySelectorAll("a[data-ep]").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); epPick(a.dataset.ep); }));
   wireNote(el);
   wireSyms(el);
   return el;
 }
+// one halo episode: one picture, the halos of all its places together, its firsts without names, a small map and its places, each opening its own card
+function epCard(e) {
+  const mem = e.members.map(id => DISP.find(d => d.id === id)).filter(Boolean).sort((a, b) => dKey(a).localeCompare(dKey(b)));
+  const el = document.createElement("div"); el.className = "dcard ecard";
+  const halos = [...new Set(mem.flatMap(d => d.halos))];
+  const sure = c => mem.some(d => d.halos.includes(c) && !d.doubtful.includes(c));              // uncertain only where every place has it uncertain
+  const nSure = halos.filter(sure).length;
+  const firsts = [];
+  mem.forEach(d => { d.novel.forEach(c => firsts.push(["wf", T("World first"), c, d])); d.nfc.forEach(c => firsts.push(["nf", T("National first"), c, d])); d.nfp.forEach(c => firsts.push(["nf", T("Possible national first"), c, d])); });
+  const ds = mem.flatMap(d => [d.date, d.enddate]).filter(Boolean).sort();
+  const span = ds.length ? dRange({ date: ds[0], enddate: ds[ds.length - 1] }) : T("date unknown");
+  const pos = mem.filter(d => d._pos && !d._pos.approx); let far = 0;
+  pos.forEach((a, i) => pos.forEach((b, j) => { if (j > i) far = Math.max(far, hav(a._pos.ll, b._pos.ll)); }));
+  const countries = [...new Set(mem.map(cName).filter(Boolean))];
+  const name = (LANG === "es" && e.name_es) || e.name || `${span} · ${countries.join(" · ")}`;
+  const reason = (LANG === "es" && e.reason_es) || e.reason;
+  const lights = [...new Set(mem.map(d => d.light))];
+  const symd = { light: lights.length === 1 ? lights[0] : "", lightsub: "", body: "", cloud: [...new Set(mem.flatMap(d => d.cloud || []))], surface: [...new Set(mem.flatMap(d => d.surface || []))] };
+  const ph = e.photo, phd = ph && DISP.find(d => d.id === ph.id);
+  el.innerHTML = `<div class="dh"><div class="dt"><span class="ekind">${EPI_ICON}${T("Halo episode")}</span>
+        <div class="dname">${esc(name)}</div>
+        <div class="dmeta">${T("{n} places", { n: mem.length })}${e.name ? " · " + esc(span) : ""}${far >= 1 ? " · " + T("up to {k} km apart", { k: Math.round(far).toLocaleString(LOC) }) : ""} · ${T("{n} halos across all places", { n: nSure })}</div></div>
+      <button type="button" class="dx" aria-label="${T("Close this episode")}">×</button></div>` +
+    (ph ? `<div class="dthumbs"><figure><img src="data/disp/${esc(ph.thumb)}" alt="${esc(ph.sim ? T("Simulation of the display") : T("Picture by {n}", { n: ph.by.join(", ") }))}" loading="lazy"><figcaption>${ph.sim ? T("Simulation") : obsList(ph.by)}${phd ? " · " + esc(phd.place || cName(phd)) : ""}</figcaption></figure></div>` : "") +
+    (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c, d]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))}${k === "nf" && d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}" title="${esc(cName(d) || "")}">` : ""}</div>`).join("")}</div>` : "") +
+    `<div class="dhalos">${halos.map(c => `<span class="${sure(c) ? "" : "doubt"}" title="${esc(c)}">${esc(hName(c))}${sure(c) ? "" : " " + T("(uncertain)")}</span>`).join("")}</div>` +
+    dSymLine(symd) +
+    (pos.length > 1 ? insetSVG(pos) : "") +
+    `<div class="emem">${mem.map(d => `<button type="button" data-id="${esc(d.id)}"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">${hexSVG(d, 11)}</svg><span><b>${esc(dName(d))}</b><span class="dmeta">${esc(dRange(d))} · ${T("{n} halos", { n: hCount(d) })}</span></span></button>`).join("")}</div>` +
+    (reason ? `<div class="ereason">${T("Joined as one episode:")} ${esc(reason)}</div>` : "") +
+    `<div class="ejudge">${T("The places are joined by the judgement of whoever keeps the log; each has its own card.")}</div>`;
+  el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== "ep:" + e.id); dispCards(); dispList(); });
+  el.querySelectorAll(".emem button").forEach(b => b.addEventListener("click", () => dPick(b.dataset.id)));
+  wireSyms(el);
+  return el;
+}
+function epPick(id) { dPick("ep:" + id); }
 function locCard() {
   const list = dispLoc.ids.map(id => DISP.find(d => d.id === id)).filter(Boolean).sort((a, b) => dKey(a).localeCompare(dKey(b)));
   const el = document.createElement("div"); el.className = "dcard dloc";
@@ -2308,10 +2381,10 @@ function locCard() {
 }
 function dispCards() {
   const cards = document.getElementById("cards"); cards.innerHTML = "";
-  const list = dispPicked.map(id => DISP.find(d => d.id === id)).filter(Boolean);
+  const list = dispPicked.map(id => String(id).startsWith("ep:") ? (EPIS.has(id.slice(3)) ? { ep: EPIS.get(id.slice(3)) } : null) : DISP.find(d => d.id === id)).filter(Boolean);
   if (dispLoc) cards.appendChild(locCard());
   if (!list.length && !dispLoc) cards.innerHTML = `<p class="empty">${T("Click a hexagon or a numbered dot on the map, or a row in the list below.")}</p>`;
-  list.forEach(d => cards.appendChild(dCard(d)));
+  list.forEach(x => cards.appendChild(x.ep ? epCard(x.ep) : dCard(x)));
 }
 function dispLegend() {
   const side = k => { const R = 15, a0 = Math.PI / 180 * (-120 + 60 * k), a1 = a0 + Math.PI / 3; return [(R + 9) * Math.cos((a0 + a1) / 2), (R + 9) * Math.sin((a0 + a1) / 2)]; };
@@ -2324,6 +2397,7 @@ function dispLegend() {
     `<span class="k">${sw(D_LIGHT.sun)} ${T("sun")}</span><span class="k">${sw(D_LIGHT.moon)} ${T("moon")}</span><span class="k">${sw(D_LIGHT.planet)} ${T("planet/star")}</span><span class="k">${sw(D_LIGHT.fireball)} ${T("fireball")}</span><span class="k">${sw(D_LIGHT.artificial)} ${T("artificial light")}</span>` +
     `<span class="k"><b style="color:#d0306a">★</b> ${T("world first")}</span><span class="k"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="#2f7d4f"/></svg> ${T("national first")} <svg width="12" height="14" viewBox="0 0 12 14"><path d="M2 1v12M2 1l8 3-8 3z" stroke="#2f7d4f" stroke-width="1.5" fill="var(--panel)"/></svg> ${T("possible; in pop-ups the country's flag, faded with ? when possible")}</span>` +
     `<span class="k">${camIcon} ${T("automatic camera")}</span>` +
+    (EPIS.size ? `<span class="k">${EPI_ICON} ${T("halo episode: one weather situation seen at several places; point at one of its hexagons to see the others")}</span>` : "") +
     `<span class="k"><b>R</b> ${T("surface reflection")} ${markIcon(1, 0)} ${T("odd radius")} ${markIcon(0, 1)} ${T("double-odd radius")} <b>M</b> ${T("multiple scattering")} <b>E</b> ${T("elliptical")} <b>B</b> ${T("Bottlinger's ring")}</span>`;
 }
 function dispList() {
@@ -2331,7 +2405,7 @@ function dispList() {
   let list = dispSel.slice();
   if (dispLoc) list = dispLoc.ids.map(id => DISP.find(d => d.id === id)).filter(Boolean);
   if (dScope === "added" && !dispLoc) list.sort((a, b) => +b.id - +a.id); else list.sort((a, b) => dKey(b).localeCompare(dKey(a)));
-  body.innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${dispPicked.includes(d.id) ? "on" : ""}"><td class="num">${esc(d.date)}</td><td>${esc(dName(d))}${d._pos ? "" : ` <span class="dmeta">${T("(not on map)")}</span>`}</td><td class="num">${hCount(d)}</td>` +
+  body.innerHTML = list.map(d => `<tr data-id="${esc(d.id)}" class="${dispPicked.includes(d.id) ? "on" : ""}"><td class="num">${esc(d.date)}</td><td>${esc(dName(d))}${dEp(d) ? ` <span title="${T("halo episode")}">${EPI_ICON}</span>` : ""}${d._pos ? "" : ` <span class="dmeta">${T("(not on map)")}</span>`}</td><td class="num">${hCount(d)}</td>` +
     `<td>${[...d.novel.map(c => "★ " + hName(c)), ...d.nfc.map(hName), ...d.nfp.map(c => hName(c) + " " + T("(possible)"))].map(esc).join("; ")}</td><td>${obsList(dObs(d))}</td></tr>`).join("") ||
     `<tr><td colspan="5" class="empty">${T("No display matches.")}</td></tr>`;
   body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => dPick(tr.dataset.id)));
@@ -2345,7 +2419,7 @@ async function dispUpdate() {
     if (!dispLoading) dispLoading = (async () => {
       await loadScript("data/displays.js");
       const D = window.FP_DISPLAYS; window.FP_DISPLAYS = null;
-      DFORMS = D.forms; DISP = D.displays;
+      DFORMS = D.forms; DISP = D.displays; EPIS = new Map((D.episodes || []).map(e => [e.id, e]));
       const ys = DISP.map(dYear).filter(Boolean), yr = [Math.min(...ys), Math.max(...ys)];
       ["dy0", "dy1"].forEach((id, k) => { const el = document.getElementById(id); el.innerHTML = `<option value="">${k ? T("latest") : T("earliest")}</option>` + d3.range(yr[0], yr[1] + 1).map(y => `<option>${y}</option>`).join(""); });
       dispLegend(); setStatus();
@@ -2362,11 +2436,11 @@ async function dispUpdate() {
     const byNew = DISP.slice().sort((a, b) => dKey(b).localeCompare(dKey(a)));
     const unitOf = dUnit;
     const units = [], seen = new Set();
-    byNew.forEach(d => { const k = unitOf(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto }); } });
+    byNew.forEach(d => { const k = unitOf(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto && !dEp(d), ep: !!dEp(d) }); } });
     const inWin = units.filter(u => (u.d.enddate || u.d.date) >= cut);
     const chosen = inWin.length >= LIVE_MIN ? inWin : units.slice(0, LIVE_MIN), keys = new Set(chosen.map(u => u.k));
     pool = byNew.filter(d => keys.has(unitOf(d)));
-    const cams = chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "";
+    const cams = (chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "") + (chosen.some(u => u.ep) ? T("; a halo episode counts as one") : "");
     dLiveNote = inWin.length >= LIVE_MIN ? T("the last {n} days", { n: LIVE_DAYS }) + cams
       : chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: LIVE_MIN }) + (cams ? " " + T("(an automatic camera counting as one)") : "")
       : T("the {n} latest displays", { n: chosen.length }) + (chosen.length ? T(", since {d}", { d: chosen[chosen.length - 1].d.date }) : "") + cams;
@@ -2374,10 +2448,10 @@ async function dispUpdate() {
   } else if (dScope === "added") {     // the 20 displays most recently entered in the Log (by running number); an automatic camera counts as one
     const byAdded = DISP.slice().sort((a, b) => +b.id - +a.id);
     const units = [], seen = new Set();
-    byAdded.forEach(d => { const k = dUnit(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto }); } });
+    byAdded.forEach(d => { const k = dUnit(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto && !dEp(d), ep: !!dEp(d) }); } });
     const chosen = units.slice(0, ADDED_N), keys = new Set(chosen.map(u => u.k));
     pool = byAdded.filter(d => keys.has(dUnit(d)));
-    const cams = chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "";
+    const cams = (chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "") + (chosen.some(u => u.ep) ? T("; a halo episode counts as one") : "");
     dLiveNote = chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: ADDED_N }) + cams : T("the {n} displays most recently added to the log", { n: chosen.length }) + cams;
   }
   dispSel = pool.filter(d => dPass(d, dQ));
