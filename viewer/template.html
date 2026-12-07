@@ -2076,9 +2076,11 @@ function dispScale() { dispDraw(); }
 // a display of a halo episode: dashed lines to the episode's other places, and a ring round each (only while pointed at, so lines never stand for a track)
 function epiShow(c, cl) {
   epiHide();
+  // every episode with a place in the pointed dot (a merged dot too); link to the dots holding its other places
   const eps = [...new Set(c.m.map(d => d.episode).filter(id => EPIS.has(id)))];
-  if (c.m.length !== 1 || !eps.length) return;
-  const e = EPIS.get(eps[0]), others = e.members.filter(id => id !== c.m[0].id);
+  if (!eps.length) return;
+  const mine = new Set(c.m.map(d => d.id));
+  const others = eps.flatMap(id => EPIS.get(id).members).filter(id => !mine.has(id));
   const spots = [...new Map(others.map(id => cl.find(o => o.m.some(d => d.id === id))).filter(o => o && o !== c).map(o => [o.key, o])).values()];
   gEpi.selectAll("line").data(spots).join("line").attr("class", "epilink").attr("x1", c.xy[0]).attr("y1", c.xy[1]).attr("x2", o => o.xy[0]).attr("y2", o => o.xy[1]);
   gEpi.selectAll("circle").data(spots).join("circle").attr("class", "epiring").attr("cx", o => o.xy[0]).attr("cy", o => o.xy[1]).attr("r", 14 * dScale());
@@ -2112,10 +2114,10 @@ function zoomToCluster(c) {                  // zoom the main map so the merged 
   const k = Math.min(16, Math.max(Math.min(kSep, kFit), zk * 1.5));
   svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * b.cx, H / 2 - k * b.cy).scale(k));
 }
-function insetSVG(m) {                       // small zoomed-in map of a merged dot, for the hover box
-  const IW = 250, IH = 160, b = clusterBox(m);
+function insetSVG(m, IW = 250, IH = 160, near = 24) {   // small zoomed-in map of a merged dot, for the hover box (the episode card asks for a bigger one)
+  const b = clusterBox(m);
   const vw = Math.max(b.w * 1.9, b.h * 1.9 * IW / IH, 14), vh = vw * IH / IW, u = vw / IW;       // u: map units per inset pixel
-  const cl = clusters(m, 24 * u);
+  const cl = clusters(m, near * u);
   return `<svg class="inset" width="${IW}" height="${IH}" viewBox="${b.cx - vw / 2} ${b.cy - vh / 2} ${vw} ${vh}" aria-hidden="true">` +
     `<use href="#iLand" class="iland"/><use href="#iBorders" class="ibord"/>` +
     cl.map(c => `<g transform="translate(${c.xy[0]},${c.xy[1]}) scale(${u * 1.05})">${c.m.length === 1 ? hexSVG(c.m[0], 10) : dotSVG(c.m, 10)}</g>`).join("") + `</svg>`;
@@ -2357,7 +2359,7 @@ function epCard(e) {
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c, d]) => `<div><span class="${k}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(hName(c))}${k === "nf" && d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="${esc(cName(d) || "")}" title="${esc(cName(d) || "")}">` : ""}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${halos.map(c => `<span class="${sure(c) ? "" : "doubt"}" title="${esc(c)}">${esc(hName(c))}${sure(c) ? "" : " " + T("(uncertain)")}</span>`).join("")}</div>` +
     dSymLine(symd) +
-    (pos.length > 1 ? insetSVG(pos) : "") +
+    (pos.length > 1 ? insetSVG(pos, 270, 220, 14) : "") +
     `<div class="emem">${mem.map(d => `<button type="button" data-id="${esc(d.id)}"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">${hexSVG(d, 11)}</svg><span><b>${esc(dName(d))}</b><span class="dmeta">${esc(dRange(d))} · ${T("{n} halos", { n: hCount(d) })}</span></span></button>`).join("")}</div>` +
     (reason ? `<div class="ereason">${T("Joined as one episode:")} ${esc(reason)}</div>` : "") +
     `<div class="ejudge">${T("The places are joined by the judgement of whoever keeps the log; each has its own card.")}</div>`;

@@ -31,5 +31,17 @@
  "35": {
   "en": "Simulation for +38° (Leskelä's display).",
   "es": "Simulación para +38° (el despliegue de Leskelä)."
+ },
+ "E1.reason": {
+  "en": "very likely same cloud sheet",
+  "es": "muy probablemente la misma capa de nubes"
+ },
+ "E2.reason": {
+  "en": "conditions favoured ice fog formation over southern and central Finland",
+  "es": "las condiciones favorecieron la formación de niebla de hielo en el sur y el centro de Finlandia"
+ },
+ "E3.reason": {
+  "en": "same cloud",
+  "es": "la misma nube"
  }
 }

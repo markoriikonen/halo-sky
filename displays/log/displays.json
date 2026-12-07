@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-06",
- "count": 35,
+ "exported": "2026-12-07",
+ "count": 38,
  "records": [
   {
    "cloud": [
@@ -239,6 +239,7 @@
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "E1",
    "halos": [
     "TA",
     "WA",
@@ -331,9 +332,9 @@
    ],
    "place": "Asunción",
    "time": "",
-   "updated": "2026-11-15T06:56:24.562Z",
-   "_version": 11,
-   "_updatedAt": "2026-11-15T06:56:23.671724Z"
+   "updated": "2026-12-07T11:25:00.000Z",
+   "_version": 12,
+   "_updatedAt": "2026-12-07T11:15:33.483865Z"
   },
   {
    "cloud": [
@@ -788,6 +789,8 @@
    "_updatedAt": "2026-11-15T07:36:01.443073Z"
   },
   {
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
@@ -799,6 +802,7 @@
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "E1",
    "halos": [
     "22H",
     "CPC",
@@ -842,8 +846,10 @@
    ],
    "lat": -27.37888,
    "light": "sun",
+   "lightsub": "",
    "lon": -55.92566,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [
     "LDP"
@@ -854,11 +860,13 @@
     "unknown",
     "juanchotejada83"
    ],
+   "onsurface": [],
    "place": "Posadas",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-15T06:51:27.097Z",
-   "_version": 6,
-   "_updatedAt": "2026-11-15T06:51:26.222999Z"
+   "updated": "2026-12-07T11:25:37.398Z",
+   "_version": 8,
+   "_updatedAt": "2026-12-07T11:25:36.863958Z"
   },
   {
    "cloud": [
@@ -1105,6 +1113,8 @@
    "_updatedAt": "2026-11-18T04:50:22.848081Z"
   },
   {
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
@@ -1118,6 +1128,7 @@
     "PLLOB"
    ],
    "enddate": "",
+   "episode": "E3",
    "halos": [
     "MPC",
     "PH",
@@ -1130,7 +1141,11 @@
     "PLLOA",
     "PLLOB",
     "PLLOC",
-    "T"
+    "T",
+    "UST",
+    "SA",
+    "46H",
+    "FHA"
    ],
    "id": "16",
    "items": [
@@ -1173,9 +1188,9 @@
       "W",
       "USP",
       "HA",
-      "LIT",
       "PLLOA",
-      "PLLOB"
+      "PLLOB",
+      "LIT"
      ],
      "type": "video"
     },
@@ -1202,25 +1217,57 @@
       "T"
      ],
      "type": "video"
+    },
+    {
+     "by": [
+      "Fernando Molina Sánchez"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.meteoros.de/themen/halos/halophaenomene/madrid-2026",
+     "perm": "asked",
+     "pop": false,
+     "shows": [
+      "MPC",
+      "PH",
+      "ZA",
+      "120PH",
+      "W",
+      "USP",
+      "HA",
+      "PLLOA",
+      "PLLOB",
+      "T",
+      "UST",
+      "SA",
+      "46H",
+      "FHA",
+      "PLLOC"
+     ]
     }
    ],
    "lat": 40.41672,
    "light": "sun",
+   "lightsub": "",
    "lon": -3.70329,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "",
    "novel": [],
    "observers": [
     "unknown",
-    "coco30177"
+    "coco30177",
+    "Fernando Molina Sánchez"
    ],
+   "onsurface": [],
    "place": "Madrid",
+   "surface": [],
    "time": "14:10",
-   "updated": "2026-11-16T05:41:20.936Z",
-   "_version": 6,
-   "_updatedAt": "2026-11-16T05:41:21.128848Z"
+   "updated": "2026-12-07T12:25:00.000Z",
+   "_version": 14,
+   "_updatedAt": "2026-12-07T12:20:03.48856Z"
   },
   {
    "cloud": [
@@ -2298,6 +2345,7 @@
     "LIT"
    ],
    "enddate": "2026-11-28",
+   "episode": "E2",
    "halos": [
     "22H",
     "TA",
@@ -2354,9 +2402,187 @@
    "place": "Vantaa",
    "surface": [],
    "time": "",
-   "updated": "2026-12-04T14:26:15.000Z",
-   "_version": 11,
-   "_updatedAt": "2026-12-04T14:26:21.262137Z"
+   "updated": "2026-12-07T12:04:18.838Z",
+   "_version": 12,
+   "_updatedAt": "2026-12-07T12:04:18.577893Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "Ice fog"
+   ],
+   "country": "Finland",
+   "created": "2026-12-07T12:04:18.838Z",
+   "date": "2026-11-27",
+   "doubtful": [],
+   "enddate": "2026-11-28",
+   "episode": "E2",
+   "halos": [
+    "22H",
+    "PH",
+    "MPC",
+    "TA",
+    "USP",
+    "LDP"
+   ],
+   "id": "36",
+   "items": [
+    {
+     "by": [
+      "Petri Tikkanen"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.taivaanvahti.fi/observations/show/149918",
+     "perm": "asked",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 62.2415,
+   "light": "moon",
+   "lightsub": "",
+   "lon": 25.7209,
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Petri Tikkanen"
+   ],
+   "onsurface": [],
+   "place": "Jyväskylä",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-07T12:14:51.557Z",
+   "_version": 2,
+   "_updatedAt": "2026-12-07T12:14:50.979437Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "Ice fog"
+   ],
+   "country": "Finland",
+   "created": "2026-12-07T12:08:20.421Z",
+   "date": "2026-11-27",
+   "doubtful": [],
+   "enddate": "2026-11-28",
+   "episode": "E2",
+   "halos": [
+    "22H",
+    "PH",
+    "ZA",
+    "TA",
+    "SA",
+    "UVP",
+    "HA",
+    "MPC",
+    "UFH",
+    "LFH"
+   ],
+   "id": "37",
+   "items": [
+    {
+     "by": [
+      "Jari Luomanen"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.taivaanvahti.fi/observations/show/149891",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 61.8642,
+   "light": "moon",
+   "lightsub": "",
+   "lon": 25.19,
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Jari Luomanen"
+   ],
+   "onsurface": [],
+   "place": "Jämsä",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-07T12:14:47.988Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-07T12:14:47.391833Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Spain",
+   "created": "2026-12-07T12:13:07.551Z",
+   "date": "2026-10-29",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "E3",
+   "halos": [
+    "MPC",
+    "22H",
+    "46H",
+    "PH",
+    "120PH",
+    "ZA",
+    "TA",
+    "SA",
+    "IA",
+    "W",
+    "T",
+    "PLLOA",
+    "PLLOB",
+    "USP",
+    "HA"
+   ],
+   "id": "38",
+   "items": [
+    {
+     "by": [
+      "Paul Reed"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.meteoros.de/themen/halos/halophaenomene/madrid-2026",
+     "perm": "yes",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 40.0311,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -3.6025,
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Paul Reed"
+   ],
+   "onsurface": [],
+   "place": "Aranjuez",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-07T12:14:38.061Z",
+   "_version": 2,
+   "_updatedAt": "2026-12-07T12:14:37.475986Z"
   }
  ]
 }
