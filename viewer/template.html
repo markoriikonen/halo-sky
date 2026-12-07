@@ -268,7 +268,7 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .dseg .bsym { display: inline-block; vertical-align: -3px; margin-right: 5px; }
 .dseg .bsym svg { width: 15px; height: 15px; display: block; }
 .ecard { border: 2px dashed var(--muted); background: var(--bg); }
-.ecard .ekind { display: inline-flex; gap: 7px; align-items: center; font: 600 11px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ecard .ekind { display: flex; gap: 7px; align-items: center; padding-right: 36px; font: 600 11px var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ecard .ereason { font-size: 13px; }
 .ecard .ejudge { font-size: 12px; color: var(--muted); }
 .ecard .inset { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); }
@@ -1978,13 +1978,19 @@ const hexPts = R => [...Array(6)].map((_, k) => { const a = Math.PI / 180 * (-12
 const EPI_ICON = `<svg class="epico" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M5 7H23" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>` +
   [4.5, 14, 23.5].map(x => `<polygon points="${hexPts(3.8).map(p => (p[0] + x).toFixed(1) + "," + (p[1] + 7).toFixed(1)).join(" ")}" fill="var(--panel)" stroke="currentColor" stroke-width="1.3"/>`).join("") + `</svg>`;
 function hexSVG(d, R, opts = {}) {
-  const f = dFlags(d), docOnly = false, col = D_LIGHT[d.light] || D_MIXED;
-  const pts = hexPts(R), n = hCount(d);
+  const f = opts.f || dFlags(d), docOnly = false, col = D_LIGHT[d.light] || D_MIXED;
+  const pts = hexPts(R), n = opts.n != null ? opts.n : hCount(d);
   let s = `<polygon class="hx" points="${pts.map(p => p.map(v => v.toFixed(2)).join(",")).join(" ")}" fill="${docOnly ? "var(--panel)" : col}" ${docOnly ? `stroke="${col}" stroke-width="1.6"` : ""}/>`;
   D_CLASSES.forEach((c, k) => { if (!f.com.has(c)) return; const [a, b] = [pts[k], pts[(k + 1) % 6]];
     s += `<line class="hx" x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" stroke="${f.lit.has(c) ? "rgb(var(--ink))" : D_SIDE_COMMON}" stroke-width="${opts.big ? 4.5 : 2.6}" stroke-linecap="round"/>`; });
   s += `<text y="${R * 0.33}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="${R * (n >= 10 ? 0.82 : 0.95)}" fill="${docOnly ? "rgb(var(--ink))" : D_TEXT[col] || "#1c2329"}">${n}</text>`;
   return s + (opts.nobadge ? "" : badges(f, R, opts));
+}
+function epHexSVG(mem, n, R) {
+  const lights = new Set(mem.map(d => d.light)), o = hexPts(R + 6.5), f = aggFlags(mem);
+  return `<polygon class="ehx" points="${o.map(p => p.map(v => v.toFixed(2)).join(",")).join(" ")}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3.2 2.6" stroke-linejoin="round"/>` +
+    hexSVG({ light: lights.size === 1 ? [...lights][0] : "" }, R, { big: true, f, n, nobadge: true }) +
+    `<g transform="translate(5,2)">${badges(f, R)}</g>`;                 // the badges moved out a little, clear of the dashed outline
 }
 function dotSVG(list, R) {
   const lights = new Set(list.map(d => d.light)), col = lights.size === 1 ? (D_LIGHT[[...lights][0]] || D_MIXED) : D_MIXED;
@@ -2351,7 +2357,7 @@ function epCard(e) {
   const lights = [...new Set(mem.map(d => d.light))];
   const symd = { light: lights.length === 1 ? lights[0] : "", lightsub: "", body: "", cloud: [...new Set(mem.flatMap(d => d.cloud || []))], surface: [...new Set(mem.flatMap(d => d.surface || []))] };
   const ph = e.photo, phd = ph && DISP.find(d => d.id === ph.id);
-  el.innerHTML = `<div class="dh"><div class="dt"><span class="ekind">${EPI_ICON}${T("Halo episode")}</span>
+  el.innerHTML = `<div class="dh"><svg width="84" height="64" viewBox="-32 -32 84 64" aria-hidden="true">${epHexSVG(mem, nSure, 21)}</svg><div class="dt"><span class="ekind">${EPI_ICON}${T("Halo episode")}</span>
         <div class="dname">${esc(name)}</div>
         <div class="dmeta">${T("{n} places", { n: mem.length })}${e.name ? " · " + esc(span) : ""}${far >= 1 ? " · " + T("up to {k} km apart", { k: Math.round(far).toLocaleString(LOC) }) : ""} · ${T("{n} halos across all places", { n: nSure })}</div></div>
       <button type="button" class="dx" aria-label="${T("Close this episode")}">×</button></div>` +
