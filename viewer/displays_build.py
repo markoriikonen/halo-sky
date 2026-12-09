@@ -100,6 +100,10 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
         if m:
             label = (line[:m.start()] + line[m.end():]).strip(" \t-–—:|·")
             rec["more"].append({"url": m.group(0), "label": label})
+    for n, link in enumerate(rec["more"], 1):         # Spanish label from displays/notes_es.json entry "<id>.more<n>", while its English still matches
+        tr = NOTES_ES.get(f"{d['id']}.more{n}")
+        if tr and tr.get("en", "").strip() == link["label"]: link["label_es"] = tr["es"]
+        elif link["label"]: notes_untranslated.append(f"{d['id']}.more{n}")
     rec["items"] = items
     cc = CC.get(norm(d.get("country") or ""))
     rec["cc"] = cc

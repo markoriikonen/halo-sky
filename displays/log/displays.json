@@ -2604,22 +2604,20 @@
    "enddate": "",
    "episode": "",
    "halos": [
-    "9H",
-    "20H",
-    "24H",
-    "35H",
     "TA",
     "9CA",
     "9CB",
     "20C",
     "35C",
-    "22H"
+    "22H",
+    "24CA",
+    "24CB"
    ],
    "id": "39",
    "items": [
     {
      "by": [
-      "unknown"
+      "Victor Hugo Estrada"
      ],
      "card": true,
      "image": "",
@@ -2627,12 +2625,9 @@
      "perm": "no",
      "pop": false,
      "shows": [
-      "TA",
       "9CA",
       "9CB",
-      "20C",
-      "35C",
-      "22H"
+      "TA"
      ]
     },
     {
@@ -2644,13 +2639,23 @@
      "link": "https://x.com/brossamadoz/status/2130375494344273978",
      "perm": "no",
      "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2130375494344273978",
+     "perm": "no",
+     "pop": false,
      "shows": [
-      "9H",
-      "20H",
-      "24H",
-      "35H",
+      "9CA",
+      "9CB",
       "TA",
-      "22H"
+      "22H",
+      "20C"
      ]
     }
    ],
@@ -2659,31 +2664,30 @@
    "lightsub": "",
    "lon": "",
    "maxsim": "",
-   "more": "",
+   "more": "Photos of the display collected on X by Franklin Fernández: https://x.com/brossamadoz/status/2130375494344273978\nhttps://x.com/brossamadoz/status/2130523285687279740",
    "nfc": [
-    "9H",
-    "20H",
-    "24H",
-    "35H",
     "9CA",
     "9CB",
     "20C",
-    "35C"
+    "35C",
+    "24CB",
+    "24CA"
    ],
    "nfp": [],
-   "notes": "Several observers, two with multiple odd radius halos. In one the sharpness betrays odd radius tangent arcs. In the other one (Insivumeh) this is less clear, and 9, 20, 24 and 35° are marked. ",
+   "notes": "Plenty of observers. Odd radius tangent arcs are certainly present, maybe odd radius circular halos could be interpreted, too. Majority of photos of the display show 9°, a handful 20°, two 35° and one 24°.   ",
    "novel": [],
    "observers": [
-    "unknown",
-    "Insivumeh"
+    "Victor Hugo Estrada",
+    "Insivumeh",
+    "unknown"
    ],
    "onsurface": [],
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-09T03:49:13.862Z",
-   "_version": 7,
-   "_updatedAt": "2026-12-09T03:49:13.533188Z"
+   "updated": "2026-12-09T11:11:08.949Z",
+   "_version": 20,
+   "_updatedAt": "2026-12-09T11:11:09.031589Z"
   }
  ]
 }
