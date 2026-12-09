@@ -2386,7 +2386,7 @@
      "card": true,
      "image": "20261127-28_Jukka_Leskela_Vantaa.jpg",
      "link": "https://www.taivaanvahti.fi/observations/show/149888",
-     "perm": "asked",
+     "perm": "yes",
      "pop": false,
      "shows": null,
      "sim": true
@@ -2409,9 +2409,9 @@
    "place": "Vantaa",
    "surface": [],
    "time": "",
-   "updated": "2026-12-07T12:04:18.838Z",
-   "_version": 12,
-   "_updatedAt": "2026-12-07T12:04:18.577893Z"
+   "updated": "2026-12-09T03:47:02.372Z",
+   "_version": 13,
+   "_updatedAt": "2026-12-09T03:47:02.024117Z"
   },
   {
    "auto": false,
@@ -2604,15 +2604,16 @@
    "enddate": "",
    "episode": "",
    "halos": [
+    "9H",
+    "20H",
+    "24H",
+    "35H",
     "TA",
     "9CA",
     "9CB",
     "20C",
-    "24CB",
-    "9H",
-    "24H",
-    "20H",
-    "35H"
+    "35C",
+    "22H"
    ],
    "id": "39",
    "items": [
@@ -2623,9 +2624,34 @@
      "card": true,
      "image": "",
      "link": "https://x.com/brossamadoz/status/2130375494344273978",
-     "perm": "",
+     "perm": "no",
      "pop": false,
-     "shows": null
+     "shows": [
+      "TA",
+      "9CA",
+      "9CB",
+      "20C",
+      "35C",
+      "22H"
+     ]
+    },
+    {
+     "by": [
+      "Insivumeh"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2130375494344273978",
+     "perm": "no",
+     "pop": false,
+     "shows": [
+      "9H",
+      "20H",
+      "24H",
+      "35H",
+      "TA",
+      "22H"
+     ]
     }
    ],
    "lat": "",
@@ -2635,28 +2661,29 @@
    "maxsim": "",
    "more": "",
    "nfc": [
+    "9H",
+    "20H",
+    "24H",
+    "35H",
     "9CA",
     "9CB",
     "20C",
-    "24CB",
-    "9H",
-    "24H",
-    "20H",
-    "35H"
+    "35C"
    ],
    "nfp": [],
    "notes": "Several observers, two with multiple odd radius halos. In one the sharpness betrays odd radius tangent arcs. In the other one (Insivumeh) this is less clear, and 9, 20, 24 and 35° are marked. ",
    "novel": [],
    "observers": [
-    "unknown"
+    "unknown",
+    "Insivumeh"
    ],
    "onsurface": [],
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-09T03:40:00.000Z",
-   "_version": 4,
-   "_updatedAt": "2026-12-09T03:23:11.251314Z"
+   "updated": "2026-12-09T03:49:13.862Z",
+   "_version": 7,
+   "_updatedAt": "2026-12-09T03:49:13.533188Z"
   }
  ]
 }
