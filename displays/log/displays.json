@@ -2692,7 +2692,9 @@
   {
    "auto": false,
    "body": "",
-   "cloud": [],
+   "cloud": [
+    "High"
+   ],
    "country": "China",
    "created": "2026-12-09T11:33:12.828Z",
    "date": "2026-12-08",
@@ -2710,7 +2712,6 @@
     "IA",
     "W",
     "FHA",
-    "T",
     "USP",
     "UST",
     "120PH",
@@ -2725,7 +2726,7 @@
      ],
      "card": true,
      "image": "",
-     "link": "",
+     "link": "https://x.com/Sufflection_sub/status/2130230826977955850",
      "perm": "no",
      "pop": false,
      "shows": null
@@ -2748,9 +2749,9 @@
    "place": "Beijing",
    "surface": [],
    "time": "",
-   "updated": "2026-12-09T11:33:12.828Z",
-   "_version": 1,
-   "_updatedAt": "2026-12-09T11:33:12.895951Z"
+   "updated": "2026-12-09T12:11:14.828Z",
+   "_version": 5,
+   "_updatedAt": "2026-12-09T12:11:15.225674Z"
   }
  ]
 }
