@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-12-09",
- "count": 39,
+ "count": 40,
  "records": [
   {
    "cloud": [
@@ -2688,6 +2688,69 @@
    "updated": "2026-12-09T11:11:08.949Z",
    "_version": 20,
    "_updatedAt": "2026-12-09T11:11:09.031589Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [],
+   "country": "China",
+   "created": "2026-12-09T11:33:12.828Z",
+   "date": "2026-12-08",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "46H",
+    "PH",
+    "ZA",
+    "MPC",
+    "TA",
+    "SA",
+    "IA",
+    "W",
+    "FHA",
+    "T",
+    "USP",
+    "UST",
+    "120PH",
+    "L24B",
+    "24H"
+   ],
+   "id": "40",
+   "items": [
+    {
+     "by": [
+      "Sufflection_sub"
+     ],
+     "card": true,
+     "image": "",
+     "link": "",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 39.9999,
+   "light": "sun",
+   "lightsub": "",
+   "lon": 116.31505,
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Sufflection_sub"
+   ],
+   "onsurface": [],
+   "place": "Beijing",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-09T11:33:12.828Z",
+   "_version": 1,
+   "_updatedAt": "2026-12-09T11:33:12.895951Z"
   }
  ]
 }
