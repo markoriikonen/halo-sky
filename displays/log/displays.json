@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-07",
- "count": 38,
+ "exported": "2026-12-09",
+ "count": 39,
  "records": [
   {
    "cloud": [
@@ -293,12 +293,12 @@
     },
     {
      "by": [
-      "miltonedwardscast"
+      "Milton Edwars Castellanos"
      ],
      "card": true,
      "image": "Paraguay-20261001-2.png",
      "link": "https://x.com/brossamadoz/status/2105720901132001394",
-     "perm": "no",
+     "perm": "asked",
      "pop": true,
      "shows": [
       "TA",
@@ -328,13 +328,13 @@
    "observers": [
     "ranoniana_",
     "unknown",
-    "miltonedwardscast"
+    "Milton Edwars Castellanos"
    ],
    "place": "Asunción",
    "time": "",
-   "updated": "2026-12-07T13:36:00.000Z",
-   "_version": 13,
-   "_updatedAt": "2026-12-07T13:35:36.897065Z"
+   "updated": "2026-12-08T10:34:45.470Z",
+   "_version": 14,
+   "_updatedAt": "2026-12-08T10:34:45.47627Z"
   },
   {
    "cloud": [
@@ -719,7 +719,11 @@
     "video",
     "photo"
    ],
-   "doubtful": [],
+   "doubtful": [
+    "9CA",
+    "9CB",
+    "24H"
+   ],
    "enddate": "",
    "halos": [
     "22H",
@@ -773,7 +777,9 @@
    "nfc": [
     "20H",
     "9H",
-    "24H"
+    "24H",
+    "9CA",
+    "9CB"
    ],
    "nfp": [],
    "notes": "For Liztap96, at 10:00 sun 63° in Nuevo Progreso. 20° is clear but is there also 24°? The photo by unknown has better column orientation contribution. Is 9° slightly elliptical? Marked it as column arc. Sun elev would seem to be for about 60°, too. ",
@@ -784,9 +790,10 @@
    ],
    "place": "Nuevo Progreso",
    "time": "10:00",
-   "updated": "2026-12-07T13:36:00.000Z",
-   "_version": 11,
-   "_updatedAt": "2026-12-07T13:35:36.913266Z"
+   "updated": "2026-12-08T10:02:06.560Z",
+   "episode": "",
+   "_version": 12,
+   "_updatedAt": "2026-12-08T10:02:06.558387Z"
   },
   {
    "auto": false,
@@ -2583,6 +2590,73 @@
    "updated": "2026-12-07T12:14:38.061Z",
    "_version": 2,
    "_updatedAt": "2026-12-07T12:14:37.475986Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Guatemala",
+   "created": "2026-12-09T03:17:55.585Z",
+   "date": "2022-04-26",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "9CA",
+    "9CB",
+    "20C",
+    "24CB",
+    "9H",
+    "24H",
+    "20H",
+    "35H"
+   ],
+   "id": "39",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2130375494344273978",
+     "perm": "",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "9CA",
+    "9CB",
+    "20C",
+    "24CB",
+    "9H",
+    "24H",
+    "20H",
+    "35H"
+   ],
+   "nfp": [],
+   "notes": "Several observers, two with multiple odd radius halos. In one the sharpness betrays odd radius tangent arcs. In the other one (Insivumeh) this is less clear, and 9, 20, 24 and 35° are marked. ",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-09T03:40:00.000Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-09T03:23:11.251314Z"
   }
  ]
 }

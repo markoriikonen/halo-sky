@@ -1,47 +1,51 @@
 {
- "_about": "Spanish translations of the display notes. Each entry keeps the English note it was made from (en); when the note in the Log changes, displays_build.py reports it and the card shows the English until the translation is renewed.",
- "9": {
-  "en": "Wiston Alberto's clear lower deepcave Parry also raises confidence in the halo in Julio Pérez's less clear video.",
-  "es": "El claro arco de Parry inferior cóncavo profundo (lower deepcave Parry) de Wiston Alberto también aumenta la confianza en el halo del video menos claro de Julio Pérez."
- },
- "10": {
-  "en": "For Liztap96, at 10:00 sun 63° in Nuevo Progreso. 20° is clear but is there also 24°? The photo by unknown has better column orientation contribution. Is 9° slightly elliptical? Marked it as column arc. Sun elev would seem to be for about 60°, too.",
-  "es": "Para Liztap96, a las 10:00 el sol estaba a 63° en Nuevo Progreso. El halo de 20° es claro, pero ¿hay también uno de 24°? La foto de autor desconocido tiene una mayor contribución de la orientación de columna. ¿Es el de 9° ligeramente elíptico? Lo marqué como arco de columna. En esa foto la elevación del sol también parece de unos 60°."
- },
- "12": {
-  "en": "This display was reported widely on social media. Harris seems to have got the best out of it with the Lowitz arc and in particular the helic arc.",
-  "es": "Este despliegue se difundió ampliamente en las redes sociales. Harris parece haber sacado el mejor partido, con el arco de Lowitz y, sobre todo, el arco hélico."
- },
- "14": {
-  "en": "The location is for kennedlages1. Location unknown for silva.santos8597",
-  "es": "La ubicación corresponde a kennedlages1. Se desconoce la ubicación de silva.santos8597."
- },
- "15": {
-  "en": "9° halo marked uncertain because of ghosting in the same location.",
-  "es": "El halo de 9° está marcado como incierto porque hay un reflejo fantasma de la lente en la misma posición."
- },
- "31": {
-  "en": "Sun elevation 22° at 0822. The stitch is made by Runnan Lin from the video. Although not as lengthy (likely due to lower image quality), zenith arc extension is also visible in the image by María Muñoz, likewise in Bachaquero.",
-  "es": "Elevación del sol de 22° a las 08:22. El montaje de fotogramas lo hizo Runnan Lin a partir del video. Aunque no tan larga (probablemente por la menor calidad de la imagen), la extensión del arco cenital también se ve en la imagen de María Muñoz, tomada también en Bachaquero."
- },
- "33": {
-  "en": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
-  "es": "Otras personas también lo fotografiaron, como se ve en el enlace de X. El halo de 22° es bastante nítido, así que probablemente incluye el arco tangente de 22°, que incluso domina. Por eso el de 9° se identifica como de orientación columnar-aleatoria (rand-col)."
- },
- "35": {
-  "en": "Simulation for +38° (Leskelä's display).",
-  "es": "Simulación para +38° (el despliegue de Leskelä)."
- },
- "E1.reason": {
-  "en": "very likely same cloud sheet",
-  "es": "muy probablemente la misma capa de nubes"
- },
- "E2.reason": {
-  "en": "conditions favoured ice fog formation over southern and central Finland",
-  "es": "las condiciones favorecieron la formación de niebla de hielo en el sur y el centro de Finlandia"
- },
- "E3.reason": {
-  "en": "same cloud",
-  "es": "la misma nube"
- }
+  "_about": "Spanish translations of the display notes. Each entry keeps the English note it was made from (en); when the note in the Log changes, displays_build.py reports it and the card shows the English until the translation is renewed.",
+  "9": {
+    "en": "Wiston Alberto's clear lower deepcave Parry also raises confidence in the halo in Julio Pérez's less clear video.",
+    "es": "El claro arco de Parry inferior cóncavo profundo (lower deepcave Parry) de Wiston Alberto también aumenta la confianza en el halo del video menos claro de Julio Pérez."
+  },
+  "10": {
+    "en": "For Liztap96, at 10:00 sun 63° in Nuevo Progreso. 20° is clear but is there also 24°? The photo by unknown has better column orientation contribution. Is 9° slightly elliptical? Marked it as column arc. Sun elev would seem to be for about 60°, too.",
+    "es": "Para Liztap96, a las 10:00 el sol estaba a 63° en Nuevo Progreso. El halo de 20° es claro, pero ¿hay también uno de 24°? La foto de autor desconocido tiene una mayor contribución de la orientación de columna. ¿Es el de 9° ligeramente elíptico? Lo marqué como arco de columna. En esa foto la elevación del sol también parece de unos 60°."
+  },
+  "12": {
+    "en": "This display was reported widely on social media. Harris seems to have got the best out of it with the Lowitz arc and in particular the helic arc.",
+    "es": "Este despliegue se difundió ampliamente en las redes sociales. Harris parece haber sacado el mejor partido, con el arco de Lowitz y, sobre todo, el arco hélico."
+  },
+  "14": {
+    "en": "The location is for kennedlages1. Location unknown for silva.santos8597",
+    "es": "La ubicación corresponde a kennedlages1. Se desconoce la ubicación de silva.santos8597."
+  },
+  "15": {
+    "en": "9° halo marked uncertain because of ghosting in the same location.",
+    "es": "El halo de 9° está marcado como incierto porque hay un reflejo fantasma de la lente en la misma posición."
+  },
+  "31": {
+    "en": "Sun elevation 22° at 0822. The stitch is made by Runnan Lin from the video. Although not as lengthy (likely due to lower image quality), zenith arc extension is also visible in the image by María Muñoz, likewise in Bachaquero.",
+    "es": "Elevación del sol de 22° a las 08:22. El montaje de fotogramas lo hizo Runnan Lin a partir del video. Aunque no tan larga (probablemente por la menor calidad de la imagen), la extensión del arco cenital también se ve en la imagen de María Muñoz, tomada también en Bachaquero."
+  },
+  "33": {
+    "en": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
+    "es": "Otras personas también lo fotografiaron, como se ve en el enlace de X. El halo de 22° es bastante nítido, así que probablemente incluye el arco tangente de 22°, que incluso domina. Por eso el de 9° se identifica como de orientación columnar-aleatoria (rand-col)."
+  },
+  "35": {
+    "en": "Simulation for +38° (Leskelä's display).",
+    "es": "Simulación para +38° (el despliegue de Leskelä)."
+  },
+  "E1.reason": {
+    "en": "very likely same cloud sheet",
+    "es": "muy probablemente la misma capa de nubes"
+  },
+  "E2.reason": {
+    "en": "conditions favoured ice fog formation over southern and central Finland",
+    "es": "las condiciones favorecieron la formación de niebla de hielo en el sur y el centro de Finlandia"
+  },
+  "E3.reason": {
+    "en": "same cloud",
+    "es": "la misma nube"
+  },
+  "39": {
+    "en": "Several observers, two with multiple odd radius halos. In one the sharpness betrays odd radius tangent arcs. In the other one (Insivumeh) this is less clear, and 9, 20, 24 and 35° are marked.",
+    "es": "Varios observadores, dos de ellos con múltiples halos de radio impar. En uno, la nitidez delata arcos tangentes de radio impar. En el otro (Insivumeh) esto es menos claro, y están marcados los de 9, 20, 24 y 35°."
+  }
 }
