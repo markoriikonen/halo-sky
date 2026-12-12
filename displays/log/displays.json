@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-09",
- "count": 40,
+ "exported": "2026-12-12",
+ "count": 42,
  "records": [
   {
    "cloud": [
@@ -2752,6 +2752,158 @@
    "updated": "2026-12-09T12:11:14.828Z",
    "_version": 5,
    "_updatedAt": "2026-12-09T12:11:15.225674Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Mexico",
+   "created": "2026-12-12T08:31:29.224Z",
+   "date": "2023-07-27",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "9CB",
+    "24CA",
+    "24CB",
+    "20C",
+    "35C",
+    "9CA"
+   ],
+   "id": "41",
+   "items": [
+    {
+     "by": [
+      "Geoamantes"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2130742073804353576",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 16.7597,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -93.1131,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "9CB",
+    "24CA",
+    "24CB",
+    "20C",
+    "35C",
+    "9CA"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Geoamantes"
+   ],
+   "onsurface": [],
+   "place": "Tuxtla Gutiérrez, Chiapas",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-12T08:32:57.286Z",
+   "_version": 2,
+   "_updatedAt": "2026-12-12T08:32:56.403454Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "Ice fog"
+   ],
+   "country": "Finland",
+   "created": "2026-12-12T09:13:31.402Z",
+   "date": "2026-12-09",
+   "doubtful": [],
+   "enddate": "2026-12-10",
+   "episode": "",
+   "halos": [
+    "22H",
+    "46H",
+    "MPC",
+    "PH",
+    "UFPH",
+    "UF142PH",
+    "FNA",
+    "FNDU",
+    "120PH",
+    "UF120PH",
+    "LP",
+    "UFLP",
+    "UFH",
+    "LFH",
+    "TA",
+    "SA",
+    "IA",
+    "W",
+    "FHA",
+    "T",
+    "DAG",
+    "DAT",
+    "HA",
+    "FAA",
+    "LST",
+    "UST",
+    "46CA",
+    "VLA",
+    "CLA"
+   ],
+   "id": "42",
+   "items": [
+    {
+     "by": [
+      "Marko Riikonen"
+     ],
+     "card": true,
+     "image": "20261209-10_Heinavaara_Riikonen_2.png",
+     "link": "https://x.com/RiikonenMarko/status/2130973906257293773",
+     "perm": "yes",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Marko Riikonen"
+     ],
+     "card": true,
+     "image": "20261209-10_Heinavaara_Riikonen_1.png",
+     "link": "https://x.com/RiikonenMarko/status/2130973906257293773",
+     "perm": "yes",
+     "pop": true,
+     "shows": null
+    }
+   ],
+   "lat": 62.59833,
+   "light": "artificial",
+   "lightsub": "",
+   "lon": 30.11276,
+   "maxsim": "29",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "Only the halos photographed. In addition, nadir arc was seen visually. The lacking of 46° fliphelic supralateral arc (aka 46° supralateral arc extension) and Ounasvaara arc are due to regular shaped Parry crystals – no triangular growth in this swarm. Neither there is the upper vex Parry, which tips should have been expected to separate from the tangent arc. Again, triangular growth would have emphasized it more.",
+   "novel": [],
+   "observers": [
+    "Marko Riikonen"
+   ],
+   "onsurface": [],
+   "place": "Alavi, Heinävaara, Joensuu",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-12T09:35:00.000Z",
+   "_version": 6,
+   "_updatedAt": "2026-12-12T09:35:00.000Z"
   }
  ]
 }
