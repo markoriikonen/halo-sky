@@ -53,6 +53,7 @@ def split_names(by):
 NOTES_ES = {k: v for k, v in json.load(open(here.parent / "displays" / "notes_es.json", encoding="utf-8")).items() if not k.startswith("_")} \
     if (here.parent / "displays" / "notes_es.json").exists() else {}
 notes_untranslated = []
+alts_odd = []
 missing, displays = [], []
 image_of = {}                     # (display id, thumbnail) -> the image file the Log names, for the episode photo
 for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)):
@@ -80,10 +81,17 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
                       "thumb": thumb, **({"tw": tw, "th": th} if thumb else {}), "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
-    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "maxsim", "notes", "auto", "created", "episode"]
+    keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "maxsim", "notes", "auto", "created", "episode", "alts"]
     rec = {k: d.get(k) for k in keep}
     # one kind of national first since 7 Dec 2026: a "possible" one left in a record counts as a national first
     rec["nfc"] = list(dict.fromkeys((d.get("nfc") or []) + (d.get("nfp") or [])))
+    # either/or groups: only halos of this display, two or more to a group, each halo in one group at most
+    groups, seen = [], set()
+    for g in d.get("alts") or []:
+        g = [c for c in dict.fromkeys(g) if c in (d.get("halos") or []) and c not in seen]
+        if len(g) > 1: groups.append(g); seen.update(g)
+    if len(groups) != len([g for g in d.get("alts") or [] if len(g) > 1]): alts_odd.append(d["id"])
+    rec["alts"] = groups
     note = (d.get("notes") or "").strip()
     tr = NOTES_ES.get(str(d["id"]))
     if note and tr and tr.get("en", "").strip() == note: rec["notes_es"] = tr["es"]
@@ -151,6 +159,7 @@ if episodes: print(f"  {len(episodes)} halo episode(s): " + "; ".join(f"{e['id']
 # firsts: for each halo, one certain first per country (and one certain world first), and any uncertain ones before it;
 # a first is also odd when an earlier display in the log already has that halo as certain
 firsts_odd = []
+if alts_odd: print("  either/or groups trimmed (halos not in the display, or in two groups): displays", ", ".join(alts_odd))
 def _name(c): return (forms.get(c) or [c])[0]
 for kind, key, scope in (("national first", "nfc", lambda d: d.get("country") or "?"), ("world first", "novel", lambda d: "world")):
     groups = {}
@@ -181,3 +190,71 @@ if no_cc:
     print("  countries without a flag:", ", ".join(sorted(no_cc)))
 if data["unknown"]:
     print("  halo codes not in the list:", ", ".join(data["unknown"]))
+
+# permanent pages: haloskyatlas.com/d/<id>/ for each display and /e/<id>/ for each episode. Each page carries the
+# title, a short description and the picture for link previews (X, messengers, search engines), and sends a visitor
+# on to the Atlas with that card open (?d=<id>, ?e=<id>). The numbers are never reused, so the links last.
+import html as _html
+SITE_URL = "https://haloskyatlas.com"
+def _count(d):
+    g = [x for x in d.get("alts") or [] if len(x) > 1]; ing = {c for x in g for c in x}; dbt = set(d.get("doubtful") or [])
+    return len([c for c in d["halos"] if c not in dbt and c not in ing]) + len([x for x in g if any(c not in dbt for c in x)])
+def _halo_list(d):
+    g = [x for x in d.get("alts") or [] if len(x) > 1]; done, out = set(), []
+    for c in d["halos"]:
+        if c in done: continue
+        grp = next((x for x in g if c in x), None)
+        if grp: done.update(grp); out.append(" / ".join(_name(x) for x in grp) + " (either/or)")
+        else: done.add(c); out.append(_name(c) + (" (uncertain)" if c in (d.get("doubtful") or []) else ""))
+    return out
+def _range(a, b): return a if not b or b == a else f"{a}–{b}"
+def _pic(d):
+    it = next((i for i in d["items"] if i["pop"] and i["thumb"]), None) or next((i for i in d["items"] if i["thumb"] and i.get("card", True)), None)
+    return it
+def _page(path, title, desc, url, target, body, pic):
+    e = _html.escape
+    img = (f'<meta property="og:image" content="{SITE_URL}/data/disp/{e(pic["thumb"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
+           if pic else '<meta name="twitter:card" content="summary">\n')
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "index.html").write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{e(title)} · Halo Sky Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Halo Sky Atlas">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
+{img}<script>try {{ const l = new URLSearchParams(location.search).get("lang"); location.replace("{target}" + (l ? "&lang=" + encodeURIComponent(l) : "")); }} catch (e) {{ location.replace("{target}"); }}</script>
+<style>body {{ font: 16px/1.5 system-ui, sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; color: #1c2329; }} a {{ color: #2f6fb0; }}</style>
+</head><body>
+{body}
+<p><a href="{target}">Open in the Halo Sky Atlas</a></p>
+</body></html>
+''', encoding="utf-8")
+for sub in ("d", "e"):
+    if (site / sub).exists(): shutil.rmtree(site / sub)
+e_ = _html.escape
+for d in displays:
+    who = ", ".join(dict.fromkeys(b for i in d["items"] for b in i["by"])) or "observer unknown"
+    where = ", ".join(x for x in (d.get("place"), d.get("country")) if x) or "place unknown"
+    when = _range(d.get("date") or "date unknown", d.get("enddate"))
+    halos = _halo_list(d); n = _count(d)
+    title = f"{where} · {when}"
+    desc = (f"{n} halo{'s' if n != 1 else ''}: " + ", ".join(halos))[:280] + f". Documented by {who}."
+    firsts = [f"★ World first: {_name(c)}" for c in d.get("novel") or []] + [f"National first: {_name(c)}" for c in d.get("nfc") or []]
+    body = (f"<h1>{e_(where)}</h1>\n<p>{e_(when)} · {e_(who)}</p>\n" + (f"<p>{'<br>'.join(e_(x) for x in firsts)}</p>\n" if firsts else "")
+            + f"<p>{n} halo{'s' if n != 1 else ''}: {e_(', '.join(halos))}</p>\n" + (f"<p>Notes: {e_(d['notes'])}</p>\n" if d.get("notes") else ""))
+    _page(site / "d" / str(d["id"]), title, desc, f"{SITE_URL}/d/{d['id']}/", f"/?d={d['id']}", body, _pic(d))
+for ep in episodes:
+    mem = [d for d in displays if d["id"] in ep["members"]]
+    dates = sorted(x for d in mem for x in (d.get("date"), d.get("enddate")) if x)
+    span = _range(dates[0], dates[-1]) if dates else "date unknown"
+    countries = list(dict.fromkeys(d.get("country") for d in mem if d.get("country")))
+    title = ep["name"] or f"Halo episode · {span} · {' · '.join(countries)}"
+    places = ", ".join(", ".join(x for x in (d.get("place"), d.get("country")) if x) for d in mem)
+    desc = f"A halo episode: {len(mem)} places ({places})." + (f" Joined as one episode: {ep['reason']}." if ep.get("reason") else "")
+    body = f"<h1>{e_(title)}</h1>\n<p>{e_(desc)}</p>\n<ul>" + "".join(f'<li><a href="/d/{d["id"]}/">{e_(", ".join(x for x in (d.get("place"), d.get("country")) if x))} · {e_(_range(d.get("date") or "", d.get("enddate")))}</a></li>' for d in mem) + "</ul>\n"
+    pic = None
+    if ep.get("photo"): pic = {"thumb": ep["photo"]["thumb"]}
+    _page(site / "e" / ep["id"], title, desc, f"{SITE_URL}/e/{ep['id']}/", f"/?e={ep['id']}", body, pic)
+print(f"  pages: {len(displays)} at /d/<id>/, {len(episodes)} at /e/<id>/")

@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-12",
- "count": 42,
+ "exported": "2026-12-16",
+ "count": 44,
  "records": [
   {
    "cloud": [
@@ -229,6 +229,8 @@
    "_updatedAt": "2026-11-15T06:56:31.128902Z"
   },
   {
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
@@ -296,9 +298,9 @@
       "Milton Edwards Castellanos"
      ],
      "card": true,
-     "image": "Paraguay-20261001-2.png",
+     "image": "Paraguay-20261001-Milton.png",
      "link": "https://x.com/brossamadoz/status/2130292689652371754",
-     "perm": "asked",
+     "perm": "yes",
      "pop": true,
      "shows": [
       "TA",
@@ -314,8 +316,10 @@
    ],
    "lat": -25.29,
    "light": "sun",
+   "lightsub": "",
    "lon": -57.6,
    "maxsim": "",
+   "more": "",
    "nfc": [
     "9CB",
     "9CA",
@@ -330,11 +334,13 @@
     "unknown",
     "Milton Edwards Castellanos"
    ],
+   "onsurface": [],
    "place": "Asunción",
+   "surface": [],
    "time": "",
-   "updated": "2026-12-09T03:55:10.086Z",
-   "_version": 15,
-   "_updatedAt": "2026-12-09T03:55:09.755734Z"
+   "updated": "2026-12-16T05:39:33.422Z",
+   "_version": 18,
+   "_updatedAt": "2026-12-16T05:39:32.648372Z"
   },
   {
    "cloud": [
@@ -609,6 +615,7 @@
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "TA",
     "IA",
@@ -626,7 +633,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "20260916_Carora_Venezuela_2.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2100061093800313152",
      "perm": "no",
      "shows": [
@@ -645,7 +652,7 @@
       "Yoselys Oviedo"
      ],
      "card": true,
-     "image": "20260916_Carora_Venezuela_1.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2100061093800313152",
      "perm": "no",
      "shows": [
@@ -705,9 +712,9 @@
    "place": "Carora",
    "surface": [],
    "time": "",
-   "updated": "2026-12-06T07:03:00.000Z",
-   "_version": 22,
-   "_updatedAt": "2026-12-06T07:03:28.788771Z"
+   "updated": "2026-12-16T05:14:58.608Z",
+   "_version": 23,
+   "_updatedAt": "2026-12-16T05:14:57.89722Z"
   },
   {
    "cloud": [
@@ -2904,6 +2911,135 @@
    "updated": "2026-12-12T09:35:00.000Z",
    "_version": 6,
    "_updatedAt": "2026-12-12T09:35:00.000Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Colombia",
+   "created": "2026-12-16T05:51:02.069Z",
+   "date": "2025-02-08",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "CPC",
+    "LDP",
+    "USP",
+    "22H",
+    "TA",
+    "WA",
+    "9CA",
+    "9CB",
+    "IA",
+    "W"
+   ],
+   "id": "43",
+   "items": [
+    {
+     "by": [
+      "several observers"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2132621990276284614",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 5.7143,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -72.9339,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "WA",
+    "W",
+    "9CA",
+    "9CB"
+   ],
+   "nfp": [],
+   "notes": "Wegener, 9° column arcs show up in material from several people. Marked as national firsts, though very likely earlier ones exist.  ",
+   "novel": [],
+   "observers": [
+    "several observers"
+   ],
+   "onsurface": [],
+   "place": "Sogamoso, Boyaca",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-16T05:53:23.543Z",
+   "_version": 2,
+   "_updatedAt": "2026-12-16T05:53:22.792607Z"
+  },
+  {
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2026-12-16T10:41:54.525Z",
+   "date": "2026-08-28",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "TA",
+    "9CA",
+    "9CB",
+    "20C",
+    "LDP",
+    "MPC",
+    "24CB"
+   ],
+   "id": "44",
+   "items": [
+    {
+     "by": [
+      "francyele162"
+     ],
+     "card": true,
+     "image": "20260828_Brazil_francyele162_sim.png",
+     "link": "https://x.com/brossamadoz/status/2106034664422945222",
+     "perm": "no",
+     "pop": true,
+     "shows": null,
+     "sim": true
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "The Simulation attempt to determine whether the arc at the bottom is 24° tangent arc or lower deepcave Parry arc. The answer is inconclusive. Knowing exact sun elevation might help.  ",
+   "novel": [],
+   "observers": [
+    "francyele162"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-16T12:15:00.000Z",
+   "alts": [
+    [
+     "LDP",
+     "24CB"
+    ]
+   ],
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-16T12:15:00.000Z"
   }
  ]
 }

@@ -15,6 +15,8 @@ fi
 OUT=$(mktemp -d)
 # the Atlas (the built viewer) is the front page
 cp -r "$VIEW/index.html" "$VIEW/data" "$OUT/"
+# permanent pages of single displays (/d/<id>/) and episodes (/e/<id>/), written by displays_build.py
+for sub in d e; do [ -d "$VIEW/$sub" ] && cp -r "$VIEW/$sub" "$OUT/"; done
 cp -r "$REPO/gram" "$REPO/locations" "$REPO/methods" "$REPO/assets" "$OUT/"   # assets: fonts and map library served from the site itself
 # the viewer's old address forwards to the front page, so links shared before the rename keep working
 mkdir -p "$OUT/fingerprints"
