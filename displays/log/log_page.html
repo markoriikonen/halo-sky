@@ -1,0 +1,906 @@
+<title>Halo Display Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: three panes on desktop (display list | record form | halo picker), stacked on a phone. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --fg: #18212b; --muted: #5b6875; --rule: #d6dde3;
+  --ice: #2f7fb5; --ice-soft: #e2eef7; --ice-fg: #0f4f7c;
+  --on-ice: #ffffff; --doubt: #a36a00; --novel: #b8325a; --first: #2f7d4f; --danger: #b3261e;
+  --f-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --f-code: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161c; --panel: #172028; --fg: #e3e9ee; --muted: #93a1ad; --rule: #2a3742;
+  --ice: #6fb3e3; --ice-soft: #1d3446; --ice-fg: #bfe0f5;
+  --on-ice: #0c2233; --doubt: #e0a43a; --novel: #ee7b9c; --first: #6cc28f; --danger: #f08a80; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10161c; --panel: #172028; --fg: #e3e9ee; --muted: #93a1ad; --rule: #2a3742;
+  --ice: #6fb3e3; --ice-soft: #1d3446; --ice-fg: #bfe0f5;
+  --on-ice: #0c2233; --doubt: #e0a43a; --novel: #ee7b9c; --first: #6cc28f; --danger: #f08a80; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--f-ui); }
+.app { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px;
+  padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  height: 100%; }
+html, body { height: 100%; }
+@media (max-width: 1100px) { .app { grid-template-columns: 200px minmax(0, 1fr); } .picker { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .app { grid-template-columns: minmax(0, 1fr); height: auto; } }
+.pane { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.pane > header { padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pane > header h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); flex: 1; }
+.scroll { overflow: auto; min-height: 0; flex: 1; }
+@media (max-width: 700px) { .scroll { max-height: 70vh; } }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 5px 10px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--ice); border-color: var(--ice); color: var(--on-ice); font-weight: 600; }
+.btn.danger { color: var(--danger); }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 1px; }
+input, textarea, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; padding: 6px 8px; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 54px; }
+
+/* display list */
+.dlist { list-style: none; margin: 0; padding: 4px; }
+.dlist li button { width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 4px; display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+.dlist li button:hover { background: var(--bg); }
+.dlist li button[aria-current="true"] { background: var(--ice-soft); }
+.dlist .id { font: 500 12px var(--f-code); color: var(--muted); grid-row: span 2; padding-top: 1px; }
+.dlist .pl { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlist .dt { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); padding: 14px 12px; font-size: 13px; }
+
+/* form */
+.form { padding: 12px; display: grid; gap: 12px; }
+.row { display: grid; gap: 10px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.f { display: grid; gap: 3px; min-width: 0; position: relative; }
+.f > label, .lab { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.hint { font-size: 11px; color: var(--muted); }
+.pastenote { font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent, #1f5f8b); border-radius: 4px; padding: 6px 8px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 4px 10px; }
+.geo { font-size: 13px; color: var(--muted); margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 3px 9px; font-size: 13px; color: var(--fg); }
+.geo a { color: inherit; }
+.seg.sub, input.sub { margin-top: 6px; } .seg.sub button { font-size: 13px; padding: 3px 9px; }
+.b.surf { background: none; color: var(--muted); border: 1px solid var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ice-soft); border-color: var(--ice); color: var(--ice-fg); font-weight: 600; }
+
+/* token fields */
+.tokens { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; border: 1px solid var(--rule); border-radius: 5px; background: var(--bg); padding: 4px; min-height: 36px; }
+.tokens input { border: 0; background: transparent; flex: 1; min-width: 90px; padding: 3px 4px; }
+.tokens input:focus { outline: none; }
+.tok { display: inline-flex; align-items: center; gap: 4px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 4px 2px 7px; font-size: 13px; }
+.tok .x { border: 0; background: none; color: var(--muted); padding: 0 3px; line-height: 1; }
+.tok.halo { font-family: var(--f-code); cursor: pointer; }
+.tok.halo.doubt { border-style: dashed; color: var(--doubt); }
+.tok .b { font: 600 10px var(--f-ui); border-radius: 3px; padding: 0 3px; color: #fff; }
+.b.alt { background: #6b5bd2; } .b.vote { background: #9a6b00; }
+.b.nov { background: var(--novel); } .b.nf { background: var(--first); } .b.nfp { background: none; color: var(--first); border: 1px solid var(--first); }
+.sugg { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; background: var(--panel); border: 1px solid var(--rule); border-radius: 5px; box-shadow: 0 6px 18px rgb(0 0 0 / .15); max-height: 260px; overflow: auto; }
+.sugg button { display: flex; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 6px 9px; }
+.sugg button.on, .sugg button:hover { background: var(--ice-soft); }
+.sugg code { font-family: var(--f-code); min-width: 62px; color: var(--ice-fg); }
+.sugg small { color: var(--muted); margin-left: auto; }
+.menu { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgb(0 0 0 / .18); padding: 4px; display: grid; min-width: 210px; }
+.menu button { border: 0; background: none; text-align: left; padding: 6px 9px; border-radius: 4px; display: flex; gap: 8px; align-items: center; }
+.menu button:hover { background: var(--bg); }
+.menu .ttl { font: 500 12px var(--f-code); color: var(--muted); padding: 4px 9px 6px; border-bottom: 1px solid var(--rule); margin-bottom: 3px; }
+.menu .chk { width: 14px; text-align: center; }
+.menu .sub { border-bottom: 0; border-top: 1px solid var(--rule); margin: 3px 0 0; padding-top: 6px; }
+.menu .eo { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 9px 6px; max-width: 330px; }
+.menu .eo button { font: 500 12px var(--f-code); padding: 2px 6px; border: 1px solid var(--rule); border-radius: 4px; }
+.menu .eo button.on { background: #6b5bd2; border-color: #6b5bd2; color: #fff; }
+
+/* hexagon preview */
+.preview { display: flex; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); }
+.preview svg { flex: none; }
+.preview .sum { font-size: 13px; display: grid; gap: 2px; min-width: 0; }
+.preview .lbl { font: 600 17px var(--f-code); }
+
+/* picker */
+.pick-search { flex-basis: 100%; }
+.grp { border-bottom: 1px solid var(--rule); }
+.grp > button.gh { width: 100%; border: 0; background: none; text-align: left; padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; font-weight: 600; }
+.grp > button.gh .n { font-weight: 400; font-size: 12px; color: var(--muted); }
+.grp > button.gh .cnt { margin-left: auto; font: 500 12px var(--f-code); color: var(--ice-fg); }
+.grp .body { padding: 0 12px 10px; display: grid; gap: 6px; }
+.grp .sub { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 1px solid var(--rule); background: var(--panel); border-radius: 4px; padding: 3px 7px; display: inline-flex; gap: 6px; align-items: baseline; text-align: left; }
+.chip code { font: 500 12px var(--f-code); color: var(--ice-fg); }
+.chip span { font-size: 12.5px; }
+.chip:hover { border-color: var(--ice); }
+.chip[aria-pressed="true"] { background: var(--ice); border-color: var(--ice); color: var(--on-ice); }
+.chip[aria-pressed="true"] code { color: var(--on-ice); }
+.chip.doubt[aria-pressed="true"] { background: var(--doubt); border-color: var(--doubt); }
+
+.items { display: grid; gap: 8px; }
+.item { border: 1px solid var(--rule); border-radius: 6px; padding: 10px; display: grid; gap: 8px; background: var(--bg); }
+.item .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.item .num { font: 600 12px var(--f-code); color: var(--muted); }
+.item .acts { margin-left: auto; display: flex; gap: 6px; }
+.item input { background: var(--panel); }
+.item .tokens { background: var(--panel); }
+.imgpick { display: flex; gap: 6px; align-items: center; }
+.imgpick input[data-k=image] { flex: 1; min-width: 0; }
+.ipv { display: block; max-height: 80px; max-width: 140px; margin-top: 6px; border-radius: 3px; border: 1px solid var(--rule); }
+.shows { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.shows .chip { padding: 2px 6px; }
+.shows .chip code { font-size: 11.5px; }
+.oncard { display: inline-flex; gap: 5px; align-items: center; font-size: 12.5px; }
+.oncard input { width: auto; }
+.oncard:has(input:disabled) { color: var(--muted); opacity: .6; }
+.bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--rule); }
+.status { font-size: 12.5px; color: var(--muted); margin-right: auto; }
+.status.err { color: var(--danger); }
+.status.ok { color: var(--on-ice); background: var(--first); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 5px; }
+@media (prefers-reduced-motion: no-preference) { .status.ok { animation: savedflash .9s ease-out; } }
+@keyframes savedflash { 0% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.tok i, .preview i { font-style: italic; color: var(--muted); }
+.ro { background: var(--ice-soft); color: var(--ice-fg); padding: 8px 12px; font-size: 13px; }
+/* halo episode box */
+.epbox { border: 1px dashed var(--muted); border-radius: 6px; padding: 10px; display: grid; gap: 7px; background: var(--bg); }
+.epbox .eprow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; }
+.epbox .eprow .btn { padding: 2px 8px; font-size: 12.5px; }
+.epbox .km { font: 12px var(--f-code); color: var(--muted); }
+.epbox .epid, .dlist .ep { font: 600 12px var(--f-code); color: var(--ice-fg); }
+.epbox input, .epbox select { background: var(--panel); }
+@media (prefers-reduced-motion: no-preference) { .chip, .tok, .btn { transition: background-color .12s, border-color .12s; } }
+</style>
+
+<div class="app">
+  <section class="pane" aria-label="Displays">
+    <header><h2>Displays</h2><button class="btn primary" id="newbtn" type="button">New</button>
+      <input id="dfilter" class="pick-search" type="search" placeholder="Filter by place, observer, halo…" aria-label="Filter displays"></header>
+    <div class="scroll"><ul class="dlist" id="dlist"></ul><p class="empty" id="dempty">No displays yet. The form is ready for display 1: fill it in and press Save.</p></div>
+  </section>
+
+  <section class="pane" aria-label="Display record">
+    <header><h2 id="ftitle">New display</h2><span class="hint" id="fid"></span></header>
+    <div class="ro" id="robanner" hidden>You can view the log but not change it.</div>
+    <div class="scroll"><form class="form" id="form" autocomplete="off">
+      <div class="row">
+        <div class="f"><label for="date">Date</label><input id="date" placeholder="YYYY-MM-DD" inputmode="numeric"></div>
+        <div class="f"><label for="enddate">End date</label><input id="enddate" placeholder="if later" inputmode="numeric"></div>
+        <div class="f"><label for="time">Time</label><input id="time" placeholder="e.g. 10:30-14:15"><span class="hint">local; 23:05, 2305 or 23; add Z for UTC</span></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="place">Place</label><input id="place"><div class="sugg" id="place-s" hidden></div></div>
+        <div class="f"><label for="country">Country</label><input id="country"><div class="sugg" id="country-s" hidden></div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="e.g. 66.50"><span class="hint">paste "66.5, 25.7" here to fill both</span></div>
+        <div class="f"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="e.g. 25.73"></div>
+      </div>
+      <div class="geo" id="geo" role="status" hidden></div>
+      <div class="row">
+        <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
+          <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
+          <div class="seg sub" id="artsub" data-single hidden><button type="button" data-v="city">City lights</button></div>
+          <input id="body" class="sub" placeholder="which: Venus, Jupiter, Sirius…" hidden></div>
+        <div class="f"><span class="lab">Recorded by</span><label class="oncard"><input type="checkbox" id="auto"> Automatic camera</label></div>
+      </div>
+      <div class="row">
+        <div class="f"><span class="lab">Crystals in the air</span><div class="seg" id="cloud">
+          <button type="button" data-v="High">High</button><button type="button" data-v="Mid">Mid</button><button type="button" data-v="Punch hole cloud">Punch hole cloud</button><button type="button" data-v="Low">Low</button><button type="button" data-v="Ice fog">Ice fog</button><button type="button" data-v="Contrail">Contrail</button><button type="button" data-v="Thrown snow">Thrown snow</button><button type="button" data-v="Falling from trees">Falling from trees</button></div></div>
+        <div class="f"><span class="lab">Crystals on a surface</span><div class="seg" id="surface">
+          <button type="button" data-v="Snow surface">Snow surface</button><button type="button" data-v="Ice surface">Ice surface</button><button type="button" data-v="Bare ground">Bare ground</button><button type="button" data-v="Twigs">Twigs</button><button type="button" data-v="Windshield">Windshield</button></div>
+          <span class="hint">With both rows ticked, click a halo to mark the ones seen on the surface.</span></div>
+      </div>
+      <div class="f"><label for="halo-in">Halo forms</label>
+        <div class="tokens" id="halos"><input id="halo-in" placeholder="type a code or name, Enter to add; or paste a halo list"></div>
+        <div class="pastenote" id="pastenote" hidden></div>
+        <div class="sugg" id="halo-s" hidden></div>
+        <span class="hint">Click a halo to mark it uncertain, a world first or a national first. Or pick from the list on the right. A halo list pasted from Ice Halo Tracker adds the halos it names; the rest are listed for you to enter.</span></div>
+      <div class="preview" id="preview"></div>
+      <div class="row"><div class="f"><label for="maxsim">Most halos at the same time</label><input id="maxsim" inputmode="numeric" placeholder="optional"><span class="hint">only for the biggest displays: the halo count of the richest stage</span></div></div>
+      <div class="f"><span class="lab">Documentation</span>
+        <div id="items" class="items"></div>
+        <div><button class="btn" id="additem" type="button">Add documentation</button></div>
+        <span class="hint">One item per photo, video or written report. Credit for a world first or national first goes to the observers of the items that show it.</span></div>
+      <div class="f"><label for="more">More from this day or night</label><textarea id="more" rows="2" placeholder="one link per line, with a short label: Taivaanvahti: ice fog halos in southern Finland https://…"></textarea><span class="hint">Other material from the same day or display: a collection of observations, a forum thread, a blog post. Shown on the card as links under the source; not credited as documentation of this display.</span></div>
+      <div class="f"><span class="lab">Halo episode</span>
+        <div class="epbox" id="epbox"></div>
+        <span class="hint">Displays at other places that you judge to come from the same weather situation on the same day or night: the same cirrostratus sheet, the same ice fog night in the same air mass. Each place keeps its own record; on the Atlas the linked displays also get a shared episode card.</span></div>
+      <div class="f"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
+    </form></div>
+    <div class="bar">
+      <span class="status" id="status" role="status">Connecting to the log…</span>
+      <button class="btn danger" id="delbtn" type="button" hidden>Delete</button>
+      <button class="btn" id="delyes" type="button" hidden>Yes, delete this display</button>
+      <button class="btn primary" id="savebtn" type="button">Save</button>
+    </div>
+  </section>
+
+  <section class="pane picker" aria-label="Halo forms">
+    <header><h2>Halo forms</h2><button class="btn" id="collapse" type="button">Collapse all</button>
+      <input id="pfilter" class="pick-search" type="search" placeholder="Find a halo by code or name" aria-label="Find a halo"></header>
+    <div class="scroll" id="picker"></div>
+  </section>
+</div>
+
+<script>
+const FORMS = [["PCUFH", "plate-column upper fliphelion", "MIXED/UNCERTAIN ORIENTATION", "", "", 2, ""], ["PCLFH", "plate-column lower fliphelion", "MIXED/UNCERTAIN ORIENTATION", "", "", 2, ""], ["PCLSFH", "plate-column lower spot fliphelion", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, ""], ["MPC", "mixed parhelic circle", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, ""], ["22RC", "22° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, ""], ["46RC", "46° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, ""], ["LBA", "Lefaudeux balls", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, ""], ["9RC", "9° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["18RC", "18° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["20RC", "20° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["23RC", "23° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["24RC", "24° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["35RC", "35° rand-col", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["9RP", "9° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["18RP", "18° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["20RP", "20° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["23RP", "23° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["24RP", "24° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["35RP", "35° rand-pla", "MIXED/UNCERTAIN ORIENTATION", "", "", 1, "odd"], ["22H", "22° halo", "RANDOM ORIENTATION", "", "random", 0, ""], ["46H", "46° halo", "RANDOM ORIENTATION", "", "random", 0, ""], ["DFAH", "diffuse flipanthelic halo", "RANDOM ORIENTATION", "", "random", 1, ""], ["PH", "22° parhelion", "PLATE ORIENTATION", "", "plate", 0, ""], ["UFPH", "upper flip 22° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["LFPH", "lower flip 22° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["142PH", "142° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["UF142PH", "upper flip 142° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["ZA", "zenith arc (13)", "PLATE ORIENTATION", "", "plate", 0, ""], ["NA", "nadir arc (23)", "PLATE ORIENTATION", "", "plate", 1, ""], ["FNA", "flip nadir arc (213)", "PLATE ORIENTATION", "", "plate", 1, ""], ["UHA", "upper horizon arc (31)", "PLATE ORIENTATION", "", "plate", 1, ""], ["LHA", "lower horizon arc (32)", "PLATE ORIENTATION", "", "plate", 0, ""], ["FUHA", "flip upper horizon arc (312)", "PLATE ORIENTATION", "", "plate", 1, ""], ["ZDU", "zenith Dufay", "PLATE ORIENTATION", "", "plate", 1, ""], ["FNDU", "flip nadir Dufay", "PLATE ORIENTATION", "", "plate", 1, ""], ["PPC", "plate parhelic circle", "PLATE ORIENTATION", "", "plate", 0, ""], ["UFPC", "upper flip parhelic circle", "PLATE ORIENTATION", "", "plate", 1, ""], ["LFPC", "lower flip parhelic circle", "PLATE ORIENTATION", "", "plate", 1, ""], ["120PH", "120° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["UF120PH", "upper flip 120° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["LF120PH", "lower flip 120° parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["LP", "Liljequist parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["UFLP", "upper flip Liljequist parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["LFLP", "lower flip Liljequist parhelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["UFH", "upper fliphelion", "PLATE ORIENTATION", "", "plate", 2, ""], ["LFH", "lower fliphelion", "PLATE ORIENTATION", "", "plate", 2, ""], ["LSFH", "lower spot fliphelion", "PLATE ORIENTATION", "", "plate", 1, ""], ["TA", "tanarc", "COLUMN ORIENTATION", "", "column", 0, ""], ["SA", "supralatarc", "COLUMN ORIENTATION", "", "column", 0, ""], ["IA", "infralatarc", "COLUMN ORIENTATION", "", "column", 1, ""], ["W", "Wegener", "COLUMN ORIENTATION", "", "column", 1, ""], ["WA", "Wegener anthelion", "COLUMN ORIENTATION", "", "column", 1, ""], ["FHA", "fliphelic arc", "COLUMN ORIENTATION", "", "column", 1, ""], ["T", "Tricker", "COLUMN ORIENTATION", "", "column", 1, ""], ["DA", "diffuse arc (undefined)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DAG", "diffuse-A (Greenler)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DAT", "diffuse-B (Tränkle)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DAA", "diffuse arc anthelion", "COLUMN ORIENTATION", "", "column", 1, ""], ["FA", "flipanthelion", "COLUMN ORIENTATION", "", "column", 1, ""], ["FSA", "fliphelic supralatarc", "COLUMN ORIENTATION", "", "column", 1, ""], ["FIA", "fliphelic infralatarc", "COLUMN ORIENTATION", "", "column", 1, ""], ["FASA", "flipanthelic supralatarc", "COLUMN ORIENTATION", "", "column", 1, ""], ["FAIA", "flipanthelic infralatarc", "COLUMN ORIENTATION", "", "column", 1, ""], ["CPC", "column parhelic circle", "COLUMN ORIENTATION", "", "column", 1, ""], ["UCFH", "upper column fliphelion (undefined)", "COLUMN ORIENTATION", "", "column", 1, ""], ["LCFH", "lower column fliphelion (undefined)", "COLUMN ORIENTATION", "", "column", 1, ""], ["LSCFH", "lower spot column fliphelion (undefined)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DAFH", "diffuse-A fliphelion (35673)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DBFH", "diffuse-B fliphelion (357)", "COLUMN ORIENTATION", "", "column", 1, ""], ["DDFH", "diffuse-D fliphelion (132)", "COLUMN ORIENTATION", "", "column", 1, ""], ["PDFL", "plain diffuse fliphelion (3)", "COLUMN ORIENTATION", "", "column", 1, ""], ["USP", "upper shallowcave Parry (35)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LSP", "lower shallowcave Parry (64)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["UDP", "upper deepcave Parry (53)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LDP", "lower deepcave Parry (46)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["UVP", "upper vex Parry (48)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LVP", "lower vex Parry (57)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["USH", "upper shallowcave Hastings", "PARRY ORIENTATION", "", "Parry", 1, ""], ["UVH", "upper vex Hastings", "PARRY ORIENTATION", "", "Parry", 1, ""], ["UST", "upper supralat Tape (41)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LST", "lower supralat Tape (51)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["UIT", "upper infralat Tape (14)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LIT", "lower infralat Tape (15)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["FLST", "flip lower supralat Tape (531)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["FUIT", "flip upper infralat Tape (135)", "PARRY ORIENTATION", "", "Parry", 1, ""], ["SOC", "supralat Ounasvaara C", "PARRY ORIENTATION", "", "Parry", 1, ""], ["SOCX", "supralat Ounasvaara C extension", "PARRY ORIENTATION", "", "Parry", 1, ""], ["PPH", "Parry parhelic circle", "PARRY ORIENTATION", "", "Parry", 1, ""], ["HA", "helic arc", "PARRY ORIENTATION", "", "Parry", 1, ""], ["FAA", "flipanthelic arc", "PARRY ORIENTATION", "", "Parry", 1, ""], ["LOA", "Lowitz A", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["LOB", "Lowitz B", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["LOC", "Lowitz C", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PLLOA", "plate-Lowitz A", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PLLOB", "plate-Lowitz B", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PLLOC", "plate-Lowitz C", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PALOA", "Parry-Lowitz A", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PALOB", "Parry-Lowitz B", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["PALOC", "Parry-Lowitz C", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["46CA", "46° contarc A", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["46CB", "46° contarc B", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["46CC", "46° contarc C", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["120A", "120° arc", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["VLA", "convex Liljequist arc", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["CLA", "concave Liljequist arc", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["LPC", "Lowitz parhelic circle", "LOWITZ ORIENTATION", "", "Lowitz", 1, ""], ["NLJAA", "Nurminen-Laukkanen-Ji arc A (exp.)", "TRICKER ORIENTATION (experimental)", "", "Tricker", 1, ""], ["NLJAB", "Nurminen-Laukkanen-Ji arc B (exp.)", "TRICKER ORIENTATION (experimental)", "", "Tricker", 1, ""], ["46PH", "46° parhelion", "MULTI-SCATTERING", "single crystal", "plate", 1, "ms"], ["44PH", "44° parhelion", "MULTI-SCATTERING", "multi-crystal", "plate", 1, "ms"], ["44TA", "44° tanarc", "MULTI-SCATTERING", "multi-crystal", "column", 1, "ms"], ["BC", "Bravais circle", "MULTI-SCATTERING", "multi-crystal", "plate;column", 1, "ms"], ["BA", "Borlänge arc", "MULTI-SCATTERING", "multi-crystal", "plate;column", 1, "ms"], ["NVA", "\"Naapurivaara arc\"", "MULTI-SCATTERING", "multi-crystal", "plate;Parry", 1, "ms"], ["IZA", "integrated zenith arc", "DIFFUSED SOURCE", "", "plate", 1, "ms"], ["RFH", "reflection fliphelion", "SURFACE REFLECTION SOURCE", "", "plate", 1, "R"], ["RTA", "reflection tanarc", "SURFACE REFLECTION SOURCE", "", "column", 1, "R"], ["9H", "9° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["18H", "18° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["20H", "20° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["23H", "23° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["24H", "24° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["35H", "35° halo", "ODD RADIUS CIRCULAR HALOS", "", "random", 1, "odd"], ["U9A", "upper 9° plate A (13-6)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["L9A", "lower 9° plate A (23-6)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["L9B", "lower 9° plate B (3-26)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["U24A", "upper 24° plate A (13-5)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["L24A", "lower 24° plate A (23-5)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["U24B", "upper 24° plate B (3-15)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["L24B", "lower 24° plate B (3-25)", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["20U", "20° upper plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["20L", "20° lower plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["35U", "35° upper plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["35L", "35° lower plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["18A", "18° plate A", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["18B", "18° plate B", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["US23", "upper shallowcave 23° plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["LD23", "lower deepcave 23° plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["OHA", "odd radius helic arc", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["F18B", "flip 18° plate B", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["FLS23", "flip lower shallowcave 23° plate", "ODD RADIUS PLATE ARCS", "", "plate", 1, "odd"], ["9CA", "9° column arc A", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["9CB", "9° column arc B", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["18C", "18° column arc", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["20C", "20° column arc", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["24CA", "24° column arc A", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["24CB", "24° column arc B", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["35C", "35° column arc", "ODD RADIUS COLUMN ARCS", "", "column", 1, "odd"], ["6H", "6° halo", "EXOTICS", "South Pole group", "random", 1, "dodd"], ["13H", "13° halo", "EXOTICS", "South Pole group", "random", 1, "dodd"], ["13UA", "13° upper arc", "EXOTICS", "South Pole group", "", 1, "dodd"], ["28H", "28° halo", "EXOTICS", "Lascar group", "random", 1, "dodd"], ["20HL", "20° halo *", "EXOTICS", "Lascar group", "random", 1, "dodd"], ["UV28", "upper vertical 28° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["UO28", "upper oblique 28° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["LV28", "lower vertical 28° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["19A", "19° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["20SA", "20° side arc *", "EXOTICS", "Lascar group", "", 1, "dodd"], ["U13A", "upper 11-13° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["L13A", "lower 13° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["3A", "3° arc", "EXOTICS", "Lascar group", "", 1, "dodd"], ["ELL", "Elliptical halos", "EXOTICS", "Ellipticals and Bottlingers", "", 1, "E"], ["BOT", "Bottlingers ring", "EXOTICS", "Ellipticals and Bottlingers", "", 1, "B"], ["MOA", "Moilanen arc", "EXOTICS", "Moilanen group", "", 1, ""], ["MIA", "\"Mikkilä arc\"", "EXOTICS", "Moilanen group", "", 1, ""], ["AMOA", "\"alternate Moilanen arc\"", "EXOTICS", "Moilanen group", "", 1, ""], ["MOAB", "\"Moilanen arc baseplate\"", "EXOTICS", "Moilanen group", "", 1, ""], ["DEA", "\"December arcs\"", "EXOTICS", "Others", "", 1, ""], ["SIA", "\"Sievi arc\"", "EXOTICS", "Others", "", 1, ""], ["SIHA", "\"Sievi helic arc\"", "EXOTICS", "Others", "", 1, ""], ["31A", "31° arc", "EXOTICS", "Others", "", 1, ""], ["FDUT", "\"flip-Dufay tears\"", "EXOTICS", "Others", "", 1, ""], ["SLO", "\"Sloper\"", "EXOTICS", "Others", "", 1, ""]];
+const GROUP_NAMES = {"ORIENTATION UNDETERMINABLE":"Orientation undeterminable","MIXED/UNCERTAIN ORIENTATION":"Mixed/uncertain orientation","SURFACE REFLECTION SOURCE":"Surface reflection source","RANDOM ORIENTATION":"Random orientation","PLATE ORIENTATION":"Plate orientation","COLUMN ORIENTATION":"Column orientation","PARRY ORIENTATION":"Parry orientation","LOWITZ ORIENTATION":"Lowitz orientation","TRICKER ORIENTATION (experimental)":"Tricker orientation (experimental)","MULTI-SCATTERING":"Multiple scattering","DIFFUSED SOURCE":"Diffused source","SURFACE REFLECTION":"Surface reflection","ODD RADIUS CIRCULAR HALOS":"Odd radius circular halos","ODD RADIUS PLATE ARCS":"Odd radius plate arcs","ODD RADIUS COLUMN ARCS":"Odd radius column arcs","EXOTICS":"Exotics"};
+const CLASSES = ["plate", "random", "column", "Parry", "Tricker", "Lowitz"];   // hexagon sides clockwise from the top
+const TROPIC = 20;                                                            // fliphelion counts as rare within this latitude
+const FORM = {};                                                              // code -> first entry
+FORMS.forEach(([c, n, g, s, cls, rare, mark]) => { if (!FORM[c]) FORM[c] = { c, n, g, s, cls, rare, mark }; });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+// ---------- state ----------
+let db = null, canWrite = true, displays = [], current = null, dirty = false;
+let openedStamp = "";      // the open display's saved time when it was opened: a newer save elsewhere is never overwritten
+const blank = () => ({ id: null, date: "", enddate: "", time: "", place: "", country: "", lat: "", lon: "", light: "sun", lightsub: "", body: "",
+  cloud: [], surface: [], onsurface: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false, episode: "", alts: [], vote: [] });
+const blankItem = () => ({ by: [], link: "", image: "", perm: "", shows: null, card: true, pop: false });   // shows null = all halos
+// earlier records kept documentation, links and image on the display itself: turn them into items
+function migrate(d) {
+  if ((d.nfp || []).length) d.nfc = [...new Set([...(d.nfc || []), ...d.nfp])];   // "possible" national firsts are national firsts since 7 Dec 2026
+  d.nfp = [];
+  if (Array.isArray(d.items)) return d;
+  const links = d.links || [];
+  const items = [{ type: d.docu || "photo", by: d.imageby ? [d.imageby] : (d.observers || []).slice(), link: links[0] || "", image: d.image || "", perm: d.perm || "", shows: null, card: false }];
+  links.slice(1).forEach(l => items.push({ ...blankItem(), type: "description", by: (d.observers || []).slice(), link: l }));
+  const out = { ...d, items };
+  ["docu", "links", "image", "imageby", "perm"].forEach(k => delete out[k]);
+  return out;
+}
+const itemShows = (it, c) => it.shows === null || it.shows.includes(c);
+// either/or groups: halos of which one or both are there, not decided (field alts, lists of two or more codes);
+// a group counts as one halo, and lights a hexagon side or gives a mark only when every member would
+const altsOf = r => (r.alts || []).filter(g => g.length > 1);
+const groupOf = (r, c) => altsOf(r).find(g => g.includes(c));
+const groupLetter = (r, c) => { const i = altsOf(r).findIndex(g => g.includes(c)); return i < 0 ? "" : "ABCDEFGHJK"[i] || String(i + 1); };
+function creditFor(c) { const s = new Set(); rec.items.forEach(it => { if (itemShows(it, c)) it.by.forEach(b => s.add(b)); }); return [...s]; }
+const observersOf = r => [...new Set(r.items.flatMap(it => it.by))];
+const docTypes = r => [...new Set(r.items.map(it => it.type))];
+let rec = blank();
+
+// ---------- halo logic ----------
+function hexInfo(r) {
+  const lat = Math.abs(parseFloat(r.lat));
+  const lit = new Set(), com = new Set(); let odd = false, dodd = false, ms = false, refl = false, E = false, B = false;
+  const inGroup = new Set(altsOf(r).flat());
+  for (const c of r.halos) {
+    const f = FORM[c]; if (!f || r.doubtful.includes(c) || inGroup.has(c)) continue;
+    const rare = f.rare === 1 || (f.rare === 2 && lat < TROPIC);
+    if (f.cls) f.cls.split(";").forEach(c => com.add(c));
+    if (f.cls && rare) f.cls.split(";").forEach(c => lit.add(c));
+    if (f.mark === "odd") odd = true; if (f.mark === "dodd") dodd = true; if (f.mark === "ms") ms = true;
+    if (f.mark === "R") refl = true; if (f.mark === "E") E = true; if (f.mark === "B") B = true;
+  }
+  for (const g of altsOf(r)) {
+    const fs = g.filter(c => !r.doubtful.includes(c)).map(c => FORM[c]).filter(Boolean);
+    if (!fs.length) continue;
+    const sets = fs.map(f => new Set((f.cls || "").split(";").filter(Boolean)));
+    const rareAll = fs.every(f => f.rare === 1 || (f.rare === 2 && lat < TROPIC));
+    for (const cl of sets[0]) if (sets.every(x => x.has(cl))) { com.add(cl); if (rareAll) lit.add(cl); }
+    const mk = fs.map(f => f.mark || ""), all = m => mk.every(x => x === m);
+    if (mk.every(x => x === "odd" || x === "dodd")) { if (all("dodd")) dodd = true; else odd = true; }
+    if (all("ms")) ms = true; if (all("R")) refl = true; if (all("E")) E = true; if (all("B")) B = true;
+  }
+  const marks = (refl ? "R" : "") + (dodd ? "⊕" : odd ? "O" : "") + (ms ? "M" : "") + (E ? "E" : "") + (B ? "B" : "");
+  return { lit, com, marks, novel: r.novel.length > 0, nfc: r.nfc.length > 0, nfp: r.nfp.length > 0 };
+}
+const hollow = r => false;      // every display is filled with its light-source colour, description-only ones too
+const LIGHT_COL = { sun: "#ffa500", moon: "#cd9b9b", planet: "#b39ddb", fireball: "#3fb68b", artificial: "#4876ff" };        // as on the displays map
+const LIGHT_TXT = { artificial: "#ffffff" };
+const haloCount = r => {                       // the number in the hexagon, as on the map: an either/or group counts as one
+  const g = altsOf(r), inGroup = new Set(g.flat());
+  return r.halos.filter(c => !r.doubtful.includes(c) && !inGroup.has(c)).length + g.filter(x => x.some(c => !r.doubtful.includes(c))).length;
+};
+function hexSVG(r, size = 64) {
+  const h = hexInfo(r), cx = size / 2, cy = size / 2, R = size * 0.42;
+  const pts = [...Array(6)].map((_, k) => { const a = Math.PI / 180 * (-120 + 60 * k); return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  // flat-top hexagon: side k joins pts[k] -> pts[k+1]; side 0 is the top
+  let s = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">`;
+  const fill = LIGHT_COL[r.light] || "#888";
+  s += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="${hollow(r) ? "none" : fill}" stroke="${fill}" stroke-width="1.5" opacity="${hollow(r) ? 1 : .85}"/>`;
+  CLASSES.forEach((cl, k) => {
+    const [a, b] = [pts[k], pts[(k + 1) % 6]];
+    const on = h.com.has(cl), col = h.lit.has(cl) ? "var(--fg)" : on ? "rgba(28, 35, 41, .45)" : "var(--rule)";   // black: rare halo; grey: common only
+    s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${on ? 5 : 1.5}" stroke-linecap="round"/>`;
+  });
+  s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="${size * 0.24}" fill="${LIGHT_TXT[r.light] || "#1c2329"}">${haloCount(r)}</text>`;
+  if (r.auto) s += `<g transform="translate(2 ${size * .04})" aria-label="automatic camera"><rect x="0" y="3" width="13" height="9" rx="2" fill="var(--fg)"/><rect x="3.5" y="1" width="5" height="3" rx="1" fill="var(--fg)"/><circle cx="6.5" cy="7.5" r="2.6" fill="var(--panel)"/></g>`;
+  if (h.novel) s += `<text x="${size - 2}" y="${size * .2}" text-anchor="end" font-size="${size * .24}" fill="var(--novel)">★</text>`;
+  else if (h.nfc || h.nfp) s += `<path d="M${size - 13} ${size * .06}v${size * .26}M${size - 13} ${size * .06}l9 4-9 4" stroke="var(--first)" stroke-width="1.6" fill="${h.nfc ? "var(--first)" : "none"}"/>`;
+  return s + "</svg>";
+}
+function creditLines() {
+  const fl = [...rec.novel.map(c => ["★ world first", c]), ...rec.nfc.map(c => ["national first", c])];
+  return fl.map(([k, c]) => { const who = creditFor(c); return `<span>${esc(c)} ${k}: ${who.length ? who.map(obsHTML).join(", ") : '<span style="color:var(--danger)">no item shows it</span>'}</span>`; }).join("");
+}
+function renderPreview() {
+  const h = hexInfo(rec);
+  const lit = CLASSES.filter(c => h.lit.has(c));
+  const n = rec.halos.length, d = rec.doubtful.length;
+  $("preview").innerHTML = hexSVG(rec, 72) + `<div class="sum"><span class="lbl">${haloCount(rec)} halo${haloCount(rec) === 1 ? "" : "s"}${h.novel ? " ★" : ""}</span>
+    <span>${lit.length ? "Rare forms in: " + lit.join(", ") : "No rare oriented forms yet"}</span>
+    ${creditLines()}<span class="hint">${n} halo${n === 1 ? "" : "s"}${d ? `, ${d} uncertain` : ""}${altsOf(rec).length ? `, ${altsOf(rec).length} either/or group${altsOf(rec).length === 1 ? "" : "s"}` : ""}${(rec.vote || []).length ? `, ${rec.vote.length} to vote` : ""}${h.nfc ? " · national first" : ""}${!rec.lat ? " · fliphelion rule needs the latitude" : ""}</span></div>`;
+}
+
+// ---------- token fields ----------
+function haloTokens() {
+  const box = $("halos"), inp = $("halo-in");
+  box.querySelectorAll(".tok").forEach(t => t.remove());
+  for (const c of rec.halos) {
+    const t = document.createElement("span");
+    t.className = "tok halo" + (rec.doubtful.includes(c) ? " doubt" : "");
+    t.tabIndex = 0; t.title = (FORM[c]?.n || "unknown code") + " · click for options";
+    t.innerHTML = esc(c) + (rec.doubtful.includes(c) ? "?" : "") + (rec.novel.includes(c) ? '<span class="b nov">★</span>' : "") +
+      (rec.nfc.includes(c) ? '<span class="b nf">1st</span>' : "") +
+      ((rec.onsurface || []).includes(c) ? '<span class="b surf" title="seen on the surface">surface</span>' : "") +
+      (groupOf(rec, c) ? `<span class="b alt" title="either/or with ${esc(groupOf(rec, c).filter(x => x !== c).join(", "))}">or ${groupLetter(rec, c)}</span>` : "") +
+      ((rec.vote || []).includes(c) ? '<span class="b vote" title="to be put to the vote">vote</span>' : "") +
+      `<button type="button" class="x" aria-label="Remove ${esc(c)}">×</button>`;
+    t.querySelector(".x").addEventListener("click", e => { e.stopPropagation(); toggleHalo(c, false); });
+    t.addEventListener("click", e => haloMenu(c, t));
+    t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); haloMenu(c, t); } });
+    box.insertBefore(t, inp);
+  }
+}
+function toggleHalo(c, on) {
+  const has = rec.halos.includes(c);
+  if (on === undefined) on = !has;
+  if (on && !has) rec.halos.push(c);
+  if (!on && has) { rec.halos = rec.halos.filter(x => x !== c); for (const k of ["doubtful", "novel", "nfc", "nfp", "onsurface", "vote"]) rec[k] = (rec[k] || []).filter(x => x !== c);
+    rec.alts = altsOf(rec).map(g => g.filter(x => x !== c)).filter(g => g.length > 1);
+    rec.items.forEach(it => { if (it.shows) it.shows = it.shows.filter(x => x !== c); }); }
+  changed(); haloTokens(); syncPicker(); renderPreview(); renderItems();
+}
+function flag(key, c) {
+  rec[key] = rec[key] || [];
+  const on = !rec[key].includes(c);
+  rec[key] = on ? [...rec[key], c] : rec[key].filter(x => x !== c);
+  changed(); haloTokens(); syncPicker(); renderPreview();
+}
+function toggleAlt(c, x) {                     // join x to c's either/or group, or take it out of it
+  let gs = altsOf(rec).map(g => [...g]);
+  const gc = gs.find(g => g.includes(c)), gx = gs.find(g => g.includes(x));
+  if (gc && gc === gx) gc.splice(gc.indexOf(x), 1);
+  else if (gc && gx) { gs = gs.filter(g => g !== gx); gx.forEach(y => gc.includes(y) || gc.push(y)); }
+  else if (gc) gc.push(x);
+  else if (gx) gx.push(c);
+  else gs.push([c, x]);
+  rec.alts = gs.filter(g => g.length > 1);
+  changed(); haloTokens(); renderPreview();
+}
+let menuEl = null;
+function closeMenu() { menuEl?.remove(); menuEl = null; }
+function haloMenu(c, anchor) {
+  closeMenu();
+  const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu");
+  const item = (key, label) => `<button type="button" role="menuitemcheckbox" data-k="${key}" aria-checked="${rec[key].includes(c)}"><span class="chk">${rec[key].includes(c) ? "✓" : ""}</span>${label}</button>`;
+  m.innerHTML = `<div class="ttl">${esc(c)} · ${esc(FORM[c]?.n || "not in the list")}</div>` + item("doubtful", "Uncertain") + item("novel", "World first") +
+    item("nfc", "National first") + item("vote", "Put to the vote") +
+    (rec.cloud.length && rec.surface.length ? item("onsurface", "Seen on the surface") : "") + `<button type="button" data-k="rm"><span class="chk">×</span>Remove</button>` +
+    (rec.halos.length > 1 ? `<div class="ttl sub">Either/or with (one or both there, not decided)</div><div class="eo">${rec.halos.filter(x => x !== c).map(x =>
+      `<button type="button" data-k="eo" data-c="${esc(x)}" class="${(groupOf(rec, c) || []).includes(x) ? "on" : ""}" aria-pressed="${(groupOf(rec, c) || []).includes(x)}" title="${esc(FORM[x]?.n || "")}">${esc(x)}</button>`).join("")}</div>` : "");
+  m.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; closeMenu();
+    b.dataset.k === "rm" ? toggleHalo(c, false) : b.dataset.k === "eo" ? toggleAlt(c, b.dataset.c) : flag(b.dataset.k, c); });
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  m.style.left = Math.min(r.left + scrollX, scrollX + innerWidth - m.offsetWidth - 16) + "px"; m.style.top = (r.bottom + scrollY + 4) + "px";
+  menuEl = m; m.querySelector("button")?.focus();
+}
+document.addEventListener("click", e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest(".tok.halo")) closeMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMenu(); hideSugg(); } });
+
+// suggestion lists (halo codes, observers, places, countries)
+let suggState = null;
+function hideSugg() { document.querySelectorAll(".sugg").forEach(s => s.hidden = true); suggState = null; }
+function showSugg(boxId, items, pick) {
+  const box = $(boxId);
+  if (!items.length) { box.hidden = true; suggState = null; return; }
+  box.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "on" : ""}">${it.html}</button>`).join("");
+  box.hidden = false; suggState = { box, items, pick, sel: 0 };
+  box.querySelectorAll("button").forEach(b => b.addEventListener("mousedown", e => { e.preventDefault(); pick(items[+b.dataset.i]); }));
+}
+function suggKeys(e) {
+  if (!suggState) return false;
+  const { box, items, pick } = suggState;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); suggState.sel = (suggState.sel + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length;
+    box.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === suggState.sel));
+    box.children[suggState.sel]?.scrollIntoView({ block: "nearest" }); return true;
+  }
+  if (e.key === "Enter" || e.key === "Tab") { if (e.key === "Tab" && !e.target.value) return false; e.preventDefault(); pick(items[suggState.sel]); return true; }
+  return false;
+}
+function haloMatches(q) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const seen = new Set(), exact = [], start = [], name = [];
+  for (const f of Object.values(FORM)) {
+    if (seen.has(f.c)) continue; seen.add(f.c);
+    const c = f.c.toLowerCase();
+    if (c === q) exact.push(f); else if (c.startsWith(q)) start.push(f); else if (f.n.toLowerCase().includes(q)) name.push(f);
+  }
+  return [...exact, ...start, ...name].slice(0, 12);
+}
+$("halo-in").addEventListener("input", e => {
+  showSugg("halo-s", haloMatches(e.target.value).map(f => ({ v: f.c, html: `<code>${esc(f.c)}</code>${esc(f.n)}${rec.halos.includes(f.c) ? "<small>added</small>" : ""}` })),
+    it => { toggleHalo(it.v, true); $("halo-in").value = ""; hideSugg(); $("halo-in").focus(); });
+});
+$("halo-in").addEventListener("keydown", e => {
+  if (suggKeys(e)) return;
+  if (e.key === "Backspace" && !e.target.value && rec.halos.length) toggleHalo(rec.halos[rec.halos.length - 1], false);
+  if ((e.key === "Enter" || e.key === " " || e.key === ";" || e.key === ",") && e.target.value.trim()) {
+    e.preventDefault(); const code = e.target.value.trim().replace(/[;,]$/, "");
+    const f = Object.values(FORM).find(f => f.c.toLowerCase() === code.toLowerCase());
+    if (f) { toggleHalo(f.c, true); e.target.value = ""; hideSugg(); setStatus(""); } else setStatus(`"${code}" is not a halo code in the list.`, true);
+  }
+});
+$("halo-in").addEventListener("blur", () => setTimeout(hideSugg, 120));
+
+// Ice Halo Tracker (Runnan Lin's Vancouver camera) halo names -> Log codes, after Marko's table of 19 Nov 2026.
+// Keys are matched after normName(): lower case, plural endings dropped, so "Tangent arcs" and "tangent arc" both match.
+const TRACKER_NAMES = {
+  "22° halo": "22H", "46° halo": "46H", "Sun dogs": "PH", "120° parhelia": "120PH",
+  "Circumzenithal arc": "ZA", "Zenith arc": "ZA", "Tangent arcs": "TA", "Supralateral arc": "SA", "Infralateral arcs": "IA",
+  "Helic arc": "HA", "Upper suncave Parry arc": "USP",
+  "9° halo": "9H", "18° halo": "18H", "20° halo": "20H", "23° halo": "23H", "24° halo": "24H", "35° halo": "35H",
+  "18° parhelia": "18B", "23° parhelia": "US23",
+};
+const normName = t => t.toLowerCase().replace(/\s*°\s*/g, "° ").replace(/[^a-z0-9° ]+/g, " ").replace(/\b(rare|common)\b/g, " ")
+  .split(/\s+/).filter(Boolean).map(w => w === "parhelia" ? "parhelion" : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w).join(" ");
+const TRACKER = new Map(Object.entries(TRACKER_NAMES).map(([n, c]) => [normName(n), c]));
+$("halo-in").addEventListener("paste", e => {
+  const text = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+  // the list copied from a case page can come with no separators at all ("Sun dogs22° haloUpper Lowitz arc..."):
+  // a lower-case letter or ")" running straight into a capital or a digit starts a new name
+  const parts = text.replace(/([a-z)])(?=[A-Z0-9])/g, "$1\n").split(/[\n\r,;•·|]+/).map(t => t.trim()).filter(t => t && !/^\+\s*\d+\s+(more|common)$/i.test(t));
+  const codeOf = t => { const f = Object.values(FORM).find(f => f.c.toLowerCase() === t.toLowerCase()); return f ? f.c : null; };
+  const added = [], unknown = [];
+  parts.forEach(t => {
+    const c = TRACKER.get(normName(t)) || codeOf(t);
+    if (c) { if (!added.includes(c)) added.push(c); return; }
+    const codes = t.split(/\s+/).map(codeOf);              // a row of codes, "22H 46H PH"
+    if (codes.length > 1 && codes.every(Boolean)) codes.forEach(c => added.includes(c) || added.push(c)); else unknown.push(t.replace(/\s+(rare|common)$/i, ""));
+  });
+  if (!added.length) return;                               // nothing known: let the text in as typed
+  e.preventDefault();
+  const fresh = added.filter(c => !rec.halos.includes(c));
+  fresh.forEach(c => toggleHalo(c, true));
+  $("halo-in").value = ""; hideSugg();
+  // the report stays under the halo box until the display is saved, so the names to enter by hand stay in view
+  $("pastenote").textContent = (fresh.length ? `Added ${fresh.length} halo${fresh.length === 1 ? "" : "s"} from the pasted list: ${fresh.join(", ")}.` : "The pasted halos are already in.") +
+    (unknown.length ? ` Enter these yourself: ${unknown.join(", ")}.` : "");
+  $("pastenote").hidden = false;
+});
+
+const known = key => { const m = new Map(); displays.forEach(d => [].concat(d[key] || []).forEach(v => v && m.set(v, (m.get(v) || 0) + 1))); return [...m.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]); };
+// place and country: suggest from earlier displays; picking a place fills country and coordinates
+$("place").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase(); const seen = new Set();
+  const list = q ? displays.filter(d => d.place && d.place.toLowerCase().includes(q) && !seen.has(d.place + d.country) && seen.add(d.place + d.country)).slice(0, 8) : [];
+  showSugg("place-s", list.map(d => ({ v: d, html: `${esc(d.place)}<small>${esc(d.country)} · ${esc(d.lat)}, ${esc(d.lon)}</small>` })), it => {
+    Object.assign(rec, { place: it.v.place, country: it.v.country, lat: it.v.lat, lon: it.v.lon }); fillForm(true); $("place").value = it.v.place; changed(); hideSugg();
+  });
+});
+$("country").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  const list = q ? known("country").filter(c => c.toLowerCase().startsWith(q)).slice(0, 8) : [];
+  showSugg("country-s", list.map(c => ({ v: c, html: esc(c) })), it => { rec.country = it.v; $("country").value = it.v; changed(); hideSugg(); geoLookup(); });
+});
+// ---------- coordinates from the place list (places/<letter>.json beside this page: countries-states-cities database, ODbL, and GeoNames, CC BY) ----------
+const gnorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+const GEO = {}; let CCMAP = null, geoFilled = "";
+const getJSON = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+async function geoLookup() {
+  const box = $("geo"), place = (rec.place || "").trim(), country = (rec.country || "").trim();
+  const say = html => { box.innerHTML = html; box.hidden = !html; };
+  if (!place || !country) return say("");
+  const own = !rec.lat && !rec.lon || `${rec.lat},${rec.lon}` === geoFilled;     // only coordinates the list gave (or none) are replaced
+  if (!CCMAP) CCMAP = await getJSON("places/countries.json") || {};
+  const cc = CCMAP[gnorm(country)];
+  if (!cc) return say(own ? "Country not found in the place list: enter the coordinates yourself." : "");
+  if (!GEO[cc]) { const ch = await getJSON(`places/${cc[0]}.json`) || {}; Object.keys(ch).forEach(k => GEO[k] = ch[k]); GEO[cc] = GEO[cc] || []; }
+  const [name, ...rest] = place.split(","), sq = gnorm(rest.join(" "));
+  let m = GEO[cc].filter(r => gnorm(r[0]) === gnorm(name));
+  if (sq) { const ex = m.filter(r => gnorm(r[1]) === sq), s = m.filter(r => gnorm(r[1]).startsWith(sq) || sq.startsWith(gnorm(r[1]))); if (ex.length) m = ex; else if (s.length) m = s; }
+  m.sort((a, b) => a[4] - b[4]);                                                  // towns first, then a state or region of the same name
+  const towns = m.filter(r => !r[4]);
+  const lab = r => r[0] + (r[1] ? ", " + r[1] : "") + (r[4] ? " (state or region)" : "");
+  const labc = r => lab(r) + (m.filter(x => lab(x) === lab(r)).length > 1 ? ` (${r[2]}, ${r[3]})` : "");
+  const osm = (la, lo) => `<a href="https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=10/${la}/${lo}" target="_blank" rel="noopener">check on the map</a>`;
+  const use = (r, setPlace) => {
+    rec.lat = String(r[2]); rec.lon = String(r[3]); geoFilled = `${rec.lat},${rec.lon}`;
+    if (setPlace && r[1] && !sq) rec.place = `${name.trim()}, ${r[1]}`;
+    fillForm(true); changed();
+    say(`Coordinates from the place list: ${esc(lab(r))} · ${r[2]}, ${r[3]} · ${osm(r[2], r[3])}`);
+  };
+  if (!own) return say("");
+  if (m.length === 1 || (towns.length === 1 && m.length === 2)) {           // one town (perhaps also a region of that name: offered after)
+    use(towns[0] || m[0], false);
+    const other = m.find(r => r !== (towns[0] || m[0]));
+    if (other) { box.insertAdjacentHTML("beforeend", ` · or <button type="button">${esc(lab(other))}</button>`); box.querySelector("button").addEventListener("click", () => use(other, false)); }
+    return;
+  }
+  if (m.length > 1) {
+    say(`Several places called ${esc(name.trim())}: ` + m.slice(0, 8).map((r, i) => `<button type="button" data-i="${i}">${esc(labc(r))}</button>`).join(""));
+    box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => use(m[+b.dataset.i], true)));
+    return;
+  }
+  const near = GEO[cc].filter(r => gnorm(r[0]).startsWith(gnorm(name))).slice(0, 6);
+  say(near.length ? `${esc(name.trim())} is not in the place list. Did you mean: ` + near.map((r, i) => `<button type="button" data-i="${i}">${esc(lab(r))}</button>`).join("")
+                  : `${esc(name.trim())} is not in the place list: enter the coordinates yourself.`);
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const r = near[+b.dataset.i]; rec.place = r[0] + (sq ? "," + rest.join(",") : ""); use(r, true); }));
+}
+["place", "country"].forEach(id => $(id).addEventListener("change", () => setTimeout(geoLookup, 150)));
+["place", "country"].forEach(id => {
+  $(id).addEventListener("keydown", e => suggKeys(e));
+  $(id).addEventListener("blur", () => setTimeout(hideSugg, 120));
+});
+
+// plain fields
+const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "body", "maxsim", "more", "notes"];
+PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; changed(); if (id === "lat") renderPreview(); if (["date", "enddate", "lat", "lon"].includes(id)) renderEpisode(); }));
+$("lat").addEventListener("paste", e => {
+  const t = (e.clipboardData || window.clipboardData).getData("text");
+  const m = t.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+  if (m) { e.preventDefault(); rec.lat = m[1]; rec.lon = m[2]; $("lat").value = m[1]; $("lon").value = m[2]; changed(); renderPreview(); }
+});
+document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (seg.closest(".item")) return;
+  const key = { light: "light", cloud: "cloud", surface: "surface", artsub: "lightsub" }[seg.id];
+  if (seg.hasAttribute("data-single")) {
+    rec[key] = rec[key] === b.dataset.v ? "" : b.dataset.v;
+    if (key === "light") { rec.lightsub = ""; if (rec.light !== "planet") rec.body = ""; }
+    if (key === "light" && rec.light === "artificial" && !rec.cloud.length && !rec.surface.length) rec.cloud = ["Ice fog"];
+  } else rec[key] = rec[key].includes(b.dataset.v) ? rec[key].filter(x => x !== b.dataset.v) : [...rec[key], b.dataset.v];
+  if (!(rec.cloud.length && rec.surface.length)) rec.onsurface = [];     // the per-halo mark only means something when both rows are ticked
+  haloTokens();
+  segs(); changed(); renderPreview();
+}));
+$("auto").addEventListener("change", e => { rec.auto = e.target.checked; changed(); renderPreview(); });
+function segs() {
+  $("auto").checked = !!rec.auto;
+  $("artsub").hidden = rec.light !== "artificial"; $("body").hidden = rec.light !== "planet";
+  document.querySelectorAll("#light, #cloud, #surface, #artsub").forEach(seg => {
+    const key = { light: "light", cloud: "cloud", surface: "surface", artsub: "lightsub" }[seg.id];
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", seg.hasAttribute("data-single") ? rec[key] === b.dataset.v : rec[key].includes(b.dataset.v)));
+  });
+}
+
+// ---------- documentation items ----------
+function renderItems() {
+  const box = $("items"); box.innerHTML = "";
+  rec.items.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "item";
+    const showsAll = it.shows === null;
+    el.innerHTML = `<div class="top"><span class="num">${i + 1}</span>
+        <label class="oncard"><input type="checkbox" ${it.card !== false ? "checked" : ""} data-k="card">Show on card</label>
+        <label class="oncard" title="${!it.pop && rec.items.some(x => x.pop) ? "Another item is already shown in the map pop-up" : "Its picture appears when pointing at the display on the map"}"><input type="checkbox" ${it.pop ? "checked" : ""} ${!it.pop && rec.items.some(x => x.pop) ? "disabled" : ""} data-k="pop">Show in map pop-up</label>
+        <span class="acts"><button class="btn" type="button" data-a="dup">Duplicate</button><button class="btn danger" type="button" data-a="rm" ${rec.items.length < 2 ? "hidden" : ""}>Remove</button></span></div>
+      <div class="f"><span class="lab">Observer</span><div class="tokens">${it.by.map((b, j) => `<span class="tok">${obsHTML(b)}<button type="button" class="x" data-rmby="${j}" aria-label="Remove ${esc(b)}">×</button></span>`).join("")}<input placeholder="name, Enter to add" data-k="by" aria-label="Item ${i + 1} observer"></div><div class="sugg" hidden></div></div>
+      <div class="row"><div class="f"><span class="lab">Link</span><input data-k="link" value="${esc(it.link)}" placeholder="address of the video, photo or report" aria-label="Item ${i + 1} link"></div>
+        <div class="f"><span class="lab">Image</span><div class="imgpick"><input data-k="image" value="${esc(it.image)}" placeholder="image address or file name" aria-label="Item ${i + 1} image"><button class="btn" type="button" data-a="pick" title="Pick the picture from your folder: only its file name is kept">Choose…</button><input type="file" accept="image/*" data-k="file" hidden></div><img class="ipv" alt="" hidden></div></div>
+      <div class="top"><label class="oncard" title="The picture is a simulation of the display, not the observer's photo: it is captioned Simulation"><input type="checkbox" ${it.sim ? "checked" : ""} data-k="sim">Picture is a simulation</label></div>
+      <div class="top"><span class="lab">Image permission</span><div class="seg" data-single>${["yes", "asked", "no"].map(v => `<button type="button" data-p="${v}" aria-pressed="${it.perm === v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join("")}</div></div>
+      <div class="f"><span class="lab">Shows</span><div class="shows"><button type="button" class="chip" data-all aria-pressed="${showsAll}"><span>All halos</span></button>${rec.halos.map(c =>
+        `<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${itemShows(it, c)}" title="${esc(FORM[c]?.n || "")}"><code>${esc(c)}</code></button>`).join("") || '<span class="hint">add the display\'s halos first</span>'}</div></div>`;
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.a === "pick") { el.querySelector("input[data-k=file]").click(); return; }     // the file dialog; nothing redrawn
+      if (b.dataset.p) it.perm = it.perm === b.dataset.p ? "" : b.dataset.p;
+      else if (b.hasAttribute("data-all")) it.shows = it.shows === null ? [] : null;
+      else if (b.dataset.c) { const c = b.dataset.c; const cur = it.shows === null ? rec.halos.slice() : it.shows; it.shows = cur.includes(c) ? cur.filter(x => x !== c) : [...cur, c]; if (rec.halos.every(x => it.shows.includes(x))) it.shows = null; }
+      else if (b.dataset.rmby !== undefined) it.by.splice(+b.dataset.rmby, 1);
+      else if (b.dataset.a === "dup") rec.items.splice(i + 1, 0, { ...structuredClone(it), pop: false });
+      else if (b.dataset.a === "rm") rec.items.splice(i, 1);
+      else return;
+      changed(); renderItems(); renderPreview();
+    });
+    el.querySelectorAll("input[data-k=link], input[data-k=image]").forEach(inp => inp.addEventListener("input", () => { it[inp.dataset.k] = inp.value.trim(); changed(); }));
+    el.querySelector("input[data-k=file]").addEventListener("change", e => {   // keep the picked picture's name; show it as a check
+      const f = e.target.files[0]; if (!f) return;
+      it.image = f.name; el.querySelector("input[data-k=image]").value = f.name; changed();
+      const pv = el.querySelector(".ipv"); pv.src = URL.createObjectURL(f); pv.hidden = false;
+    });
+    el.querySelector("input[data-k=card]").addEventListener("change", e => { it.card = e.target.checked; changed(); });
+    el.querySelector("input[data-k=sim]").addEventListener("change", e => { it.sim = e.target.checked; changed(); });
+    el.querySelector("input[data-k=pop]").addEventListener("change", e => { it.pop = e.target.checked; changed(); renderItems(); });
+    const byIn = el.querySelector("input[data-k=by]"), sg = el.querySelector(".sugg");
+    const addBy = name => { name.split(/[,;]/).map(s => s.trim()).filter(Boolean).forEach(n => { if (!it.by.includes(n)) it.by.push(n); }); changed(); renderItems(); renderPreview();
+      $("items").children[i]?.querySelector("input[data-k=by]")?.focus(); };
+    byIn.addEventListener("input", () => {
+      const q = byIn.value.trim().toLowerCase();
+      const pool = [...new Set([...observersOf(rec), ...known("observers")])];
+      const list = q ? pool.filter(o => o.toLowerCase().includes(q) && !it.by.includes(o)).slice(0, 10) : [];
+      sg.id = "by-s-" + i; showSugg(sg.id, list.map(o => ({ v: o, html: esc(o) })), x => addBy(x.v));
+    });
+    byIn.addEventListener("keydown", e => {
+      if (suggKeys(e)) return;
+      if ((e.key === "Enter" || e.key === ";") && byIn.value.trim()) { e.preventDefault(); addBy(byIn.value); }
+      if (e.key === "Backspace" && !byIn.value && it.by.length) { it.by.pop(); changed(); renderItems(); renderPreview(); $("items").children[i]?.querySelector("input[data-k=by]")?.focus(); }
+    });
+    byIn.addEventListener("blur", () => setTimeout(() => { if (byIn.isConnected && byIn.value.trim()) addBy(byIn.value); hideSugg(); }, 150));
+    box.appendChild(el);
+  });
+}
+$("additem").addEventListener("click", () => { rec.items.push(blankItem()); changed(); renderItems(); renderPreview(); });
+
+// ---------- picker ----------
+const groups = [];
+FORMS.forEach(([c, n, g, s]) => {
+  let G = groups.find(x => x.g === g); if (!G) { G = { g, subs: [] }; groups.push(G); }
+  let S = G.subs.find(x => x.s === s); if (!S) { S = { s, items: [] }; G.subs.push(S); }
+  S.items.push({ c, n });
+});
+let collapsed = new Set();
+try { collapsed = new Set(JSON.parse(localStorage.getItem("hdl-collapsed") || "[]")); } catch (e) {}
+function buildPicker() {
+  const q = $("pfilter").value.trim().toLowerCase();
+  $("picker").innerHTML = groups.map((G, gi) => {
+    const subs = G.subs.map(S => {
+      const items = S.items.filter(it => !q || it.c.toLowerCase().includes(q) || it.n.toLowerCase().includes(q));
+      if (!items.length) return "";
+      return (S.s ? `<div class="sub">${esc(S.s)}</div>` : "") + `<div class="chips">${items.map(it =>
+        `<button type="button" class="chip" data-c="${esc(it.c)}" aria-pressed="false" title="${esc(it.n)}"><code>${esc(it.c)}</code><span>${esc(it.n)}</span></button>`).join("")}</div>`;
+    }).join("");
+    if (!subs) return "";
+    const open = q || !collapsed.has(G.g);
+    return `<div class="grp" data-g="${gi}"><button type="button" class="gh" aria-expanded="${!!open}">${open ? "▾" : "▸"} ${esc(GROUP_NAMES[G.g] || G.g)}<span class="cnt"></span></button><div class="body" ${open ? "" : "hidden"}>${subs}</div></div>`;
+  }).join("") || `<p class="empty">No halo matches "${esc(q)}".</p>`;
+  syncPicker();
+}
+function syncPicker() {
+  $("picker").querySelectorAll(".chip").forEach(b => { const on = rec.halos.includes(b.dataset.c); b.setAttribute("aria-pressed", on); b.classList.toggle("doubt", rec.doubtful.includes(b.dataset.c)); });
+  $("picker").querySelectorAll(".grp").forEach(g => {
+    const codes = new Set(groups[+g.dataset.g].subs.flatMap(s => s.items.map(i => i.c)));
+    const n = rec.halos.filter(c => codes.has(c)).length; g.querySelector(".cnt").textContent = n ? n + " picked" : "";
+  });
+}
+$("picker").addEventListener("click", e => {
+  const chip = e.target.closest(".chip"); if (chip) { toggleHalo(chip.dataset.c); return; }
+  const gh = e.target.closest(".gh"); if (!gh) return;
+  const G = groups[+gh.parentElement.dataset.g].g; collapsed.has(G) ? collapsed.delete(G) : collapsed.add(G);
+  try { localStorage.setItem("hdl-collapsed", JSON.stringify([...collapsed])); } catch (err) {}
+  buildPicker();
+});
+$("pfilter").addEventListener("input", buildPicker);
+$("collapse").addEventListener("click", () => {
+  const all = collapsed.size < groups.length; collapsed = all ? new Set(groups.map(g => g.g)) : new Set();
+  $("collapse").textContent = all ? "Expand all" : "Collapse all";
+  try { localStorage.setItem("hdl-collapsed", JSON.stringify([...collapsed])); } catch (err) {}
+  buildPicker();
+});
+
+// ---------- halo episodes: displays at several places judged to come from one weather situation ----------
+// Each display keeps its own record; rec.episode names the episode (E1, E2…), and the episodes collection holds its name, reason and chosen photo.
+let episodes = [], epEdit = null, pendingPartners = [];
+const EP_DAYS = 1, EP_KM = 3000;                                 // suggestions: dates within a day, places within this distance
+function epDist(a, b) {
+  if ([a.lat, a.lon, b.lat, b.lon].some(v => v === "" || v == null || isNaN(+v))) return null;
+  const r = Math.PI / 180, dl = (+b.lat - +a.lat) * r, dn = (+b.lon - +a.lon) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(+a.lat * r) * Math.cos(+b.lat * r) * Math.sin(dn / 2) ** 2;
+  return Math.round(12742 * Math.asin(Math.sqrt(h)));
+}
+const dayN = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? Date.parse(s + "T00:00:00Z") / 864e5 : null;
+function epCandidates() {
+  const a0 = dayN(rec.date); if (a0 === null) return [];
+  const a1 = dayN(rec.enddate) ?? a0;
+  return displays.filter(d => d.id !== current && !(rec.episode && d.episode === rec.episode) && !pendingPartners.includes(d.id)).map(d => {
+    const b0 = dayN(d.date); if (b0 === null) return null;
+    const b1 = dayN(d.enddate) ?? b0;
+    if (b0 > a1 + EP_DAYS || b1 < a0 - EP_DAYS) return null;
+    const km = epDist(rec, d); if (km !== null && km > EP_KM) return null;
+    return { d, km };
+  }).filter(Boolean).sort((x, y) => (x.km ?? 1e9) - (y.km ?? 1e9));
+}
+const epMembers = id => displays.filter(d => d.episode === id && d.id !== current);
+function nextEpisodeId() { return "E" + ([...episodes.map(e => e.id), ...displays.map(d => d.episode)].reduce((m, x) => Math.max(m, +String(x || "").replace(/^E/, "") || 0), 0) + 1); }
+function epDefaultName(list) {
+  const ds = list.map(d => d.date).filter(Boolean).sort(), cs = [...new Set(list.map(d => d.country).filter(Boolean))];
+  return [ds[0], cs.join(" and ")].filter(Boolean).join(", ");
+}
+function epPhotoOptions(list) {     // every picture of the episode's displays, as "display id|image file"
+  return list.flatMap(d => (d.items || []).filter(it => it.image).map(it => ({ v: `${d.id}|${it.image}`, t: `${d.id} · ${d.place || d.country || ""} · ${(it.by || []).join(", ") || "?"}${it.sim ? " (simulation)" : ""}` })));
+}
+function renderEpisode() {
+  const box = $("epbox"); if (!box || box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+  const lab = d => `<span class="epid">${esc(d.id)}</span> ${esc([d.place, d.country].filter(Boolean).join(", ") || "(no place)")} · ${esc(d.date || "")}`;
+  const kmTxt = d => { const k = epDist(rec, d); return k === null ? '<span class="km">distance unknown</span>' : `<span class="km">${k} km</span>`; };
+  let html = "";
+  if (rec.episode) {
+    const others = [...epMembers(rec.episode), ...pendingPartners.map(id => displays.find(d => d.id === id)).filter(Boolean)];
+    const self = { ...rec, id: current || nextId() }, e = epEdit || {};
+    html = `<div class="eprow"><span class="epid">${esc(rec.episode)}</span><b>${others.length + 1} places</b><button class="btn" type="button" id="epleave">Leave the episode</button></div>` +
+      (others.length ? others.map(d => `<div class="eprow">${lab(d)} ${kmTxt(d)}${pendingPartners.includes(d.id) ? ' <span class="hint">linked when you save</span>' : ""}</div>`).join("") : '<div class="hint">No other display in this episode yet.</div>') +
+      `<div class="row"><div class="f"><span class="lab">Episode name</span><input id="epname" value="${esc(e.name || "")}" placeholder="${esc(epDefaultName([self, ...others]))} (if left empty)"></div>
+        <div class="f"><span class="lab">Why one episode</span><input id="epreason" value="${esc(e.reason || "")}" placeholder="e.g. same cirrostratus sheet"></div></div>
+      <div class="f"><span class="lab">Episode photo</span><select id="epphoto"><option value="">the first place's map pop-up picture</option>${epPhotoOptions([self, ...others]).map(o => `<option value="${esc(o.v)}" ${e.photo === o.v ? "selected" : ""}>${esc(o.t)}</option>`).join("")}</select></div>`;
+  }
+  const cand = epCandidates();
+  html += cand.length ? `<div class="hint">${rec.episode ? "Other displays within a day of this one:" : "Displays within a day of this one, nearest first. Link the ones from the same episode:"}</div>` +
+      cand.slice(0, 8).map((c, i) => `<div class="eprow">${lab(c.d)} ${kmTxt(c.d)}${c.d.episode ? ` <span class="hint">in ${esc(c.d.episode)}</span>` : ""} <button class="btn" type="button" data-ep="${i}">${rec.episode ? "Add to this episode" : "Same episode"}</button></div>`).join("")
+    : rec.episode ? "" : `<div class="hint">${dayN(rec.date) === null ? "Enter the date to see displays that may belong to the same episode." : "No other display within a day of this one."}</div>`;
+  box.innerHTML = html;
+  box.querySelectorAll("button[data-ep]").forEach(b => b.addEventListener("click", () => epJoin(cand[+b.dataset.ep].d)));
+  if (!rec.episode) return;
+  $("epleave").addEventListener("click", () => { rec.episode = ""; epEdit = null; pendingPartners = []; changed(); renderEpisode(); });
+  [["epname", "name", "input"], ["epreason", "reason", "input"], ["epphoto", "photo", "change"]].forEach(([id, k, ev]) =>
+    $(id).addEventListener(ev, e => { epEdit = { ...(epEdit || {}), [k]: e.target.value, dirty: true }; changed(); }));
+}
+function epJoin(d) {
+  if (!rec.episode) {
+    if (d.episode) { rec.episode = d.episode; const e = episodes.find(x => x.id === d.episode); epEdit = e ? { name: e.name || "", reason: e.reason || "", photo: e.photo || "" } : null; }
+    else { rec.episode = nextEpisodeId(); epEdit = { name: "", reason: "", photo: "", dirty: true }; pendingPartners = [d.id]; }
+  } else if (d.episode && d.episode !== rec.episode) { setStatus(`Display ${d.id} is already in episode ${d.episode}. Leave this episode first if this display should join that one.`, true); return; }
+  else pendingPartners.push(d.id);
+  changed(); renderEpisode();
+}
+function epLoad() { const e = episodes.find(x => x.id === rec.episode); epEdit = e ? { name: e.name || "", reason: e.reason || "", photo: e.photo || "" } : null; }
+
+// ---------- record list and form ----------
+let metaLast = 0;                              // the highest display number ever given (meta/ids), so a deleted display's number is never given again
+function nextId() { return String(Math.max(metaLast, displays.reduce((m, d) => Math.max(m, +d.id || 0), 0)) + 1); }
+function renderList() {
+  const q = $("dfilter").value.trim().toLowerCase();
+  const list = displays.filter(d => !q || [d.id, d.place, d.country, d.date, d.episode, ...(d.observers || []), ...(d.halos || [])].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (+b.id) - (+a.id));
+  $("dlist").innerHTML = list.map(d => `<li><button type="button" data-id="${esc(d.id)}" aria-current="${current === d.id}"><span class="id">${esc(d.id)}</span>
+    <span class="pl">${esc([d.place, d.country].filter(Boolean).join(", ") || "(no place)")}</span><span class="dt">${esc(d.date || "no date")} · ${(d.halos || []).length} halos${d.episode ? ` · <span class="ep">${esc(d.episode)}</span>` : ""}</span></button></li>`).join("");
+  $("dempty").hidden = displays.length > 0;
+  $("dempty").textContent = displays.length ? "" : `No displays yet. The form is ready for display ${nextId()}: fill it in and press Save.`;
+}
+$("dlist").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) openDisplay(b.dataset.id); });
+$("dfilter").addEventListener("input", renderList);
+function fillForm(keepFocus) {
+  PLAIN.forEach(id => { if (!(keepFocus && document.activeElement === $(id))) $(id).value = rec[id] ?? ""; });
+  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode();
+}
+function openDisplay(id) {
+  if (dirty && !confirmLeave()) return;
+  $("pastenote").hidden = true;
+  const d = displays.find(x => x.id === id); if (!d) return;
+  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = "";
+  openedStamp = d.updated || ""; pendingPartners = []; epLoad();
+  $("ftitle").textContent = `Display ${id}`; $("fid").textContent = d.updated ? "saved " + d.updated.slice(0, 16).replace("T", " ") : "";
+  $("delbtn").hidden = !canWrite; $("delyes").hidden = true;
+  fillForm(); renderList(); setStatus("");
+}
+function startNew() {
+  if (dirty && !confirmLeave()) return;
+  $("pastenote").hidden = true;
+  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = "";
+  openedStamp = ""; pendingPartners = []; epEdit = null;
+  $("ftitle").textContent = `New display ${nextId()}`; $("fid").textContent = ""; $("delbtn").hidden = true; $("delyes").hidden = true;
+  fillForm(); renderList(); setStatus(""); $("date").focus();
+}
+let leaveWarned = false;
+function confirmLeave() {    // the viewer has no confirm(): first click warns, a second click goes ahead
+  if (leaveWarned) { leaveWarned = false; return true; }
+  leaveWarned = true; setStatus("Unsaved changes. Save first, or click again to leave without saving.", true);
+  setTimeout(() => leaveWarned = false, 6000); return false;
+}
+$("newbtn").addEventListener("click", startNew);
+function changed() {
+  dirty = true; leaveWarned = false; setStatus("Unsaved changes");
+  if (!$("delyes").hidden) { $("delyes").hidden = true; $("delbtn").hidden = false; }   // an edit calls off a delete that was not confirmed
+}
+let okTimer = null;
+function setStatus(t, err, ok) {
+  const s = $("status"); s.textContent = t; s.classList.toggle("err", !!err);
+  s.classList.remove("ok"); clearTimeout(okTimer);
+  if (ok) { void s.offsetWidth; s.classList.add("ok"); okTimer = setTimeout(() => s.classList.remove("ok"), 5000); }
+}
+const obsHTML = n => /^unknown$/i.test(String(n).trim()) ? "<i>unknown</i>" : esc(n);
+
+function normTime(s) {      // "2305" -> "23:05", "9" -> "09"; spans and a trailing Z kept; null if not a time
+  const m = s.trim().match(/^(\d{1,4}(?::\d{2})?)(?:\s*-\s*(\d{1,4}(?::\d{2})?))?\s*(z?)$/i);
+  if (!m) return null;
+  const one = x => {
+    if (x === undefined) return "";
+    let h, mi = null;
+    if (x.includes(":")) [h, mi] = x.split(":"); else if (x.length <= 2) h = x; else { h = x.slice(0, -2); mi = x.slice(-2); }
+    if (+h > 24 || (mi !== null && +mi > 59)) return null;
+    return h.padStart(2, "0") + (mi !== null ? ":" + mi : "");
+  };
+  const a = one(m[1]), b = one(m[2]);
+  if (a === null || b === null) return null;
+  return a + (b ? "-" + b : "") + (m[3] ? "Z" : "");
+}
+function validate() {
+  const p = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)) p.push("date as YYYY-MM-DD");
+  if (rec.enddate && !/^\d{4}-\d{2}-\d{2}$/.test(rec.enddate)) p.push("end date as YYYY-MM-DD");
+  if (rec.time.trim()) { const n = normTime(rec.time); if (n === null) p.push("time as 23:05, 2305 or 23, or a span like 10:30-14:15"); else rec.time = n; }
+  if (String(rec.maxsim ?? "").trim() && !/^\d+$/.test(String(rec.maxsim).trim())) p.push("most halos at the same time as a whole number");
+  if (rec.lat !== "" && !(Math.abs(+rec.lat) <= 90)) p.push("latitude between -90 and 90");
+  if (rec.lon !== "" && !(Math.abs(+rec.lon) <= 180)) p.push("longitude between -180 and 180");
+  if (!rec.place && !rec.country) p.push("a place or at least a country");
+  if (!rec.items.some(it => it.by.length)) p.push("the observer of at least one documentation item");
+  return p;
+}
+$("savebtn").addEventListener("click", async () => {
+  if (!db) { setStatus("The log is not connected, so nothing can be saved here.", true); return; }
+  // a name typed in an item's observer box but not yet confirmed with Enter is taken along
+  document.querySelectorAll("#items .item").forEach((el, i) => {
+    const inp = el.querySelector("input[data-k=by]"), it = rec.items[i];
+    if (!inp || !it || !inp.value.trim()) return;
+    inp.value.split(/[,;]/).map(s => s.trim()).filter(Boolean).forEach(nm => { if (!it.by.includes(nm)) it.by.push(nm); });
+    inp.value = "";
+  });
+  const p = validate(); if (p.length) { setStatus("Still needed: " + p.join(", ") + ".", true); return; }
+  // a display saved elsewhere after it was opened here (by Claude, or by this log open in another window) is not overwritten
+  const live = current && displays.find(x => x.id === current);
+  if (live && (live.updated || "") !== openedStamp) {
+    setStatus(`Display ${current} was changed elsewhere after you opened it (saved ${String(live.updated || "").slice(0, 16).replace("T", " ")}), so this save would undo that change. Note your edits, click the display in the list twice to load the newer version, and make them again.`, true); return;
+  }
+  const id = current || nextId();
+  rec.items.forEach(it => { if (it.shows && rec.halos.every(c => it.shows.includes(c))) it.shows = null; });
+  const now = new Date().toISOString();
+  const body = { ...rec, id, observers: observersOf(rec), lat: rec.lat === "" ? "" : +rec.lat, lon: rec.lon === "" ? "" : +rec.lon, updated: now };
+  // the date the display first entered the log (for the Atlas's Latest additions); displays saved before this have none
+  if (!body.created && !current) body.created = now;
+  $("savebtn").disabled = true; setStatus("Saving…");
+  const stampBefore = openedStamp; let savedMain = false; openedStamp = now;
+  try {
+    await db.collection("displays").doc(id).set(body);
+    savedMain = true;
+    if (+id > metaLast) { try { await db.collection("meta").doc("ids").set({ id: "ids", last: +id, updated: now }); metaLast = +id; } catch (e) {} }
+    // the episode: link the displays picked as partners, and keep the episode's own record (name, reason, photo)
+    for (const pid of pendingPartners) await db.collection("displays").doc(pid).update({ episode: body.episode, updated: now });
+    if (body.episode && (epEdit?.dirty || !episodes.some(e => e.id === body.episode))) {
+      const e = epEdit || {};
+      await db.collection("episodes").doc(body.episode).set({ id: body.episode, name: (e.name || "").trim(), reason: (e.reason || "").trim(), photo: e.photo || "", updated: now });
+    }
+    pendingPartners = []; if (epEdit) epEdit.dirty = false;
+    current = id; dirty = false; rec = body; renderEpisode();
+    $("ftitle").textContent = `Display ${id}`; $("delbtn").hidden = false; $("delyes").hidden = true; setStatus(`✓ Saved display ${id}`, false, true); $("pastenote").hidden = true;
+  } catch (e) {
+    if (!savedMain) openedStamp = stampBefore;
+    if (e.code === "invalid_argument") { canWrite = false; readOnly(); }
+    setStatus(e.code === "invalid_argument" ? "This log is read-only for you." : "Not saved: " + (e.message || e.code) + ". Try again.", true);
+  } finally { $("savebtn").disabled = false; }
+});
+$("delbtn").addEventListener("click", () => { $("delyes").hidden = false; $("delbtn").hidden = true; setStatus(`Delete display ${current}? This cannot be undone.`, true); });
+$("delyes").addEventListener("click", async () => {
+  const id = current;
+  try { await db.collection("displays").doc(id).delete(); dirty = false; setStatus(`Deleted display ${id}.`); startNew(); }
+  catch (e) { setStatus("Not deleted: " + (e.message || e.code), true); }
+});
+function readOnly() {
+  $("robanner").hidden = false; $("savebtn").hidden = true; $("delbtn").hidden = true; $("newbtn").hidden = true;
+  $("form").querySelectorAll("input,textarea,button").forEach(el => el.disabled = true);
+}
+
+// ---------- start ----------
+buildPicker(); startNew(); setStatus("Connecting to the log…");
+(async () => {
+  const timer = setTimeout(() => setStatus("The log can't be reached yet. Entries can't be saved until it connects.", true), 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(timer); setStatus("The log isn't available in this view. Open the page signed in to claude.ai to save displays.", true); return; }
+  const user = await claude.use("user");
+  if (user) { const w = await user.can("data.write"); if (w === false) { canWrite = false; readOnly(); } }
+  db.collection("displays").onSnapshot(snap => {
+    clearTimeout(timer);
+    displays = snap.docs.map(d => d.data()).filter(Boolean);
+    renderList();
+    // the open display was saved elsewhere: show the newer version, or warn when there are unsaved edits
+    const open = current && displays.find(x => x.id === current);
+    if (open && (open.updated || "") !== openedStamp) {
+      if (!dirty) { openDisplay(current); setStatus(`Display ${current} was updated elsewhere: showing the newer version.`); }
+      else setStatus(`Display ${current} was changed elsewhere while you were editing it. Saving would undo that change.`, true);
+    } else renderEpisode();
+    if (!current && !dirty) $("ftitle").textContent = `New display ${nextId()}`;
+    if (!snap.metadata.fromCache && $("status").textContent.startsWith("Connecting")) setStatus(displays.length ? `${displays.length} displays in the log.` : "Connected. The log is empty.");
+  }, e => { clearTimeout(timer); setStatus("The log stopped answering (" + e.code + "). Reload the page to reconnect.", true); });
+  db.collection("meta").onSnapshot(snap => {
+    const ids = snap.docs.map(d => d.data()).find(d => d && d.id === "ids");
+    metaLast = Math.max(metaLast, +(ids?.last || 0));
+    if (!current && !dirty) $("ftitle").textContent = `New display ${nextId()}`;
+  }, () => {});
+  db.collection("episodes").onSnapshot(snap => {
+    episodes = snap.docs.map(d => d.data()).filter(Boolean);
+    if (rec.episode && !(epEdit && epEdit.dirty)) epLoad();
+    renderEpisode();
+  }, () => {});
+})();
+</script>
