@@ -415,6 +415,7 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
     </div>
     <div class="controls" id="dispCtl" hidden>
       <div><h2>Show</h2><div class="dseg" id="dscope"><button type="button" data-v="recent" aria-pressed="true">Live map</button><button type="button" data-v="added" aria-pressed="false">Latest additions</button><button type="button" data-v="all" aria-pressed="false">All displays</button></div></div>
+      <label class="slider" for="dwin" id="dwinwrap"><span id="dwinlab"></span><input id="dwin" type="range" min="0" max="16" step="1" value="0"></label>
       <label class="slider" for="dq"><span>Search</span><input id="dq" class="dfind" type="search" placeholder="e.g. world firsts in Rovaniemi" autocomplete="off"><span class="dunder" id="dunder" hidden></span></label>
       <label class="slider" for="dy0" style="min-width:0"><span>From year</span><select id="dy0"></select></label>
       <label class="slider" for="dy1" style="min-width:0"><span>To year</span><select id="dy1"></select></label>
@@ -1755,7 +1756,12 @@ const D_CLASSES = ["plate", "random", "column", "Parry", "Tricker", "Lowitz"];  
 const D_LIGHT = { sun: "#ffa500", moon: "#cd9b9b", planet: "#b39ddb", fireball: "#3fb68b", artificial: "#4876ff" };
 const D_TEXT = { "#ffa500": "#1c2329", "#cd9b9b": "#1c2329", "#b39ddb": "#1c2329", "#3fb68b": "#1c2329", "#4876ff": "#ffffff", "#8d99a6": "#1c2329" };
 const D_MIXED = "#8d99a6";
-const D_TROPIC = 20, LIVE_DAYS = 30, LIVE_MIN = 20, PLACE_KM = 25, ADDED_N = 20;
+const D_TROPIC = 20, PLACE_KM = 25, ADDED_N = 20;
+// the Show slider: how many days back the Live map reaches, and how many displays Latest additions shows; beyond 90 days, the years
+const LIVE_STOPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 45, 60, 90], ADD_STOPS = [5, 10, 15, 20, 25, 30, 40, 50], LIVE_START_MIN = 10;
+let dDays = null, dAddN = ADDED_N, dScopeFromLink = null;   // dDays null: not chosen yet, so the page starts at the shortest stop holding LIVE_START_MIN displays
+try { const q = new URLSearchParams(location.search), dd = parseInt(q.get("days"), 10), la = parseInt(q.get("latest"), 10);
+  if (dd > 0) dDays = Math.min(dd, 90); if (la > 0) { dAddN = Math.min(la, 500); dScopeFromLink = "added"; } } catch (e) {}
 // a display's unit in the live and latest-additions views: an automatic camera's displays count as one
 // small line icons for the card's who and when (the flag already marks where)
 const ICO_WHO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 14.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/></svg>';
@@ -2455,6 +2461,9 @@ function openLinked(tries = 0) {
     const k = Math.max(1, Math.min(list.every(d => !d || !d._pos || d._pos.approx) ? 3 : 6, 0.45 / Math.max((x1 - x0) / W, (y1 - y0) / H, 0.0001)));   // a country-only place: the country, not a spot in it
     svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k));
   };
+  // a display outside what the map shows now (an older one on the Live map) switches the map to All displays, so its dot is there
+  const want = ep && EPIS.has(ep) ? EPIS.get(ep).members : id && DISP.some(d => d.id === id) ? [id] : [];
+  if (want.length && !want.every(m => dispSel.some(d => d.id === m))) { setScope("all"); dispUpdate(); }
   if (ep && EPIS.has(ep)) { show(EPIS.get(ep).members.map(m => DISP.find(d => d.id === m))); epPick(ep); }
   else if (id && DISP.some(d => d.id === id)) { show([DISP.find(d => d.id === id)]); dPick(id); }
 }
@@ -2533,29 +2542,27 @@ async function dispUpdate() {
   if (!linkDone) { linkDone = true; setTimeout(openLinked, 0); }
   dQ = parseQuery(dState.q);
   let pool = DISP;
-  if (dScope === "recent") {           // the last 30 days, but never fewer than the 20 latest displays
-    // an automatic camera counts as one display here; once in, it brings all its displays, from the whole period
-    const cut = new Date(Date.now() - LIVE_DAYS * 864e5).toISOString().slice(0, 10);
+  if (dScope === "recent") {           // the displays of the last dDays days (by their date, or end date); an automatic camera or a halo episode counts as one
     const byNew = DISP.slice().sort((a, b) => dKey(b).localeCompare(dKey(a)));
     const unitOf = dUnit;
-    const units = [], seen = new Set();
-    byNew.forEach(d => { const k = unitOf(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto && !dEp(d), ep: !!dEp(d) }); } });
-    const inWin = units.filter(u => (u.d.enddate || u.d.date) >= cut);
-    const chosen = inWin.length >= LIVE_MIN ? inWin : units.slice(0, LIVE_MIN), keys = new Set(chosen.map(u => u.k));
-    pool = byNew.filter(d => keys.has(unitOf(d)));
-    const cams = (chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "") + (chosen.some(u => u.ep) ? T("; a halo episode counts as one") : "");
-    dLiveNote = inWin.length >= LIVE_MIN ? T("the last {n} days", { n: LIVE_DAYS }) + cams
-      : chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: LIVE_MIN }) + (cams ? " " + T("(an automatic camera counting as one)") : "")
-      : T("the {n} latest displays", { n: chosen.length }) + (chosen.length ? T(", since {d}", { d: chosen[chosen.length - 1].d.date }) : "") + cams;
-    dLatest = byNew[0] || null;
+    const cutFor = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    const inWin = (d, cut) => (d.enddate || d.date || "") >= cut;
+    const unitsIn = cut => { const k = new Set(); byNew.forEach(d => { if (inWin(d, cut)) k.add(unitOf(d)); }); return k; };
+    if (dDays == null) { dDays = LIVE_STOPS.find(n => unitsIn(cutFor(n)).size >= LIVE_START_MIN) || LIVE_STOPS[LIVE_STOPS.length - 1]; dWinUI(); }
+    const cut = cutFor(dDays), keys = unitsIn(cut);
+    pool = byNew.filter(d => keys.has(unitOf(d)) && (inWin(d, cut) || dEp(d)));   // an episode comes whole; a camera brings only its days in the window
+    const cams = (pool.some(d => d.auto && !dEp(d)) ? T("; an automatic camera counts as one") : "") + (pool.some(d => dEp(d)) ? T("; a halo episode counts as one") : "");
+    const latest = byNew.find(d => d.date), span = dDays === 1 ? T("since yesterday") : T("the last {n} days", { n: dDays });
+    dLiveNote = keys.size ? span + " · " + T(keys.size === 1 ? "{n} display" : "{n} displays", { n: keys.size }) + cams
+      : T(dDays === 1 ? "nothing since yesterday; the latest display is from {d}, {p}" : "nothing in the last {n} days; the latest display is from {d}, {p}", { n: dDays, d: latest ? latest.date : "–", p: latest ? dName(latest) : "–" });
   } else if (dScope === "added") {     // the 20 displays most recently entered in the Log (by running number); an automatic camera counts as one
     const byAdded = DISP.slice().sort((a, b) => +b.id - +a.id);
     const units = [], seen = new Set();
     byAdded.forEach(d => { const k = dUnit(d); if (!seen.has(k)) { seen.add(k); units.push({ k, d, cam: !!d.auto && !dEp(d), ep: !!dEp(d) }); } });
-    const chosen = units.slice(0, ADDED_N), keys = new Set(chosen.map(u => u.k));
+    const chosen = units.slice(0, dAddN), keys = new Set(chosen.map(u => u.k));
     pool = byAdded.filter(d => keys.has(dUnit(d)));
     const cams = (chosen.some(u => u.cam) ? T("; an automatic camera counts as one") : "") + (chosen.some(u => u.ep) ? T("; a halo episode counts as one") : "");
-    dLiveNote = chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: ADDED_N }) + cams : T("the {n} displays most recently added to the log", { n: chosen.length }) + cams;
+    dLiveNote = chosen.length === units.length ? T("all {n} displays, as there are fewer than {m}", { n: pool.length, m: dAddN }) + cams : T("the {n} displays most recently added to the log", { n: chosen.length }) + cams;
   }
   dispSel = pool.filter(d => dPass(d, dQ));
   const off = dispSel.filter(d => !d._pos).length;
@@ -2564,8 +2571,28 @@ async function dispUpdate() {
   und.hidden = !dState.q.trim(); und.innerHTML = dQ.chips.length ? T("Searching for:") + " " + dQ.chips.map(c => `<span>${esc(c)}</span>`).join("") : "";
   dispDraw(); dispList(); dispCards();
 }
-function setScope(s) { dScope = s; document.querySelectorAll("#dscope button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === s)); }
-document.getElementById("dscope").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setScope(b.dataset.v); dispLoc = null; dispUpdate(); });
+function setScope(s) { dScope = s; document.querySelectorAll("#dscope button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === s)); dWinUI(); }
+document.getElementById("dscope").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setScope(b.dataset.v); dispLoc = null; dWinURL(); dispUpdate(); });
+// the Show slider follows the button: days back for the Live map, how many for Latest additions, nothing for All displays
+function dWinUI() {
+  const wrap = document.getElementById("dwinwrap"), inp = document.getElementById("dwin"), lab = document.getElementById("dwinlab");
+  wrap.hidden = dScope === "all";
+  const added = dScope === "added", stops = added ? ADD_STOPS : LIVE_STOPS, v = added ? dAddN : dDays;
+  inp.max = stops.length - 1;
+  let i = stops.findIndex(x => x >= (v || 0)); if (i < 0) i = stops.length - 1; inp.value = i;
+  inp.setAttribute("aria-valuetext", v == null ? "" : String(v));
+  lab.innerHTML = v == null ? T(added ? "Latest" : "Days back") : T(added ? "Latest: {n}" : "Days back: {n}", { n: `<b>${v}</b>` });
+}
+function dWinURL() {                           // the address carries the setting, so a link shares this view (?days=7, ?latest=10)
+  try { const u = new URL(location.href); u.searchParams.delete("days"); u.searchParams.delete("latest");
+    if (dScope === "recent" && dDays) u.searchParams.set("days", dDays); else if (dScope === "added") u.searchParams.set("latest", dAddN);
+    history.replaceState(null, "", u); } catch (e) {}
+}
+document.getElementById("dwin").addEventListener("input", e => {
+  const i = +e.target.value;
+  if (dScope === "added") dAddN = ADD_STOPS[i]; else dDays = LIVE_STOPS[i];
+  dWinUI(); dWinURL(); dispLoc = null; dispUpdate();
+});
 document.getElementById("dq").addEventListener("input", e => { dState.q = e.target.value; if (dState.q.trim() && dScope !== "all") setScope("all"); dispLoc = null; dispUpdate(); });
 ["dy0", "dy1"].forEach((id, k) => document.getElementById(id).addEventListener("change", e => { dState[k ? "y1" : "y0"] = +e.target.value || null; if (e.target.value) setScope("all"); dispLoc = null; dispUpdate(); }));
 [["dlight", "light"], ["dcloud", "cloud"]].forEach(([id, key]) => document.getElementById(id).addEventListener("click", e => {
@@ -2611,6 +2638,7 @@ load().catch(e => { const st = document.getElementById('status'); st.dataset.err
 }
 // the Atlas opens on the live map of displays; their small data file loads at once, the cloud data after the page
 setMode("displays");
+if (dScopeFromLink) setScope(dScopeFromLink); else dWinUI();
 // fetch the data only after the page itself has loaded, so it shows at once
 if (document.readyState === "complete") setTimeout(start, 0); else window.addEventListener("load", () => setTimeout(start, 0));
 </script>

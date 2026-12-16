@@ -402,9 +402,6 @@
   "; an automatic camera counts as one": "; una cámara automática cuenta como uno",
   "the last {n} days": "los últimos {n} días",
   "all {n} displays, as there are fewer than {m}": "los {n} despliegues, ya que hay menos de {m}",
-  "(an automatic camera counting as one)": "(una cámara automática cuenta como uno)",
-  "the {n} latest displays": "los {n} despliegues más recientes",
-  ", since {d}": ", desde el {d}",
   "the {n} displays most recently added to the log": "los {n} despliegues añadidos más recientemente al registro",
   "Live map: {n}": "Mapa en vivo: {n}",
   "Latest additions: {n}": "Últimas incorporaciones: {n}",
@@ -441,5 +438,12 @@
   "one or both there, not decided": "uno o ambos presentes, sin decidir",
   "Link to this display": "Enlace a este despliegue",
   "Link to this episode": "Enlace a este episodio",
-  "Link copied": "Enlace copiado"
+  "Link copied": "Enlace copiado",
+  "since yesterday": "desde ayer",
+  "Days back": "Días atrás",
+  "Days back: {n}": "Días atrás: {n}",
+  "Latest": "Últimos",
+  "Latest: {n}": "Últimos: {n}",
+  "nothing since yesterday; the latest display is from {d}, {p}": "nada desde ayer; el despliegue más reciente es del {d}, {p}",
+  "nothing in the last {n} days; the latest display is from {d}, {p}": "nada en los últimos {n} días; el despliegue más reciente es del {d}, {p}"
 }

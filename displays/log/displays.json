@@ -3021,7 +3021,7 @@
    "more": "",
    "nfc": [],
    "nfp": [],
-   "notes": "The Simulation attempt to determine whether the arc at the bottom is 24° tangent arc or lower deepcave Parry arc. The answer is inconclusive. Knowing exact sun elevation might help.  ",
+   "notes": "The simulation is an attempt to determine whether the arc at the bottom is 24° tangent arc or lower deepcave Parry arc. The answer is inconclusive. Knowing exact sun elevation might help.  ",
    "novel": [],
    "observers": [
     "francyele162"
@@ -3030,7 +3030,7 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-16T12:15:00.000Z",
+   "updated": "2026-12-16T12:41:14.782Z",
    "alts": [
     [
      "LDP",
@@ -3038,8 +3038,8 @@
     ]
    ],
    "vote": [],
-   "_version": 4,
-   "_updatedAt": "2026-12-16T12:15:00.000Z"
+   "_version": 5,
+   "_updatedAt": "2026-12-16T12:41:14.597566Z"
   }
  ]
 }
