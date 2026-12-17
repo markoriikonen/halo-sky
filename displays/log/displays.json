@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-12-17",
- "count": 45,
+ "count": 47,
  "records": [
   {
    "cloud": [
@@ -2913,6 +2913,7 @@
    "_updatedAt": "2026-12-12T09:35:00.000Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -2921,6 +2922,7 @@
    "country": "Colombia",
    "created": "2026-12-16T05:51:02.069Z",
    "date": "2025-02-08",
+   "distinct": [],
    "doubtful": [],
    "enddate": "",
    "episode": "",
@@ -2956,12 +2958,9 @@
    "lon": -72.9339,
    "maxsim": "",
    "more": "",
-   "nfc": [
-    "WA",
-    "W"
-   ],
+   "nfc": [],
    "nfp": [],
-   "notes": "Wegener, 9° column arcs show up in material from several people. Marked as national firsts, though very likely earlier ones exist.  ",
+   "notes": "",
    "novel": [],
    "observers": [
     "several observers"
@@ -2970,9 +2969,10 @@
    "place": "Sogamoso, Boyaca",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T07:05:00.000Z",
-   "_version": 3,
-   "_updatedAt": "2026-12-17T07:05:00.000Z"
+   "updated": "2026-12-17T07:39:42.229Z",
+   "vote": [],
+   "_version": 5,
+   "_updatedAt": "2026-12-17T07:39:42.694642Z"
   },
   {
    "auto": false,
@@ -3049,6 +3049,7 @@
    "country": "Colombia",
    "created": "2026-12-17T05:53:41.606Z",
    "date": "2017-02-16",
+   "distinct": [],
    "doubtful": [],
    "enddate": "",
    "episode": "",
@@ -3088,7 +3089,7 @@
     },
     {
      "by": [
-      "Noticias Caracol"
+      "unknown"
      ],
      "card": true,
      "image": "",
@@ -3118,16 +3119,139 @@
    "observers": [
     "Diego Melo Galindo",
     "José Omar Araque",
-    "Noticias Caracol"
+    "unknown"
    ],
    "onsurface": [],
    "place": "Sevilla, Valle del Cauca",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T06:21:02.755Z",
+   "updated": "2026-12-17T07:10:02.162Z",
+   "vote": [],
+   "_version": 3,
+   "_updatedAt": "2026-12-17T07:10:02.348114Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Colombia",
+   "created": "2026-12-17T07:38:48.281Z",
+   "date": "2024-02-27",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "IA",
+    "WA",
+    "CPC",
+    "TA",
+    "W"
+   ],
+   "id": "46",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133269781952479552",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 3.4103,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -76.581,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "WA",
+    "W"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "Cali",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-17T07:39:42.229Z",
    "vote": [],
    "_version": 2,
-   "_updatedAt": "2026-12-17T06:21:02.965111Z"
+   "_updatedAt": "2026-12-17T07:39:42.409118Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2026-12-17T07:47:01.113Z",
+   "date": "2023-12-02",
+   "distinct": [],
+   "doubtful": [
+    "35C"
+   ],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "IA",
+    "9CA",
+    "9CB",
+    "20C",
+    "46H",
+    "CPC",
+    "35C"
+   ],
+   "id": "47",
+   "items": [
+    {
+     "by": [
+      "Rafão Santos"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2132979994423144717",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -3.7172,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -38.5431,
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Rafão Santos"
+   ],
+   "onsurface": [],
+   "place": "Fortaleza",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-17T07:47:01.113Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2026-12-17T07:47:01.327401Z"
   }
  ]
 }
