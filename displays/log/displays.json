@@ -3381,7 +3381,15 @@
    "lon": "",
    "maxsim": "",
    "more": "",
-   "nfc": [],
+   "nfc": [
+    "9CA",
+    "9CB",
+    "20C",
+    "24CA",
+    "9H",
+    "20H",
+    "24H"
+   ],
    "nfp": [],
    "notes": "Franklin Fernandez informs on X this was seen in Caracas and the states of Miranda, Vargas, Carabobo, and Guárico.",
    "novel": [],
@@ -3392,10 +3400,10 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T10:42:51.524Z",
+   "updated": "2026-12-17T11:22:12.483Z",
    "vote": [],
-   "_version": 4,
-   "_updatedAt": "2026-12-17T10:42:50.944706Z"
+   "_version": 6,
+   "_updatedAt": "2026-12-17T11:22:11.891746Z"
   }
  ]
 }
