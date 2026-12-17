@@ -2370,7 +2370,7 @@ function haloChips(codes, isSure, groupOf, extra = () => "") {
   const done = new Set();
   return codes.map(c => {
     if (done.has(c)) return "";
-    const g = groupOf(c);
+    const g0 = groupOf(c), g = g0 && g0.slice().sort((x, y) => codes.indexOf(x) - codes.indexOf(y));   // a group's halos in the display's own order
     if (g) { g.forEach(x => done.add(x));
       return `<span class="alt" title="${T("one or both there, not decided")}">${g.map(x => `<em class="${isSure(x) ? "" : "doubt"}" title="${esc(x)}">${esc(hName(x))}${isSure(x) ? "" : " " + T("(uncertain)")}</em>`).join("<i>/</i>")}</span>`; }
     done.add(c);

@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-12-17",
- "count": 47,
+ "count": 49,
  "records": [
   {
    "cloud": [
@@ -3253,10 +3253,144 @@
    "place": "Fortaleza",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T07:51:25.430Z",
+   "updated": "2026-12-17T07:51:44.797Z",
    "vote": [],
-   "_version": 2,
-   "_updatedAt": "2026-12-17T07:51:25.586639Z"
+   "_version": 3,
+   "_updatedAt": "2026-12-17T07:51:44.980153Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Mexico",
+   "created": "2026-12-17T08:12:31.550Z",
+   "date": "2023-09-04",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "9CA",
+    "9CB",
+    "LHA",
+    "22H",
+    "TA",
+    "IA",
+    "MPC"
+   ],
+   "id": "48",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2132887926597972029",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-17T08:12:31.550Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2026-12-17T08:12:31.74919Z"
+  },
+  {
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ],
+    [
+     "20C",
+     "20H"
+    ],
+    [
+     "24CA",
+     "24H"
+    ]
+   ],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Venezuela",
+   "created": "2026-12-17T08:18:14.419Z",
+   "date": "2024-03-03",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "9CA",
+    "9CB",
+    "20C",
+    "24CA",
+    "MPC",
+    "9H",
+    "20H",
+    "24H"
+   ],
+   "id": "49",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2130990511972290830",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "Franklin Fernandez informs on X this was seen in Caracas and the states of Miranda, Vargas, Carabobo, and Guárico.",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-17T10:42:51.524Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-17T10:42:50.944706Z"
   }
  ]
 }
