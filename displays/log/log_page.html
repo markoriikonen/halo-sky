@@ -59,6 +59,7 @@ textarea { resize: vertical; min-height: 54px; }
 .pastenote { font-size: 12px; color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent, #1f5f8b); border-radius: 4px; padding: 6px 8px; }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
 .seg button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 4px 10px; }
+.nightline { font-size: 13px; color: var(--muted); margin: -4px 0 10px; } .nightline b { color: var(--ink, inherit); font-weight: 600; }
 .geo { font-size: 13px; color: var(--muted); margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .geo button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 3px 9px; font-size: 13px; color: var(--fg); }
 .geo a { color: inherit; }
@@ -168,6 +169,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div class="f"><label for="enddate">End date</label><input id="enddate" placeholder="if later" inputmode="numeric"></div>
         <div class="f"><label for="time">Time</label><input id="time" placeholder="e.g. 10:30-14:15"><span class="hint">local; 23:05, 2305 or 23; add Z for UTC</span></div>
       </div>
+      <div class="nightline" id="nightline" role="status" hidden></div>
       <div class="row">
         <div class="f"><label for="place">Place</label><input id="place"><div class="sugg" id="place-s" hidden></div></div>
         <div class="f"><label for="country">Country</label><input id="country"><div class="sugg" id="country-s" hidden></div></div>
@@ -541,9 +543,38 @@ async function geoLookup() {
   $(id).addEventListener("blur", () => setTimeout(hideSugg, 120));
 });
 
+// night displays carry a double date (the evening's and the morning's): with a night light source (moon, planet/star, fireball, lamp)
+// and no end date, the end date fills in as the next day, marked automatic; it goes again if the light becomes the sun. Typing an end date takes over.
+const NIGHT_LIGHTS = new Set(["moon", "planet", "fireball", "artificial"]);
+let endAuto = false;
+const nextDay = s => { const t = Date.parse(s + "T00:00:00Z"); return isNaN(t) ? "" : new Date(t + 864e5).toISOString().slice(0, 10); };
+function nightAuto() {
+  const night = NIGHT_LIGHTS.has(rec.light), ok = /^\d{4}-\d{2}-\d{2}$/.test(rec.date || "");
+  if (night && ok && (!rec.enddate || endAuto)) { rec.enddate = nextDay(rec.date); endAuto = true; $("enddate").value = rec.enddate; }
+  else if (!night && endAuto) { rec.enddate = ""; endAuto = false; $("enddate").value = ""; }
+  else if (night && !ok && endAuto) { rec.enddate = ""; $("enddate").value = ""; }
+  nightLine();
+}
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function nightLine() {                         // "Night of 27/28 November 2026", so a morning date typed by mistake shows at once
+  const el = $("nightline"), a = rec.date || "", b = rec.enddate || "";
+  const ok = x => /^\d{4}-\d{2}-\d{2}$/.test(x);
+  if (!NIGHT_LIGHTS.has(rec.light) || !ok(a)) { el.hidden = true; return; }
+  const [ay, am, ad] = a.split("-").map(Number);
+  let t;
+  if (!ok(b) || b <= a) t = `<b>A single date:</b> a night display carries the evening's and the morning's date, as in "night of 27/28".`;
+  else {
+    const [by, bm, bd] = b.split("-").map(Number), one = nextDay(a) === b;
+    const from = ay !== by ? `${ad} ${MONTHS[am - 1]} ${ay}` : am !== bm ? `${ad} ${MONTHS[am - 1]}` : `${ad}`;
+    t = one ? `Night of <b>${from}/${bd} ${MONTHS[bm - 1]} ${by}</b>` : `Nights from <b>${from} to ${bd} ${MONTHS[bm - 1]} ${by}</b>`;
+    if (endAuto) t += ` <span class="hint">(end date filled in for a night display; type over it for a longer one)</span>`;
+  }
+  el.innerHTML = t; el.hidden = false;
+}
+
 // plain fields
 const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "body", "maxsim", "more", "notes"];
-PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; changed(); if (id === "lat") renderPreview(); if (["date", "enddate", "lat", "lon"].includes(id)) renderEpisode(); }));
+PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; if (id === "enddate") endAuto = false; if (id === "date") nightAuto(); if (id === "enddate") nightLine(); changed(); if (id === "lat") renderPreview(); if (["date", "enddate", "lat", "lon"].includes(id)) renderEpisode(); }));
 $("lat").addEventListener("paste", e => {
   const t = (e.clipboardData || window.clipboardData).getData("text");
   const m = t.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
@@ -559,6 +590,7 @@ document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e
     if (key === "light" && rec.light === "artificial" && !rec.cloud.length && !rec.surface.length) rec.cloud = ["Ice fog"];
   } else rec[key] = rec[key].includes(b.dataset.v) ? rec[key].filter(x => x !== b.dataset.v) : [...rec[key], b.dataset.v];
   if (!(rec.cloud.length && rec.surface.length)) rec.onsurface = [];     // the per-halo mark only means something when both rows are ticked
+  if (key === "light") nightAuto();
   haloTokens();
   segs(); changed(); renderPreview();
 }));
@@ -840,13 +872,13 @@ $("dlist").addEventListener("click", e => { const b = e.target.closest("button[d
 $("dfilter").addEventListener("input", renderList);
 function fillForm(keepFocus) {
   PLAIN.forEach(id => { if (!(keepFocus && document.activeElement === $(id))) $(id).value = rec[id] ?? ""; });
-  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode(); renderDup();
+  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode(); renderDup(); nightLine();
 }
 function openDisplay(id) {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
   const d = displays.find(x => x.id === id); if (!d) return;
-  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]);
+  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]); endAuto = false;
   openedStamp = d.updated || ""; pendingPartners = []; epLoad();
   $("ftitle").textContent = `Display ${id}`; $("fid").textContent = d.updated ? "saved " + d.updated.slice(0, 16).replace("T", " ") : "";
   $("delbtn").hidden = !canWrite; $("delyes").hidden = true;
@@ -855,7 +887,7 @@ function openDisplay(id) {
 function startNew() {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
-  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]);
+  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]); endAuto = false;
   openedStamp = ""; pendingPartners = []; epEdit = null;
   $("ftitle").textContent = `New display ${nextId()}`; $("fid").textContent = ""; $("delbtn").hidden = true; $("delyes").hidden = true;
   fillForm(); renderList(); setStatus(""); $("date").focus();

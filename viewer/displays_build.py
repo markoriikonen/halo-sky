@@ -184,6 +184,9 @@ for m in missing:
     print(f"  missing picture: display {m[0]} item {m[1]}: {m[2]}")
 for m in firsts_odd:
     print("  firsts:", m)
+# night displays carry a double date (evening/morning); the Log fills the end date in, so a single date here was entered some other way
+one_night = [d["id"] for d in displays if d.get("light") in ("moon", "planet", "fireball", "artificial") and (not d.get("enddate") or d.get("enddate") == d.get("date"))]
+if one_night: print("  night displays with a single date (expected evening/morning):", ", ".join(one_night))
 if notes_untranslated:
     print("  notes without a current Spanish translation (displays/notes_es.json):", ", ".join(map(str, notes_untranslated)))
 if no_cc:
