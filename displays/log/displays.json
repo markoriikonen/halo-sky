@@ -3237,7 +3237,12 @@
    "lon": -38.5431,
    "maxsim": "",
    "more": "",
-   "nfc": [],
+   "nfc": [
+    "9CA",
+    "9CB",
+    "20C",
+    "35C"
+   ],
    "nfp": [],
    "notes": "",
    "novel": [],
@@ -3248,10 +3253,10 @@
    "place": "Fortaleza",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T07:47:01.113Z",
+   "updated": "2026-12-17T07:51:25.430Z",
    "vote": [],
-   "_version": 1,
-   "_updatedAt": "2026-12-17T07:47:01.327401Z"
+   "_version": 2,
+   "_updatedAt": "2026-12-17T07:51:25.586639Z"
   }
  ]
 }
