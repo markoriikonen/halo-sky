@@ -165,7 +165,7 @@ textarea { resize: vertical; min-height: 54px; }
     <div class="ro" id="robanner" hidden>You can view the log but not change it.</div>
     <div class="scroll"><form class="form" id="form" autocomplete="off">
       <div class="row">
-        <div class="f"><label for="date">Date</label><input id="date" placeholder="YYYY-MM-DD" inputmode="numeric"></div>
+        <div class="f"><label for="date">Date</label><input id="date" placeholder="YYYY-MM-DD or YYYYMMDD" inputmode="numeric"></div>
         <div class="f"><label for="enddate">End date</label><input id="enddate" placeholder="if later" inputmode="numeric"></div>
         <div class="f"><label for="time">Time</label><input id="time" placeholder="e.g. 10:30-14:15"><span class="hint">local; 23:05, 2305 or 23; add Z for UTC</span></div>
       </div>
@@ -574,7 +574,10 @@ function nightLine() {                         // "Night of 27/28 November 2026"
 
 // plain fields
 const PLAIN = ["date", "enddate", "time", "place", "country", "lat", "lon", "body", "maxsim", "more", "notes"];
-PLAIN.forEach(id => $(id).addEventListener("input", () => { rec[id] = $(id).value; if (id === "enddate") endAuto = false; if (id === "date") nightAuto(); if (id === "enddate") nightLine(); changed(); if (id === "lat") renderPreview(); if (["date", "enddate", "lat", "lon"].includes(id)) renderEpisode(); }));
+// a date typed without hyphens (20261127) becomes 2026-11-27 as soon as it is a real date
+const dashDate = v => { const m = /^(\d{4})(\d{2})(\d{2})$/.exec(String(v).trim()); if (!m) return null;
+  const t = Date.parse(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`); return isNaN(t) || new Date(t).toISOString().slice(0, 10) !== `${m[1]}-${m[2]}-${m[3]}` ? null : `${m[1]}-${m[2]}-${m[3]}`; };
+PLAIN.forEach(id => $(id).addEventListener("input", () => { if ((id === "date" || id === "enddate") && dashDate($(id).value)) $(id).value = dashDate($(id).value); rec[id] = $(id).value; if (id === "enddate") endAuto = false; if (id === "date") nightAuto(); if (id === "enddate") nightLine(); changed(); if (id === "lat") renderPreview(); if (["date", "enddate", "lat", "lon"].includes(id)) renderEpisode(); }));
 $("lat").addEventListener("paste", e => {
   const t = (e.clipboardData || window.clipboardData).getData("text");
   const m = t.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
@@ -928,7 +931,7 @@ function normTime(s) {      // "2305" -> "23:05", "9" -> "09"; spans and a trail
 }
 function validate() {
   const p = [];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)) p.push("date as YYYY-MM-DD");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)) p.push("date as YYYY-MM-DD or YYYYMMDD");
   if (rec.enddate && !/^\d{4}-\d{2}-\d{2}$/.test(rec.enddate)) p.push("end date as YYYY-MM-DD");
   if (rec.time.trim()) { const n = normTime(rec.time); if (n === null) p.push("time as 23:05, 2305 or 23, or a span like 10:30-14:15"); else rec.time = n; }
   if (String(rec.maxsim ?? "").trim() && !/^\d+$/.test(String(rec.maxsim).trim())) p.push("most halos at the same time as a whole number");
