@@ -3279,7 +3279,12 @@
     "22H",
     "TA",
     "IA",
-    "MPC"
+    "MPC",
+    "20C",
+    "35C",
+    "24CA",
+    "24CB",
+    "46H"
    ],
    "id": "48",
    "items": [
@@ -3289,7 +3294,7 @@
      ],
      "card": true,
      "image": "",
-     "link": "https://x.com/brossamadoz/status/2132887926597972029",
+     "link": "https://x.com/brossamadoz/status/2132923281900540144",
      "perm": "no",
      "pop": false,
      "shows": null
@@ -3303,7 +3308,7 @@
    "more": "",
    "nfc": [],
    "nfp": [],
-   "notes": "",
+   "notes": "As informed by Franklin Fernández on X: \"the event was recorded in Mexico City (Azcapotzalco, Iztapalapa); the State of Mexico (Toluca, Metepec, Lerma); Puebla (Amozoc); and Morelos (Cuernavaca).\"",
    "novel": [],
    "observers": [
     "unknown"
@@ -3312,10 +3317,10 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T08:12:31.550Z",
+   "updated": "2026-12-17T11:20:00.000Z",
    "vote": [],
-   "_version": 1,
-   "_updatedAt": "2026-12-17T08:12:31.74919Z"
+   "_version": 8,
+   "_updatedAt": "2026-12-17T11:20:00.000Z"
   },
   {
    "alts": [
