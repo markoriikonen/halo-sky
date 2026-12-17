@@ -284,9 +284,11 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 :root[data-theme="dark"] .dfirst .wf { color: #ee7b9c; } :root[data-theme="dark"] .dfirst .nf { color: #6cc28f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dfirst .wf { color: #ee7b9c; } :root:not([data-theme="light"]) .dfirst .nf { color: #6cc28f; } }
 .dhalos { display: flex; flex-wrap: wrap; gap: 3px; }
-.dhalos span { font: 12.5px var(--f-body); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 5px; }
-.dhalos span.doubt { border-style: dashed; color: var(--muted); }
-.dhalos span.alt { border-style: dashed; border-color: #8a7fd6; }
+/* halo chips: a certain halo has a full line, an uncertain one grey dashes, an either/or group purple dashes on a light purple tint.
+   The dashes are drawn (8 on, 5 off, whole dashes on every side), as the browser's own dashes are too short to tell apart. */
+.dhalos span { font: 12.5px var(--f-body); border: 2px solid currentColor; border-radius: 3px; padding: 1px 5px; }
+.dhalos span.doubt { color: var(--muted); border: 2px solid transparent; border-radius: 0; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' fill='%239aa3ab'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='15' y='0' width='2' height='2'/%3E%3Crect x='0' y='15' width='2' height='2'/%3E%3Crect x='15' y='15' width='2' height='2'/%3E%3Crect x='4.5' y='0' width='8' height='2'/%3E%3Crect x='4.5' y='15' width='8' height='2'/%3E%3Crect x='0' y='4.5' width='2' height='8'/%3E%3Crect x='15' y='4.5' width='2' height='8'/%3E%3C/svg%3E") 2 round; }
+.dhalos span.alt { border: 2px solid transparent; border-radius: 0; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' fill='%238a7fd6'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='15' y='0' width='2' height='2'/%3E%3Crect x='0' y='15' width='2' height='2'/%3E%3Crect x='15' y='15' width='2' height='2'/%3E%3Crect x='4.5' y='0' width='8' height='2'/%3E%3Crect x='4.5' y='15' width='8' height='2'/%3E%3Crect x='0' y='4.5' width='2' height='8'/%3E%3Crect x='15' y='4.5' width='2' height='8'/%3E%3C/svg%3E") 2 round; background: rgb(138 127 214 / .12); }
 .dperm { margin-top: 8px; font: 12px var(--f-code); } .dperm a { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); text-decoration: none; }
 .dperm a:hover span { text-decoration: underline; } .dperm svg { width: 13px; height: 13px; flex: none; }
 .dhalos span.alt em { font-style: normal; } .dhalos span.alt em.doubt { color: var(--muted); }
