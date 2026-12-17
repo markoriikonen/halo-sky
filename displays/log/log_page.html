@@ -140,6 +140,9 @@ textarea { resize: vertical; min-height: 54px; }
 .tok i, .preview i { font-style: italic; color: var(--muted); }
 .ro { background: var(--ice-soft); color: var(--ice-fg); padding: 8px 12px; font-size: 13px; }
 /* halo episode box */
+.dupbox { border: 1px solid rgb(197 139 0 / .75); background: rgb(255 190 0 / .12); border-radius: 6px; padding: 9px 10px; display: grid; gap: 6px; font-size: 13px; }
+.dupbox .eprow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .dupbox .btn { padding: 2px 8px; font-size: 12.5px; }
+.fnote { margin: 0 14px; padding: 8px 10px; border-radius: 6px; background: rgb(255 190 0 / .12); border: 1px solid rgb(197 139 0 / .75); font-size: 13px; display: grid; gap: 4px; }
 .epbox { border: 1px dashed var(--muted); border-radius: 6px; padding: 10px; display: grid; gap: 7px; background: var(--bg); }
 .epbox .eprow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; }
 .epbox .eprow .btn { padding: 2px 8px; font-size: 12.5px; }
@@ -174,6 +177,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div class="f"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="e.g. 25.73"></div>
       </div>
       <div class="geo" id="geo" role="status" hidden></div>
+      <div class="dupbox" id="dupbox" role="status" hidden></div>
       <div class="row">
         <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
           <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
@@ -205,6 +209,7 @@ textarea { resize: vertical; min-height: 54px; }
         <span class="hint">Displays at other places that you judge to come from the same weather situation on the same day or night: the same cirrostratus sheet, the same ice fog night in the same air mass. Each place keeps its own record; on the Atlas the linked displays also get a shared episode card.</span></div>
       <div class="f"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
     </form></div>
+    <div class="fnote" id="fnote" role="status" hidden></div>
     <div class="bar">
       <span class="status" id="status" role="status">Connecting to the log…</span>
       <button class="btn danger" id="delbtn" type="button" hidden>Delete</button>
@@ -234,7 +239,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": 
 let db = null, canWrite = true, displays = [], current = null, dirty = false;
 let openedStamp = "";      // the open display's saved time when it was opened: a newer save elsewhere is never overwritten
 const blank = () => ({ id: null, date: "", enddate: "", time: "", place: "", country: "", lat: "", lon: "", light: "sun", lightsub: "", body: "",
-  cloud: [], surface: [], onsurface: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false, episode: "", alts: [], vote: [] });
+  cloud: [], surface: [], onsurface: [], halos: [], doubtful: [], novel: [], nfc: [], nfp: [], items: [blankItem()], maxsim: "", more: "", notes: "", auto: false, episode: "", alts: [], vote: [], distinct: [] });
 const blankItem = () => ({ by: [], link: "", image: "", perm: "", shows: null, card: true, pop: false });   // shows null = all halos
 // earlier records kept documentation, links and image on the display itself: turn them into items
 function migrate(d) {
@@ -737,6 +742,88 @@ function epJoin(d) {
 }
 function epLoad() { const e = episodes.find(x => x.id === rec.episode); epEdit = e ? { name: e.name || "", reason: e.reason || "", photo: e.photo || "" } : null; }
 
+// ---------- the same display entered twice ----------
+// a display on the same date (a day either way when both are at night) that is within DUP_KM, in the same country without coordinates,
+// or by the same observer anywhere; a pair marked "Not the same display" is kept in the field distinct and not shown again
+const DUP_KM = 150, NIGHT = new Set(["moon", "planet", "fireball", "artificial"]), NOBODY = new Set(["", "unknown", "several observers"]);
+function dupCandidates() {
+  const a0 = dayN(rec.date); if (a0 === null) return [];
+  const a1 = dayN(rec.enddate) ?? a0, mine = new Set(observersOf(rec).map(o => String(o).trim().toLowerCase()).filter(o => !NOBODY.has(o)));
+  const ok = new Set(rec.distinct || []);
+  return displays.filter(d => d.id !== current && !ok.has(d.id) && !(current && (d.distinct || []).includes(current)) && !(rec.episode && d.episode === rec.episode)).map(d => {
+    if (rec.light && d.light && rec.light !== d.light) return null;          // sun and moon at one place are two displays
+    const b0 = dayN(d.date); if (b0 === null) return null;
+    const b1 = dayN(d.enddate) ?? b0, tol = NIGHT.has(rec.light) && NIGHT.has(d.light) ? 1 : 0;
+    if (b0 > a1 + tol || b1 < a0 - tol) return null;
+    const same = (d.observers || []).filter(o => mine.has(String(o).trim().toLowerCase())), km = epDist(rec, d);
+    if (same.length) return { d, why: "same observer: " + same.join(", ") + (km !== null ? `, ${km} km away` : "") };
+    if (km !== null && km <= DUP_KM) return { d, why: `${km} km away` };
+    if (km === null && d.country && rec.country && d.country.trim().toLowerCase() === rec.country.trim().toLowerCase()) return { d, why: "same country, no exact location" };
+    return null;
+  }).filter(Boolean);
+}
+function renderDup() {
+  const box = $("dupbox"); if (!box) return;
+  const c = dupCandidates();
+  box.hidden = !c.length;
+  box.innerHTML = !c.length ? "" : "<b>Already in the log? A display of the same day:</b>" + c.map(x =>
+    `<div class="eprow"><span class="epid">${esc(x.d.id)}</span> ${esc([x.d.place, x.d.country].filter(Boolean).join(", ") || "(no place)")} · ${esc(x.d.date || "")}${x.d.auto ? " · automatic camera" : ""} · ${esc(x.why)}
+      <button class="btn" type="button" data-open="${esc(x.d.id)}">Open it</button><button class="btn" type="button" data-notsame="${esc(x.d.id)}">Not the same display</button></div>`).join("") +
+    '<div class="hint">If it is the same display, add this material to that entry as a documentation item instead.</div>';
+  box.querySelectorAll("button[data-open]").forEach(b => b.addEventListener("click", () => openDisplay(b.dataset.open)));
+  box.querySelectorAll("button[data-notsame]").forEach(b => b.addEventListener("click", () => { rec.distinct = [...new Set([...(rec.distinct || []), b.dataset.notsame])]; changed(); }));
+}
+
+// ---------- firsts: the earlier display keeps the flag ----------
+// for one halo, in one country (national) or anywhere (world): when an earlier display has the same first for certain, a later one loses it.
+// Uncertain firsts before the certain one stay (a run of equivocal firsts); displays of the same date are left alone. The changes are listed under the form.
+const FIRST_KINDS = [["nfc", "national first", d => String(d.country || "").trim().toLowerCase()], ["novel", "world first", () => "world"]];
+const sureIn = (d, c) => (d.halos || []).includes(c) && !(d.doubtful || []).includes(c) && !altsOf(d).some(g => g.includes(c));
+const placeOf = d => [d.place, d.country].filter(Boolean).join(", ") || "(no place)";
+const hn = c => FORM[c]?.n || c;
+function firstsBefore(r) {                     // this display is later: its flags that an earlier display holds for certain go, before saving
+  const notes = [];
+  for (const [k, label, scope] of FIRST_KINDS) {
+    const where = scope(r); if (!where || !r.date) continue;
+    r[k] = (r[k] || []).filter(c => {
+      const e = displays.find(d => d.id !== current && scope(d) === where && d.date && d.date < r.date && (d[k] || []).includes(c) && sureIn(d, c));
+      if (e) notes.push(`Not saved as ${label}: ${hn(c)}. Display ${e.id} (${placeOf(e)}, ${e.date}) has it earlier.`);
+      return !e;
+    });
+    (r[k] || []).forEach(c => {                // an earlier display with the halo for certain but without the flag: only a note
+      const e = displays.find(d => d.id !== current && scope(d) === where && d.date && d.date < r.date && sureIn(d, c) && !(d[k] || []).includes(c));
+      if (e) notes.push(`Display ${e.id} (${placeOf(e)}, ${e.date}) has the ${hn(c)} earlier, without the ${label} flag. Is that the first?`);
+    });
+  }
+  return notes;
+}
+async function firstsAfter(body, now) {        // this display is earlier: later displays lose the same first
+  const notes = [], upd = new Map();
+  for (const [k, label, scope] of FIRST_KINDS) {
+    const where = scope(body); if (!where || !body.date) continue;
+    for (const c of body[k] || []) {
+      if (!sureIn(body, c)) continue;
+      displays.filter(d => d.id !== body.id && scope(d) === where && d.date && d.date > body.date && (d[k] || []).includes(c)).forEach(d => {
+        const u = upd.get(d.id) || { d, f: {}, gone: {} };
+        u.f[k] = (u.f[k] || d[k]).filter(x => x !== c); (u.gone[label] = u.gone[label] || []).push(hn(c)); upd.set(d.id, u);
+      });
+    }
+  }
+  for (const u of upd.values()) {
+    await db.collection("displays").doc(u.d.id).update({ ...u.f, updated: now });
+    const what = Object.entries(u.gone).map(([label, hs]) => `${label}${hs.length > 1 ? "s" : ""} ${hs.length > 1 ? hs.slice(0, -1).join(", ") + " and " + hs[hs.length - 1] : hs[0]}`).join("; ");
+    notes.push(`Took the ${what} off display ${u.d.id} (${placeOf(u.d)}, ${u.d.date}): this display is earlier.`);
+  }
+  for (const [k, label, scope] of FIRST_KINDS) {   // later displays that flag a halo this display has for certain but does not flag: only a note
+    const where = scope(body); if (!where || !body.date) continue;
+    displays.filter(d => d.id !== body.id && scope(d) === where && d.date && d.date > body.date).forEach(d =>
+      (d[k] || []).filter(c => sureIn(body, c) && !(body[k] || []).includes(c)).forEach(c =>
+        notes.push(`Display ${d.id} (${placeOf(d)}, ${d.date}) has the ${hn(c)} as ${label}, but this display has it earlier. Mark it here if this is the first.`)));
+  }
+  return notes;
+}
+function showNotes(list) { const n = $("fnote"); n.hidden = !list.length; n.innerHTML = list.map(t => `<div>${esc(t)}</div>`).join(""); }
+
 // ---------- record list and form ----------
 let metaLast = 0;                              // the highest display number ever given (meta/ids), so a deleted display's number is never given again
 function nextId() { return String(Math.max(metaLast, displays.reduce((m, d) => Math.max(m, +d.id || 0), 0)) + 1); }
@@ -753,13 +840,13 @@ $("dlist").addEventListener("click", e => { const b = e.target.closest("button[d
 $("dfilter").addEventListener("input", renderList);
 function fillForm(keepFocus) {
   PLAIN.forEach(id => { if (!(keepFocus && document.activeElement === $(id))) $(id).value = rec[id] ?? ""; });
-  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode();
+  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode(); renderDup();
 }
 function openDisplay(id) {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
   const d = displays.find(x => x.id === id); if (!d) return;
-  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = "";
+  rec = { ...blank(), ...migrate(structuredClone(d)) }; current = id; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]);
   openedStamp = d.updated || ""; pendingPartners = []; epLoad();
   $("ftitle").textContent = `Display ${id}`; $("fid").textContent = d.updated ? "saved " + d.updated.slice(0, 16).replace("T", " ") : "";
   $("delbtn").hidden = !canWrite; $("delyes").hidden = true;
@@ -768,7 +855,7 @@ function openDisplay(id) {
 function startNew() {
   if (dirty && !confirmLeave()) return;
   $("pastenote").hidden = true;
-  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = "";
+  rec = blank(); current = null; dirty = false; $("geo").hidden = true; geoFilled = ""; showNotes([]);
   openedStamp = ""; pendingPartners = []; epEdit = null;
   $("ftitle").textContent = `New display ${nextId()}`; $("fid").textContent = ""; $("delbtn").hidden = true; $("delyes").hidden = true;
   fillForm(); renderList(); setStatus(""); $("date").focus();
@@ -781,6 +868,7 @@ function confirmLeave() {    // the viewer has no confirm(): first click warns, 
 }
 $("newbtn").addEventListener("click", startNew);
 function changed() {
+  renderDup();
   dirty = true; leaveWarned = false; setStatus("Unsaved changes");
   if (!$("delyes").hidden) { $("delyes").hidden = true; $("delbtn").hidden = false; }   // an edit calls off a delete that was not confirmed
 }
@@ -834,6 +922,7 @@ $("savebtn").addEventListener("click", async () => {
     setStatus(`Display ${current} was changed elsewhere after you opened it (saved ${String(live.updated || "").slice(0, 16).replace("T", " ")}), so this save would undo that change. Note your edits, click the display in the list twice to load the newer version, and make them again.`, true); return;
   }
   const id = current || nextId();
+  const fnotes = firstsBefore(rec);
   rec.items.forEach(it => { if (it.shows && rec.halos.every(c => it.shows.includes(c))) it.shows = null; });
   const now = new Date().toISOString();
   const body = { ...rec, id, observers: observersOf(rec), lat: rec.lat === "" ? "" : +rec.lat, lon: rec.lon === "" ? "" : +rec.lon, updated: now };
@@ -852,7 +941,8 @@ $("savebtn").addEventListener("click", async () => {
       await db.collection("episodes").doc(body.episode).set({ id: body.episode, name: (e.name || "").trim(), reason: (e.reason || "").trim(), photo: e.photo || "", updated: now });
     }
     pendingPartners = []; if (epEdit) epEdit.dirty = false;
-    current = id; dirty = false; rec = body; renderEpisode();
+    try { fnotes.push(...await firstsAfter(body, now)); } catch (e) { fnotes.push("Firsts of later displays not checked: " + (e.message || e.code)); }
+    current = id; dirty = false; rec = body; renderEpisode(); haloTokens(); renderDup(); showNotes(fnotes);
     $("ftitle").textContent = `Display ${id}`; $("delbtn").hidden = false; $("delyes").hidden = true; setStatus(`✓ Saved display ${id}`, false, true); $("pastenote").hidden = true;
   } catch (e) {
     if (!savedMain) openedStamp = stampBefore;

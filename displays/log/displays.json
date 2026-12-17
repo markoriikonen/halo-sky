@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-16",
- "count": 44,
+ "exported": "2026-12-17",
+ "count": 45,
  "records": [
   {
    "cloud": [
@@ -2958,9 +2958,7 @@
    "more": "",
    "nfc": [
     "WA",
-    "W",
-    "9CA",
-    "9CB"
+    "W"
    ],
    "nfp": [],
    "notes": "Wegener, 9° column arcs show up in material from several people. Marked as national firsts, though very likely earlier ones exist.  ",
@@ -2972,9 +2970,9 @@
    "place": "Sogamoso, Boyaca",
    "surface": [],
    "time": "",
-   "updated": "2026-12-16T05:53:23.543Z",
-   "_version": 2,
-   "_updatedAt": "2026-12-16T05:53:22.792607Z"
+   "updated": "2026-12-17T07:05:00.000Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-17T07:05:00.000Z"
   },
   {
    "auto": false,
@@ -3040,6 +3038,96 @@
    "vote": [],
    "_version": 5,
    "_updatedAt": "2026-12-16T12:41:14.597566Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Colombia",
+   "created": "2026-12-17T05:53:41.606Z",
+   "date": "2017-02-16",
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "IA",
+    "9CA",
+    "9CB",
+    "24CA",
+    "24CB",
+    "20C",
+    "35C"
+   ],
+   "id": "45",
+   "items": [
+    {
+     "by": [
+      "Diego Melo Galindo"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133175390336106731",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "José Omar Araque"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133175390336106731",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Noticias Caracol"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133175390336106731",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 4.1935,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -75.8883,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "9CA",
+    "9CB",
+    "24CA",
+    "24CB",
+    "20C",
+    "35C"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Diego Melo Galindo",
+    "José Omar Araque",
+    "Noticias Caracol"
+   ],
+   "onsurface": [],
+   "place": "Sevilla, Valle del Cauca",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-17T06:21:02.755Z",
+   "vote": [],
+   "_version": 2,
+   "_updatedAt": "2026-12-17T06:21:02.965111Z"
   }
  ]
 }
