@@ -445,5 +445,7 @@
   "Latest": "Últimos",
   "Latest: {n}": "Últimos: {n}",
   "nothing since yesterday; the latest display is from {d}, {p}": "nada desde ayer; el despliegue más reciente es del {d}, {p}",
-  "nothing in the last {n} days; the latest display is from {d}, {p}": "nada en los últimos {n} días; el despliegue más reciente es del {d}, {p}"
+  "nothing in the last {n} days; the latest display is from {d}, {p}": "nada en los últimos {n} días; el despliegue más reciente es del {d}, {p}",
+  "open these {n} as cards": "abrir estos {n} como fichas",
+  "open the first {n} as cards": "abrir los {n} primeros como fichas"
 }

@@ -2334,7 +2334,7 @@ function openLoc(c) {
   document.getElementById("cards").parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function dPick(id) {
-  dispPicked = dispPicked.filter(x => x !== id); dispPicked.unshift(id); dispPicked = dispPicked.slice(0, 8);
+  dispPicked = dispPicked.filter(x => x !== id); dispPicked.unshift(id); dispPicked = dispPicked.slice(0, CARD_MAX);
   dispCards(); dispList();
   document.getElementById("cards").parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -2536,6 +2536,11 @@ function dispList() {
   body.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => dPick(tr.dataset.id)));
   document.getElementById("displisth").innerHTML = dispLoc ? `${T("Displays at {p}: {n}", { p: esc(dispLoc.title), n: list.length })} <button type="button" class="linkbtn" id="dlistall">${T("show the whole list")}</button>` : (dScope === "recent" ? T("Displays: {n} recent", { n: list.length }) : dScope === "added" ? T("Displays: {n}, latest additions first", { n: list.length }) : T("Displays: {n} of {t}", { n: list.length, t: DISP.length }));
   const all = document.getElementById("dlistall"); if (all) all.addEventListener("click", () => { dispLoc = null; dispCards(); dispList(); });
+  const n = Math.min(searchUnits.length, SEARCH_MAX);
+  if (!dispLoc && searchUnits.length > SEARCH_OPEN && !searchUnits.slice(0, n).every(x => dispPicked.includes(x))) {
+    document.getElementById("displisth").insertAdjacentHTML("beforeend", ` <button type="button" class="linkbtn" id="dlistcards">${searchUnits.length > SEARCH_MAX ? T("open the first {n} as cards", { n }) : T("open these {n} as cards", { n })}</button>`);
+    document.getElementById("dlistcards").addEventListener("click", () => { openSearchCards(); dispCards(); dispList(); document.getElementById("cards").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  }
 }
 let dQ = parseQuery("");
 async function dispUpdate() {
@@ -2583,7 +2588,33 @@ async function dispUpdate() {
   document.getElementById("maptitle").textContent = (dScope === "recent" ? T("Live map: {n}", { n: dLiveNote }) : dScope === "added" ? T("Latest additions: {n}", { n: dLiveNote }) : T("All displays: {n} of {t} shown", { n: dispSel.length, t: DISP.length })) + (off ? " " + T("({n} without a location)", { n: off }) : "");
   const und = document.getElementById("dunder");
   und.hidden = !dState.q.trim(); und.innerHTML = dQ.chips.length ? T("Searching for:") + " " + dQ.chips.map(c => `<span>${esc(c)}</span>`).join("") : "";
+  searchCards();
   dispDraw(); dispList(); dispCards();
+}
+// a search opens the cards of what it finds when that is a handful (SEARCH_OPEN or fewer; an episode whose places are all found counts as one);
+// more results get a button over the list that opens up to SEARCH_MAX of them. Only cards a search opened are closed again by the next search or by clearing it;
+// cards the visitor opened stay.
+const SEARCH_OPEN = 3, SEARCH_MAX = 20, CARD_MAX = 24;
+let searchPicked = [], searchUnits = [], searchQ = "";
+function searchCards() {
+  const q = dState.q.trim();
+  if (q === searchQ) return;                     // the same search (a scope or year change redraws): leave the cards as they are
+  searchQ = q;
+  dispPicked = dispPicked.filter(x => !searchPicked.includes(x)); searchPicked = []; searchUnits = [];
+  if (!q || !dispSel.length) return;
+  const found = new Set(dispSel.map(d => d.id)), done = new Set();
+  dispSel.slice().sort((a, b) => dKey(b).localeCompare(dKey(a))).forEach(d => {
+    if (done.has(d.id)) return;
+    const e = dEp(d);
+    if (e && e.members.every(m => found.has(m))) { e.members.forEach(m => done.add(m)); searchUnits.push("ep:" + d.episode); }
+    else { done.add(d.id); searchUnits.push(d.id); }
+  });
+  if (searchUnits.length <= SEARCH_OPEN) openSearchCards();
+}
+function openSearchCards() {
+  const add = searchUnits.slice(0, SEARCH_MAX).filter(x => !dispPicked.includes(x));
+  searchPicked = [...searchPicked, ...add];
+  dispPicked = [...add, ...dispPicked].slice(0, CARD_MAX);
 }
 function setScope(s) { dScope = s; document.querySelectorAll("#dscope button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === s)); dWinUI(); }
 document.getElementById("dscope").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setScope(b.dataset.v); dispLoc = null; dWinURL(); dispUpdate(); });

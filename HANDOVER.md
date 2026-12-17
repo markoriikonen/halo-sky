@@ -175,3 +175,6 @@ Marko is building naming alternatives as spreadsheets, one workbook per group: o
 ## Night displays: the double date (17 Dec 2026)
 - Tradition (Marko): a night display always carries a double date, the evening's and the morning's, however short the display, so the date alone says which night (and that it was at night). All night displays in the Log are double-dated.
 - In the Log, a night light source (moon, planet/star, fireball, lamp) with no end date fills the end date in as the next day, marked automatic; it goes again if the light becomes the sun; typing an end date takes over (several nights). A readout under the date row says "Night of 27/28 November 2026" (or "Nights from … to …"), so a morning date typed by mistake shows at once; a night display left with a single date says so there. The build lists night displays with a single date.
+
+## Search and cards (17 Dec 2026)
+- A search opens the cards of what it finds when that is 3 or fewer (`SEARCH_OPEN`; an episode whose places are all found counts as one and opens as the episode card). More results: the list header gets "open these N as cards" (at most 20, `SEARCH_MAX`, in list order). Only cards a search opened are closed by the next search or by clearing it; cards the visitor opened stay. Up to 24 cards can be open (`CARD_MAX`). A shaded row in the list is a display whose card is open.
