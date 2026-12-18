@@ -1726,7 +1726,7 @@ const sLab = () => { document.getElementById("sthrv").textContent = sThr + "%"; 
 sLab();
 
 // ===================== Country borders (Natural Earth 1:50 million via world-atlas; point-of-view versions at about the same detail) =====================
-let COUNTRIES = new Map();
+let COUNTRIES = new Map(), COUNTRY_ID = new Map();      // by name, and by ISO numeric code
 // Borders are Natural Earth's de facto ones; a visitor whose time zone belongs to a country with a Natural Earth
 // point-of-view version sees that country's own borders instead (?pov=chn etc. to try one, ?pov=none for de facto)
 const TZ_POV = __TZPOV__;
@@ -1748,7 +1748,7 @@ async function bordersLoad() {
     } catch (e) { /* no such version: keep the de facto borders */ }
     gBorders.datum(lines).attr("d", path);
     d3.select("#iBorders").attr("d", gBorders.attr("d"));
-    topojson.feature(T, T.objects.countries).features.forEach(f => COUNTRIES.set(f.properties.name.toLowerCase(), f));
+    topojson.feature(T, T.objects.countries).features.forEach(f => { COUNTRIES.set(f.properties.name.toLowerCase(), f); if (f.id) COUNTRY_ID.set(String(f.id), f); });
   } catch (e) { document.getElementById("bdon").parentElement.hidden = true; }
 }
 document.getElementById("bdon").addEventListener("change", e => gBorders.attr("hidden", e.target.checked ? null : true));
@@ -2038,7 +2038,7 @@ const dLabel = d => `${T("{n} halos", { n: hCount(d) })}${d.novel.length ? " ★
 const dYear = d => +String(d.date || "").slice(0, 4);
 function dPos(d) {
   if (d.lat !== "" && d.lon !== "" && d.lat != null && !isNaN(+d.lat)) return { ll: [+d.lon, +d.lat], approx: false };
-  const f = COUNTRIES.get(C_ALIAS[(d.country || "").toLowerCase()] || (d.country || "").toLowerCase());
+  const f = COUNTRIES.get(C_ALIAS[(d.country || "").toLowerCase()] || (d.country || "").toLowerCase()) || (d.bid && COUNTRY_ID.get(d.bid));
   if (!f) return null;
   let g = f.geometry;                                     // largest polygon, so overseas parts do not pull the centre
   if (g.type === "MultiPolygon") { let best = null, ba = -1; g.coordinates.forEach(c => { const a = d3.geoArea({ type: "Polygon", coordinates: c }); if (a > ba) { ba = a; best = c; } }); g = { type: "Polygon", coordinates: best }; }

@@ -31,6 +31,11 @@ def norm(n):
 CC = {norm(c["name"]): c["code"] for c in json.load(open(here / "countries_iso.json", encoding="utf-8"))}
 CC.update({"us": "us", "usa": "us", "united states": "us", "uk": "gb", "great britain": "gb", "england": "gb", "scotland": "gb",
            "wales": "gb", "czechia": "cz", "korea": "kr", "ivory coast": "ci", "the netherlands": "nl", "holland": "nl"})
+# every name the Log accepts (its places/countries.json, kept in displays/places) gets the same flag here
+for _k, _v in json.load(open(here.parent / "displays" / "places" / "countries.json", encoding="utf-8")).items():
+    CC.setdefault(norm(_k), _v.lower())
+# ISO numeric codes: the Atlas finds the outline of a country-only display by this when its name differs from the map's
+ISO_NUM = json.load(open(here / "iso_numeric.json", encoding="utf-8"))
 out_flags = site / "data" / "flags"
 out_flags.mkdir(parents=True, exist_ok=True)
 for old in out_flags.glob("*.svg"):
@@ -115,6 +120,8 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
     rec["items"] = items
     cc = CC.get(norm(d.get("country") or ""))
     rec["cc"] = cc
+    if cc and (d.get("lat") in ("", None) or d.get("lon") in ("", None)) and ISO_NUM.get(cc):
+        rec["bid"] = ISO_NUM[cc]
     if cc and (here / "flags" / f"{cc}.svg").exists():
         shutil.copy(here / "flags" / f"{cc}.svg", out_flags / f"{cc}.svg")
     elif d.get("country"):

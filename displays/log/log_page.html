@@ -63,6 +63,7 @@ textarea { resize: vertical; min-height: 54px; }
 .geo { font-size: 13px; color: var(--muted); margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .geo button { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 3px 9px; font-size: 13px; color: var(--fg); }
 .geo a { color: inherit; }
+.cwarn { color: var(--fg); margin: 0 0 10px; padding: 6px 9px; border: 1px solid rgb(197 139 0 / .9); background: rgb(255 190 0 / .16); border-radius: 6px; }
 .seg.sub, input.sub { margin-top: 6px; } .seg.sub button { font-size: 13px; padding: 3px 9px; }
 .b.surf { background: none; color: var(--muted); border: 1px solid var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--ice-soft); border-color: var(--ice); color: var(--ice-fg); font-weight: 600; }
@@ -175,6 +176,7 @@ textarea { resize: vertical; min-height: 54px; }
         <div class="f"><label for="place">Place</label><input id="place"><div class="sugg" id="place-s" hidden></div></div>
         <div class="f"><label for="country">Country</label><input id="country"><div class="sugg" id="country-s" hidden></div></div>
       </div>
+      <div class="geo cwarn" id="cwarn" role="status" hidden></div>
       <div class="row">
         <div class="f"><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="e.g. 66.50"><span class="hint">paste "66.5, 25.7" here to fill both</span></div>
         <div class="f"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="e.g. 25.73"></div>
@@ -492,7 +494,7 @@ $("place").addEventListener("input", e => {
 $("country").addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
   const list = q ? known("country").filter(c => c.toLowerCase().startsWith(q)).slice(0, 8) : [];
-  showSugg("country-s", list.map(c => ({ v: c, html: esc(c) })), it => { rec.country = it.v; $("country").value = it.v; changed(); hideSugg(); geoLookup(); });
+  showSugg("country-s", list.map(c => ({ v: c, html: esc(c) })), it => { rec.country = it.v; $("country").value = it.v; changed(); hideSugg(); geoLookup(); countryCheck(true); });
 });
 // ---------- coordinates from the place list (places/<letter>.json beside this page: countries-states-cities database, ODbL, and GeoNames, CC BY) ----------
 const gnorm = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
@@ -539,6 +541,38 @@ async function geoLookup() {
   box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const r = near[+b.dataset.i]; rec.place = r[0] + (sq ? "," + rest.join(",") : ""); use(r, true); }));
 }
 ["place", "country"].forEach(id => $(id).addEventListener("change", () => setTimeout(geoLookup, 150)));
+// country names: the Atlas knows a country by the names in places/countries.json (English names and a few common
+// variants). Any other name gets no flag on its national firsts, and a display without coordinates gets no dot.
+// A few places on the list have no outline on the Atlas map, so there a display needs its coordinates.
+const NO_SHAPE = new Set(["BQ", "BV", "CX", "CC", "GF", "GI", "GP", "MQ", "YT", "RE", "SJ", "TK", "TV", "UM"]);
+const lev = (a, b) => { const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
+  return d[b.length]; };
+const SMALL_W = new Set(["and", "of", "the", "da", "de", "du"]);
+const cTitle = k => known("country").find(c => gnorm(c) === k) || k.split(" ").map((w, i) => i && SMALL_W.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+async function countryProblem(c) {                // null when the Atlas knows the country, else { text, near }
+  c = String(c || "").trim(); if (!c) return null;
+  if (!CCMAP) CCMAP = await getJSON("places/countries.json") || {};
+  if (!Object.keys(CCMAP).length) return null;     // the list did not load: nothing to say
+  const q = gnorm(c), cc = CCMAP[q];
+  if (cc) return NO_SHAPE.has(cc) && rec.lat === "" && rec.lon === "" ? { text: `The Atlas map has no outline for ${c}, so without coordinates this display gets no dot.`, near: [] } : null;
+  const lim = Math.max(2, Math.round(q.length / 4)), best = new Map();
+  Object.keys(CCMAP).forEach(k => { const dd = q.length >= 3 && k.startsWith(q) ? 0 : lev(q, k); if (dd <= lim && (!best.has(CCMAP[k]) || dd < best.get(CCMAP[k])[1])) best.set(CCMAP[k], [k, dd]); });
+  const near = [...best.values()].sort((a, b) => a[1] - b[1]).slice(0, 4).map(x => cTitle(x[0]));
+  return { text: `${c} is not a country name the Atlas knows: its national firsts would get no flag, and without coordinates the display gets no dot.`, near };
+}
+async function countryCheck(force) {
+  const box = $("cwarn");
+  if (!force && document.activeElement === $("country")) return;     // not while the name is being typed
+  const pr = await countryProblem(rec.country);
+  if (!pr) { box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = esc(pr.text) + (pr.near.length ? " Did you mean: " + pr.near.map((n, i) => `<button type="button" data-i="${i}">${esc(n)}</button>`).join(" ") : pr.text.includes("outline") ? "" : " Use the country's English name.");
+  box.hidden = false;
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { rec.country = pr.near[+b.dataset.i]; $("country").value = rec.country; changed(); countryCheck(true); geoLookup(); }));
+}
+$("country").addEventListener("change", () => countryCheck(true));
+$("country").addEventListener("input", () => { $("cwarn").hidden = true; });
+["lat", "lon"].forEach(id => $(id).addEventListener("change", () => countryCheck()));
 ["place", "country"].forEach(id => {
   $(id).addEventListener("keydown", e => suggKeys(e));
   $(id).addEventListener("blur", () => setTimeout(hideSugg, 120));
@@ -876,7 +910,7 @@ $("dlist").addEventListener("click", e => { const b = e.target.closest("button[d
 $("dfilter").addEventListener("input", renderList);
 function fillForm(keepFocus) {
   PLAIN.forEach(id => { if (!(keepFocus && document.activeElement === $(id))) $(id).value = rec[id] ?? ""; });
-  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode(); renderDup(); nightLine();
+  segs(); haloTokens(); syncPicker(); renderPreview(); renderItems(); renderEpisode(); renderDup(); nightLine(); countryCheck();
 }
 function openDisplay(id) {
   if (dirty && !confirmLeave()) return;
@@ -959,6 +993,7 @@ $("savebtn").addEventListener("click", async () => {
   }
   const id = current || nextId();
   const fnotes = firstsBefore(rec);
+  try { const pr = await countryProblem(rec.country); if (pr) fnotes.unshift(pr.text + (pr.near.length ? ` Did you mean ${pr.near.join(" or ")}?` : "")); } catch (e) {}
   rec.items.forEach(it => { if (it.shows && rec.halos.every(c => it.shows.includes(c))) it.shows = null; });
   const now = new Date().toISOString();
   const body = { ...rec, id, observers: observersOf(rec), lat: rec.lat === "" ? "" : +rec.lat, lon: rec.lon === "" ? "" : +rec.lon, updated: now };
