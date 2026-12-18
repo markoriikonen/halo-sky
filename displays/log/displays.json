@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-12-18",
- "count": 52,
+ "count": 54,
  "records": [
   {
    "cloud": [
@@ -3596,6 +3596,142 @@
    "vote": [],
    "_version": 7,
    "_updatedAt": "2026-12-18T14:03:20.5Z"
+  },
+  {
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ]
+   ],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2026-12-18T14:16:07.342Z",
+   "date": "2019-08-16",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "TA",
+    "MPC",
+    "IA",
+    "9CA",
+    "9CB",
+    "9H",
+    "W",
+    "WA"
+   ],
+   "id": "53",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/severeweatherEU/status/1163183826434236420",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -8.11,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -42.9444,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "9CA",
+    "9CB",
+    "9H",
+    "W",
+    "WA"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "Canto do Buriti, Piauí",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-18T14:16:07.342Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2026-12-18T14:16:06.762149Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Ecuador",
+   "created": "2026-12-18T14:30:19.569Z",
+   "date": "2023-02-16",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "TA",
+    "IA",
+    "USP",
+    "MPC",
+    "W",
+    "LDP"
+   ],
+   "id": "54",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133910050200514801",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "W",
+    "USP",
+    "LDP"
+   ],
+   "nfp": [],
+   "notes": "Widely observed. Franklin Fernandez on X: \"...in both the highlands and the coastal region, notably Ambato (Tungurahua), Portoviejo, Manta, and Jipijapa (Manabí), as well as Buena Fe and Quevedo (Los Ríos).\"",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-18T14:36:00.000Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-18T14:36:00.5Z"
   }
  ]
 }

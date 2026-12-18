@@ -161,18 +161,20 @@ if episodes: print(f"  {len(episodes)} halo episode(s): " + "; ".join(f"{e['id']
 firsts_odd = []
 if alts_odd: print("  either/or groups trimmed (halos not in the display, or in two groups): displays", ", ".join(alts_odd))
 def _name(c): return (forms.get(c) or [c])[0]
+def _sure(d, c):                                      # as in the Log: a halo in an either/or group is not certain
+    return c in (d.get("halos") or []) and c not in (d.get("doubtful") or []) and not any(c in g for g in d.get("alts") or [] if len(g) > 1)
 for kind, key, scope in (("national first", "nfc", lambda d: d.get("country") or "?"), ("world first", "novel", lambda d: "world")):
     groups = {}
     for d in displays:
         for c in d.get(key) or []: groups.setdefault((scope(d), c), []).append(d)
     for (where, c), ds in groups.items():
-        sure = [d for d in ds if c not in (d.get("doubtful") or [])]
+        sure = [d for d in ds if _sure(d, c)]
         if len(sure) > 1: firsts_odd.append(f"{_name(c)}: more than one certain {kind} ({where}): displays {', '.join(d['id'] for d in sure)}")
         if sure:
             later = [d for d in ds if d not in sure and (d.get("date") or "") > (sure[0].get("date") or "")]
             if later: firsts_odd.append(f"{_name(c)}: uncertain {kind} after the certain one ({where}): displays {', '.join(d['id'] for d in later)} after {sure[0]['id']}")
         for d in ds:
-            earlier = [e for e in displays if e is not d and scope(e) == where and c in (e.get("halos") or []) and c not in (e.get("doubtful") or [])
+            earlier = [e for e in displays if e is not d and scope(e) == where and _sure(e, c)
                        and (e.get("date") or "") < (d.get("date") or "")]
             if earlier: firsts_odd.append(f"{_name(c)}: {kind} at display {d['id']}, but display {earlier[0]['id']} ({earlier[0].get('date')}) has it earlier ({where})")
 
