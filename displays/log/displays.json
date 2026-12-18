@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2026-12-18",
- "count": 51,
+ "count": 52,
  "records": [
   {
    "cloud": [
@@ -3449,7 +3449,9 @@
    "lon": "",
    "maxsim": "",
    "more": "",
-   "nfc": [],
+   "nfc": [
+    "LDP"
+   ],
    "nfp": [],
    "notes": "Widely observed display. Franklin Fernandez on X: \"...various locations throughout Goiás and the Central-West region of Brazil (including Goiânia, Rio Verde, and Brasília).\"",
    "novel": [],
@@ -3460,10 +3462,10 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-18T12:42:05.300Z",
+   "updated": "2026-12-18T13:47:05.206Z",
    "vote": [],
-   "_version": 1,
-   "_updatedAt": "2026-12-18T12:42:04.734045Z"
+   "_version": 3,
+   "_updatedAt": "2026-12-18T13:47:04.611263Z"
   },
   {
    "alts": [],
@@ -3520,6 +3522,80 @@
    "vote": [],
    "_version": 2,
    "_updatedAt": "2026-12-18T13:13:40.455296Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Peru",
+   "created": "2026-12-18T13:53:56.594Z",
+   "date": "2012-09-23",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "MPC",
+    "22H",
+    "LHA",
+    "TA",
+    "W",
+    "WA",
+    "IA"
+   ],
+   "id": "52",
+   "items": [
+    {
+     "by": [
+      "Phil Torres"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.atoptics.co.uk/blog/opod-peru-high-sun-halos/",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Steve Gettle"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://www.atoptics.co.uk/blog/opod-peru-high-sun-halos/",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -13.1345,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -69.6107,
+   "maxsim": "",
+   "more": "",
+   "nfc": [
+    "WA",
+    "W"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "Phil Torres",
+    "Steve Gettle"
+   ],
+   "onsurface": [],
+   "place": "Tambopata Research Center",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-18T14:03:20.085Z",
+   "vote": [],
+   "_version": 7,
+   "_updatedAt": "2026-12-18T14:03:20.5Z"
   }
  ]
 }
