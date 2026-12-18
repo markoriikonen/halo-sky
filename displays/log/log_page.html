@@ -141,7 +141,8 @@ textarea { resize: vertical; min-height: 54px; }
 .tok i, .preview i { font-style: italic; color: var(--muted); }
 .ro { background: var(--ice-soft); color: var(--ice-fg); padding: 8px 12px; font-size: 13px; }
 /* halo episode box */
-.dupbox { border: 1px solid rgb(197 139 0 / .75); background: rgb(255 190 0 / .12); border-radius: 6px; padding: 9px 10px; display: grid; gap: 6px; font-size: 13px; }
+[hidden] { display: none !important; }      /* a hidden box stays hidden whatever display its own style gives it */
+.dupbox { margin: 0 14px 6px; border: 2px solid rgb(197 139 0 / .9); background: rgb(255 190 0 / .16); border-radius: 6px; padding: 9px 10px; display: grid; gap: 6px; font-size: 13px; max-height: 32vh; overflow: auto; }
 .dupbox .eprow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .dupbox .btn { padding: 2px 8px; font-size: 12.5px; }
 .fnote { margin: 0 14px; padding: 8px 10px; border-radius: 6px; background: rgb(255 190 0 / .12); border: 1px solid rgb(197 139 0 / .75); font-size: 13px; display: grid; gap: 4px; }
 .epbox { border: 1px dashed var(--muted); border-radius: 6px; padding: 10px; display: grid; gap: 7px; background: var(--bg); }
@@ -179,7 +180,6 @@ textarea { resize: vertical; min-height: 54px; }
         <div class="f"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="e.g. 25.73"></div>
       </div>
       <div class="geo" id="geo" role="status" hidden></div>
-      <div class="dupbox" id="dupbox" role="status" hidden></div>
       <div class="row">
         <div class="f"><span class="lab">Light source</span><div class="seg" id="light" data-single>
           <button type="button" data-v="sun">Sun</button><button type="button" data-v="moon">Moon</button><button type="button" data-v="planet">Planet/star</button><button type="button" data-v="fireball">Fireball</button><button type="button" data-v="artificial">Artificial</button></div>
@@ -211,6 +211,7 @@ textarea { resize: vertical; min-height: 54px; }
         <span class="hint">Displays at other places that you judge to come from the same weather situation on the same day or night: the same cirrostratus sheet, the same ice fog night in the same air mass. Each place keeps its own record; on the Atlas the linked displays also get a shared episode card.</span></div>
       <div class="f"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
     </form></div>
+    <div class="dupbox" id="dupbox" role="status" hidden></div>
     <div class="fnote" id="fnote" role="status" hidden></div>
     <div class="bar">
       <span class="status" id="status" role="status">Connecting to the log…</span>

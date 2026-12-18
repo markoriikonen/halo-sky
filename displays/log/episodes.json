@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log, episodes collection",
- "exported": "2026-12-07",
- "count": 3,
+ "exported": "2026-12-18",
+ "count": 4,
  "records": [
   {
    "id": "E1",
@@ -29,6 +29,15 @@
    "updated": "2026-12-07T12:14:38.061Z",
    "_version": 1,
    "_updatedAt": "2026-12-07T12:14:37.972926Z"
+  },
+  {
+   "id": "E4",
+   "name": "",
+   "photo": "",
+   "reason": "likely same cloud",
+   "updated": "2026-12-18T12:48:25.859Z",
+   "_version": 1,
+   "_updatedAt": "2026-12-18T12:48:25.969697Z"
   }
  ]
 }

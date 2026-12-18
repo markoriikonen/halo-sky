@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-17",
- "count": 49,
+ "exported": "2026-12-18",
+ "count": 51,
  "records": [
   {
    "cloud": [
@@ -2925,7 +2925,7 @@
    "distinct": [],
    "doubtful": [],
    "enddate": "",
-   "episode": "",
+   "episode": "E4",
    "halos": [
     "CPC",
     "LDP",
@@ -2969,10 +2969,10 @@
    "place": "Sogamoso, Boyaca",
    "surface": [],
    "time": "",
-   "updated": "2026-12-17T07:39:42.229Z",
+   "updated": "2026-12-18T12:48:25.859Z",
    "vote": [],
-   "_version": 5,
-   "_updatedAt": "2026-12-17T07:39:42.694642Z"
+   "_version": 6,
+   "_updatedAt": "2026-12-18T12:48:25.727936Z"
   },
   {
    "auto": false,
@@ -3404,6 +3404,120 @@
    "vote": [],
    "_version": 6,
    "_updatedAt": "2026-12-17T11:22:11.891746Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2026-12-18T12:42:05.300Z",
+   "date": "2026-08-25",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "22H",
+    "MPC",
+    "TA",
+    "W",
+    "IA",
+    "LHA",
+    "USP",
+    "LDP"
+   ],
+   "id": "50",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133717406149152907",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "Widely observed display. Franklin Fernandez on X: \"...various locations throughout Goiás and the Central-West region of Brazil (including Goiânia, Rio Verde, and Brasília).\"",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-18T12:42:05.300Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2026-12-18T12:42:04.734045Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [],
+   "country": "Venezuela",
+   "created": "2026-12-18T12:48:25.859Z",
+   "date": "2025-02-08",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "E4",
+   "halos": [
+    "USP",
+    "CPC",
+    "22H",
+    "TA"
+   ],
+   "id": "51",
+   "items": [
+    {
+     "by": [
+      "unknown"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2133575227040788523",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "unknown"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2026-12-18T12:48:25.859Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2026-12-18T12:48:25.264172Z"
   }
  ]
 }
