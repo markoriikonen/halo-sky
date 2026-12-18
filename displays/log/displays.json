@@ -3469,7 +3469,9 @@
    "alts": [],
    "auto": false,
    "body": "",
-   "cloud": [],
+   "cloud": [
+    "High"
+   ],
    "country": "Venezuela",
    "created": "2026-12-18T12:48:25.859Z",
    "date": "2025-02-08",
@@ -3514,10 +3516,10 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-18T12:48:25.859Z",
+   "updated": "2026-12-18T13:13:41.035Z",
    "vote": [],
-   "_version": 1,
-   "_updatedAt": "2026-12-18T12:48:25.264172Z"
+   "_version": 2,
+   "_updatedAt": "2026-12-18T13:13:40.455296Z"
   }
  ]
 }
