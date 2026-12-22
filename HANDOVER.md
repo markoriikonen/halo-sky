@@ -124,17 +124,87 @@ When place and country are entered and the coordinates are empty, the Log looks 
 - Not translated: the Methods page (the links to it say "(en inglés)").
 
 ## Alternative nomenclatures (Dec 2026, not yet on the site)
-Marko is building naming alternatives as spreadsheets, one workbook per group: odd radius plate arcs, Parry arcs, Hastings arcs, their flip arcs and the rotated Parry and Hastings arcs (ten workbooks so far; Marko holds the latest copies). They are the source for a future name switcher on the site.
-- **Hierarchy shown to readers:** Orientation class (e.g. "Plate orientation, pyramid crystals", "Parry orientation") → Family, in Marko's sense: same orientation and general raypath (9° plate arcs, flip 18° plate arcs, rotated flip Parry arcs) → the halos, flip arcs beside their mothers, as in his full table. Each group tab has an "Orientation class" and a "Family" column per halo. A family heading follows the reader's chosen term (9° plate arcs / 9° plates / 9° parhelia; "arc" cannot always go: helic arc, zenith arc).
-- **Term** (Schemes tab, column C) is the word the names are built on: plate arc, plate or parhelion. It is not a family.
-- **Group** (a tab) is the unit a naming scheme is chosen for: a scheme can span several families (Raypath rotation and Observability ranking run across all the odd radius radii). No mixing of schemes within a group.
-- **Choice trees:** the reader chooses term and scheme once per tree, and derived tables follow: odd radius plate arcs with their flip arcs; Parry arcs with flip Parry, Hastings, flip Hastings and all the rotated arcs. The derived tables' Schemes tabs explain how each scheme behaves there; they are not separate menus.
-- **Inheritance rules:** a flip name is "flip" + the parent's name + ' or '' for an apostrophe pair (' = reflection off the horizontal face on the other side from the parent's pyramid or inclined faces, '' = the same side; only two-raypath arcs with a horizontal-face reflection are split). A Hastings raypath is the Parry raypath with basal face 1 written second (35 → 315, 364 → 3164). Rotated arcs take the mother's name plus a/b and rb/br (rb/br in parentheses outside Alphas & nums); their Orientation-raypath name uses the general raypath, "Par like3647". Orientation-raypath keeps "pla" or "Par", which name the orientation.
-- **Observation status:** x = observed, p = pending confirmation, ? = uncertain, empty = not observed. Codes 300–487 in the workbooks are placeholders until Marko's numeric halo codes are set.
-- **Groups written so far (Dec 2026):** besides the ten above, pole arcs and flip pole arcs, Tape arcs and flip Tape arcs, Ounasvaara arcs and flip Ounasvaara arcs, odd radius column arcs, odd radius Parry arcs and their flip arcs, and the first part of Helic arcs (the 62°, 28° and 64° pyramid helic arcs and their fliphelic arcs). Helic arcs is the first group that spans orientations (plate and Parry); families still stay within one orientation, and a family with a single halo gets no heading.
-- **To do, postponed on purpose (fix once more groups are in, since later groups may raise more such changes):**
-  - Raypath names of arcs with several raypaths: use "flip" + the parent's raypath name instead of listing them all (as in the helic table, "flip Par like13,16"), with the full lists kept in the Raypath column. Affects flip Ounasvaara (all 16), flip Tape (8, e.g. "Par 51782,51862,51372" → "flip Par 5182") and rotated flip Parry and Hastings (4 each; their parents need tracing). In anti-Tape and many other pairs the non-flip arc has the single raypath, so its name is what gains the "flip".
-  - Halo codes: switch every workbook to neutral codes, "h" + four digits in blocks with breathing space, once all halo groups are written down.
+Marko is building naming alternatives as spreadsheets for a future name switcher on the site. Everything is in `names/` on `main`: 24 workbooks, the scripts that build them, his source tables (`names/in/`) and the ray tracers (`names/tools/`). `names/README.md` says how to run them. The folder is public on purpose: Marko would be glad if others took the work up. It is not part of the deployed site (`deploy_site.sh` copies only the viewer, gram, locations, methods and assets).
+
+**Hierarchy and terms**
+- **Family**: same orientation and general raypath (9° plate arcs, flip 18° plate arcs, rotated flip Parry arcs). Families are settled ("sacred"), and a family stays within one orientation. A family with a single halo gets no heading. Vanilla and flip arcs are separate families.
+- **Term** (Schemes tab, column C): the word the names are built on (plate arc, plate, parhelion). It is not a family. A family heading follows the reader's chosen term (9° plate arcs / 9° plates / 9° parhelia). "Arc" cannot always go (helic arc, zenith arc).
+- **Naming group** (agreed Dec 2026): the families whose names follow from one scheme choice, i.e. one choice tree. The reader chooses term and scheme once per naming group, and derived tables follow (flip arcs, Hastings, rotated arcs). The derived tables' Schemes tabs explain how each scheme behaves there; they are not separate menus. A workbook tab is only storage. One group can hold one family (Parry arcs) or many (odd radius radii). No mixing of schemes within a group. This replaced the earlier idea that a group must be uniform; "Parry/Hastings is the odd one" and "tangent and Wegener must split" were withdrawn.
+- **Classification tree** for readers to browse (proposed Dec 2026, not built), kept apart from the naming groups:
+  1. atmospheric or surface halo;
+  2. orientation: plate, column, Parry, Lowitz, random, other (Tricker orientation, multiple scattering, unknown);
+  3. faces used: prism and basal, or pyramid;
+  4. wedge after unfolding: 0° (reflection, white), 60°, 90°, the pyramid wedges, with classes labelled by radius (reflection, 22°, 46°, 9°…);
+  5. family;
+  6. halo.
+- **Collections**: tags and views across the tree, not part of it: point arcs, helic arcs, zenith arcs, parhelic circles, doppelgängers.
+- **Marko's short group names**: Odd radius random, Odd radius plate, Odd radius column, Odd radius Parry, Parry-Hastings, Pole arcs (missing from his list; added), Tape, Ounasvaara, 46° lateral, Tangent-Wegener, Diffuse halos, Helic arcs. New groups get short names from the start. The workbooks still carry the long ones (PARRY ARCS, FLIP PARRY ARCS…), to be changed at consolidation.
+
+**Naming rules**
+- **Inheritance**: a flip name is "flip" + the parent's name, plus ' or '' for an apostrophe pair. ' is a reflection off the horizontal face on the other side from the parent's pyramid or inclined faces; '' is the same side. Only two-raypath arcs with a horizontal-face reflection are split.
+- **Hastings raypaths**: the Parry raypath with basal face 1 written second (35 → 315, 364 → 3164).
+- **Rotated arcs**: the mother's name plus a/b and rb/br (rb/br in parentheses outside Alphas & nums). Their Orientation-raypath name uses the general raypath ("Par like3647"). Orientation-raypath keeps "pla", "Par" or "col", which name the orientation.
+- **142°/98° labels**: each rotated arc is its vanilla arc turned exactly 120° about the c-axis. The rb arc carries the mother's own deviation 120° further (142° = 22° + 120°); the br arc turns it 120° back (98°). Checked to 0.0001° for all six Parry and six Hastings mothers. In column orientation the solar-vertical edges lie at 21.84° (tangent arc), 141.84° (rotated A) and 98.16° (rotated B) at every elevation.
+  - A number replaces "rotated" ("142° tangent arc", "142° Parry A1", "flip 142° Hastings A1"); a letter label drops the 22°.
+  - The four rotated Parry/Hastings workbooks have four "…, 142°/98°" schemes, with an Options choice to show (rb)/(br) after the name.
+  - The same numbers will serve the plate parhelia (142° and 98° parhelia).
+- **Observation status**: x = observed, p = pending confirmation, ? = uncertain, empty = not observed. Codes 300–846 are placeholders until the h codes are set. No rotated tangent, Wegener, Parry or Hastings arc has been observed.
+
+**Self-crossings and point arcs**
+- **The four points**: helic (the light source), fliphelic (its horizontal mirror image), anthelic, flipanthelic.
+  - A prism-only arc with a horizontal c-axis lies, for each crystal azimuth, on a circle through the helic and fliphelic points.
+  - One basal reflection puts it on a circle through the anthelic and flipanthelic points.
+- **The four point arcs**: the helic, fliphelic, anthelic (Tricker) and flipanthelic arcs. Each is its own family. They map onto the Parry world: helic = vanilla, fliphelic = flip, flipanthelic = helic + basal reflection (357 → 3157, the Hastings type), Tricker = fliphelic + basal.
+- **Point arcs as a collection**: any arc that self-crosses one of the points over any elevation range, however small (Tricker and flipanthelic: −30…+30°; Bottlinger's rings count).
+- **Helic arcs in Tape's wide sense** (Streetlight Halos): any halo from reflections off faces at a nearly constant tilt. The parhelic circle is the 90° helic arc, the subsun/supersun the 0° helic arc, and Bottlinger's rings roughly 8° helic arcs. A tilt-β helic arc passes the helic point for light elevations ≤ β. The flip-parhelic circle is the 90° fliphelic arc.
+- **Mapping rule (Marko, Dec 2026)**:
+  - An arc self-crosses a point if the curve its raypaths map out passes through it, even if no single raypath carries light there.
+  - A flip arc inherits its mother's crossing at the flipped point (fliphelic↔helic, anthelic↔flipanthelic) over the same range.
+  - An arc whose map only ends at the point is a pseudo-crossing, noted but not marked (rotated tangent arc B at the helic point, up to 29.2°).
+  - Crossing spots other than the four points are left out ("they will never be observed").
+- **Crystal shapes**: Marko uses any convex cross-section that does the job (regular, triangular, diamond, trapezoid), so light ranges are traced with `names/tools/halotrace_any.py` (direction only), not with a regular hexagon. A regular hexagon wrongly left 24 flip raypaths without light.
+- **Results** (any shape), in the tangent-Wegener workbook's "Self-crosses at" column:
+  - tangent arc: fliphelic 11–23°;
+  - rotated A: fliphelic 29–81°;
+  - rotated B: fliphelic 5–49°, plus the helic pseudo-crossing;
+  - Wegener arc: anthelic 16–79°;
+  - rotated Wegener A: anthelic 0–19° and flipanthelic 0–47°;
+  - rotated Wegener B: anthelic 30–51°.
+- **The rotated Parry/Hastings check** is `rotated_arcs_self_cross_check.xlsx`, on Marko's computer (sent to him). It confirms his marks and found the anthelic crossings of rotated Hastings A1/B1 and E1/F1 (and their flips' flipanthelic ones). No tangent-type column arc crosses the helic point. In Parry orientation only flip arcs do, and only by mapping: their two raypaths meet at the point.
+
+**Groups written so far (22 Dec 2026)**
+
+| Naming group | Workbooks |
+|---|---|
+| Odd radius plate | odd radius plate arcs (`…_schemes.xlsx`), flip |
+| Odd radius column | odd radius column arcs |
+| Odd radius Parry | odd radius Parry arcs, flip |
+| Parry-Hastings | Parry, flip Parry, Hastings, flip Hastings, rotated Parry, rotated flip Parry, rotated Hastings, rotated flip Hastings |
+| Pole arcs | pole arcs, flip (plate and Parry; pole arcs and their extensions) |
+| Tape | Tape arcs, flip (Tape, Tape extensions, anti-Tape, anti-Tape extensions) |
+| Ounasvaara | Ounasvaara arcs, flip (arcs and extensions) |
+| 46° lateral | 46° lateral arcs (column; 46° lateral arcs, extensions, anthelic 46° lateral arcs, anthelic extensions) |
+| Tangent-Wegener | tangent and Wegener arcs (column; tangent arc, rotated tangent arcs A/B, Wegener arc and anthelion, rotated Wegener arcs) |
+| Diffuse halos | diffuse arcs, diffuse halos (rear and front of each; the random ones may become "diffuse circular halos") |
+| Helic arcs | helic arcs part 1: 62°, 28° and 64° pyramid helic and fliphelic arcs, plate and Parry |
+
+**Known disharmonies, to settle at consolidation**: basal-reflection counterparts are handled three ways. "Extension" means different reflections in different orientations: 312 is a pole arc extension in Parry but the anthelic 46° supralateral arc in column, and 351 is an Ounasvaara arc in Parry but a 46° lateral extension in column. The Helic arcs group mixes flip and vanilla families. Pole arcs and Helic arcs span orientations. The odd radius plate workbook predates the Family column (orientation written "plate").
+
+**Work order** (agreed Dec 2026; Marko feels everything has to be written before the system can be judged):
+1. Survey multiple scattering and Lowitz orientation as lists only.
+2. Plate parhelia: 22°, 142°/98°, their flips; the 120° parhelion here or with the reflection halos.
+3. Random orientation: 22° and 46° halos, Odd radius random.
+4. Lowitz orientation.
+5. Reflection halos and helic arcs in Tape's sense: the point-arc quartet with its doppelgängers, Bottlinger's rings, parhelic circles, the fliphelion.
+6. Multiple scattering.
+7. Tricker orientation, unexplained halos and surface halos.
+8. Consolidation: short group names, a radius-class column and a collections column, the odd radius plate layout, the postponed fixes below, this handover.
+
+**Postponed on purpose** (fix once all groups are in, since later groups may raise more such changes):
+- Raypath names of arcs with several raypaths: use "flip" + the parent's raypath name instead of listing them all (as in the helic table, "flip Par like13,16"), and keep the full lists in the Raypath column.
+  - This affects flip Ounasvaara (all 16), flip Tape (8, e.g. "Par 51782,51862,51372" → "flip Par 5182") and rotated flip Parry and Hastings (4 each; their parents need tracing).
+  - In anti-Tape and many other pairs the non-flip arc has the single raypath, so its name is what gains the "flip".
+- Halo codes: switch every workbook to neutral codes, "h" + four digits in blocks with breathing space.
 
 ## Editing the Log from here (6 Dec 2026)
 
