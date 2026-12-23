@@ -624,6 +624,7 @@
    "_updatedAt": "2026-12-23T12:36:29.259046Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -631,6 +632,7 @@
    ],
    "country": "Venezuela",
    "date": "2026-09-16",
+   "distinct": [],
    "docu": [
     "photo",
     "video"
@@ -693,7 +695,7 @@
       "Julio Pérez"
      ],
      "card": true,
-     "image": "20260916_Carora_Venezuela_10.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2100225072682197344",
      "perm": "no",
      "pop": false,
@@ -734,9 +736,10 @@
    "place": "Carora",
    "surface": [],
    "time": "",
-   "updated": "2026-12-16T05:14:58.608Z",
-   "_version": 23,
-   "_updatedAt": "2026-12-16T05:14:57.89722Z"
+   "updated": "2026-12-23T12:49:33.185Z",
+   "vote": [],
+   "_version": 24,
+   "_updatedAt": "2026-12-23T12:49:32.838452Z"
   },
   {
    "alts": [],
@@ -867,7 +870,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "20261001_Posadas_argentina_unknown.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2108233480467361918",
      "perm": "no",
      "shows": [
@@ -911,10 +914,10 @@
    "place": "Posadas",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:37:18.113Z",
+   "updated": "2026-12-23T12:49:48.183Z",
    "vote": [],
-   "_version": 10,
-   "_updatedAt": "2026-12-23T12:37:17.77659Z"
+   "_version": 11,
+   "_updatedAt": "2026-12-23T12:49:47.84572Z"
   },
   {
    "alts": [],
@@ -1042,16 +1045,21 @@
    "_updatedAt": "2026-12-23T12:37:36.693727Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Brazil",
    "date": "2026-09-25",
+   "distinct": [],
    "docu": [
     "video"
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "TA",
     "W",
@@ -1070,7 +1078,7 @@
       "silva.santos8597"
      ],
      "card": true,
-     "image": "20260925_silva.santos8597_Brazil.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2103814764627362067",
      "perm": "no",
      "pop": true,
@@ -1080,7 +1088,7 @@
     {
      "by": [],
      "card": true,
-     "image": "20260925_kennedlages1_Brazil.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2103814764627362067",
      "perm": "no",
      "shows": [
@@ -1096,8 +1104,10 @@
    ],
    "lat": -1.94722,
    "light": "sun",
+   "lightsub": "",
    "lon": -54.7365,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "The location is for kennedlages1. Location unknown for silva.santos8597",
@@ -1105,11 +1115,14 @@
    "observers": [
     "silva.santos8597"
    ],
+   "onsurface": [],
    "place": "Alenquer, Para",
+   "surface": [],
    "time": "",
-   "updated": "2026-12-05T10:02:50.000Z",
-   "_version": 8,
-   "_updatedAt": "2026-12-05T10:03:03.136453Z"
+   "updated": "2026-12-23T12:51:36.032Z",
+   "vote": [],
+   "_version": 10,
+   "_updatedAt": "2026-12-23T12:51:35.686503Z"
   },
   {
    "alts": [],
@@ -1161,7 +1174,7 @@
       "Hoshikinuta"
      ],
      "card": false,
-     "image": "20261112_Kuwana_Hoshikinuta_2.jpg",
+     "image": "",
      "link": "https://x.com/hoshi_kinuta/status/2121530607167807663",
      "perm": "no",
      "shows": null,
@@ -1185,9 +1198,9 @@
    "place": "Kuwana, Mie",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:38:05.369Z",
+   "updated": "2026-12-23T12:56:30.000Z",
    "vote": [],
-   "_version": 7,
+   "_version": 8,
    "_updatedAt": "2026-12-23T12:38:05.025872Z"
   },
   {
@@ -1391,7 +1404,7 @@
       "Sufflection_sub"
      ],
      "card": true,
-     "image": "20261115_Beijing_Sufflection_sub_1.jpg",
+     "image": "",
      "link": "https://x.com/Sufflection_sub/status/2121988792152449477",
      "perm": "no",
      "pop": true,
@@ -1426,10 +1439,10 @@
    "place": "Beijing",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:38:36.266Z",
+   "updated": "2026-12-23T12:51:45.391Z",
    "vote": [],
-   "_version": 2,
-   "_updatedAt": "2026-12-23T12:38:35.949755Z"
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:51:45.052034Z"
   },
   {
    "auto": true,
@@ -2145,6 +2158,7 @@
    "_updatedAt": "2026-11-19T14:40:45.489928Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -2152,8 +2166,10 @@
    ],
    "country": "Venezuela",
    "date": "2026-11-20",
+   "distinct": [],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "PH",
     "ZA",
@@ -2172,7 +2188,7 @@
      "card": true,
      "image": "20261120_Bachaquero_Fray_Caroly_stitch1.jpg",
      "link": "https://x.com/brossamadoz/status/2124906773228237106",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     },
@@ -2183,7 +2199,7 @@
      "card": true,
      "image": "20261120_Bachaquero_Fray_Caroly_stitch3.jpg",
      "link": "https://x.com/brossamadoz/status/2124906773228237106",
-     "perm": "no",
+     "perm": "yes",
      "pop": false,
      "shows": null
     },
@@ -2219,19 +2235,24 @@
    "place": "Bachaquero",
    "surface": [],
    "time": "08:22",
-   "updated": "2026-12-03T08:48:38.439Z",
-   "_version": 13,
-   "_updatedAt": "2026-12-03T08:53:35.392573Z"
+   "updated": "2026-12-23T12:52:23.667Z",
+   "vote": [],
+   "_version": 15,
+   "_updatedAt": "2026-12-23T12:52:23.324514Z"
   },
   {
+   "alts": [],
    "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Brazil",
    "date": "2024-12-14",
+   "distinct": [],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "MPC",
     "22H",
@@ -2250,7 +2271,7 @@
       "Cleudson Nasciemnto"
      ],
      "card": true,
-     "image": "20241214_Cleudson_Nasciemnto_2.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2126484007303135371",
      "perm": "no",
      "pop": true,
@@ -2261,7 +2282,7 @@
       "Cleudson Nasciemnto"
      ],
      "card": true,
-     "image": "20241214_Cleudson_Nasciemnto_1.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2126484007303135371",
      "perm": "no",
      "pop": false,
@@ -2272,7 +2293,7 @@
       "Cleudson Nasciemnto"
      ],
      "card": true,
-     "image": "20241214_Cleudson_Nasciemnto_3.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2126484007303135371",
      "perm": "no",
      "pop": false,
@@ -2281,8 +2302,10 @@
    ],
    "lat": -1.19221,
    "light": "sun",
+   "lightsub": "",
    "lon": -47.17887,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "",
@@ -2290,21 +2313,28 @@
    "observers": [
     "Cleudson Nasciemnto"
    ],
+   "onsurface": [],
    "place": "Capanema",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-28T13:30:07.719Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-28T13:30:07.070125Z"
+   "updated": "2026-12-23T12:53:13.916Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:53:13.565524Z"
   },
   {
+   "alts": [],
    "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Mexico",
    "date": "2025-05-25",
+   "distinct": [],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "9RC",
     "22H"
@@ -2316,7 +2346,7 @@
       "julioalbertogon49"
      ],
      "card": true,
-     "image": "20250525_julioalbertogon49.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2126441896310432056",
      "perm": "no",
      "pop": true,
@@ -2325,8 +2355,10 @@
    ],
    "lat": 19.57043,
    "light": "sun",
+   "lightsub": "",
    "lon": -99.04564,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
@@ -2334,11 +2366,14 @@
    "observers": [
     "julioalbertogon49"
    ],
+   "onsurface": [],
    "place": "Ecatepec de Morelos",
+   "surface": [],
    "time": "",
-   "updated": "2026-12-05T10:02:50.000Z",
-   "_version": 4,
-   "_updatedAt": "2026-12-05T10:03:03.153747Z"
+   "updated": "2026-12-23T12:53:35.016Z",
+   "vote": [],
+   "_version": 5,
+   "_updatedAt": "2026-12-23T12:53:34.682548Z"
   },
   {
    "auto": false,
