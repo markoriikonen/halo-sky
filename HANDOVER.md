@@ -262,3 +262,10 @@ Save bar after saving. It also warns about the few places on the list that have 
 Réunion, Svalbard and so on), where a display needs coordinates. The build takes every name on that list for the flags, and
 gives each country-only display its ISO numeric code (`bid`, from viewer/iso_numeric.json, made with pycountry), which
 the Atlas uses to find the outline when the name differs from the map's (Natural Earth writes "Dominican Rep." and so on).
+
+## Picture permissions (23 Dec)
+
+Marko took every photo without permission ("perm": "no") off the Log; the Atlas shows only photos with permission.
+Simulations and drawings stay whatever their permission field says (e.g. display 44's francyele162_sim.png).
+Runnan Lin's Vancouver camera images are all permitted. The build clears data/disp/ on every run and the site
+branch keeps no history, so a picture taken off the Log leaves the site with the next deploy.
