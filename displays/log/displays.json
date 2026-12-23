@@ -1,6 +1,6 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-18",
+ "exported": "2026-12-23",
  "count": 55,
  "records": [
   {
@@ -229,6 +229,7 @@
    "_updatedAt": "2026-11-15T06:56:31.128902Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -236,6 +237,7 @@
    ],
    "country": "Paraguay",
    "date": "2026-10-01",
+   "distinct": [],
    "docu": [
     "video"
    ],
@@ -260,7 +262,7 @@
       "ranoniana_"
      ],
      "card": true,
-     "image": "Paraguay-ranoniana_.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2105720901132001394/video/1",
      "perm": "no",
      "shows": [
@@ -279,7 +281,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "Paraguay-20261001.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2105720901132001394",
      "perm": "no",
      "shows": [
@@ -338,9 +340,10 @@
    "place": "Asunción",
    "surface": [],
    "time": "",
-   "updated": "2026-12-16T05:39:33.422Z",
-   "_version": 18,
-   "_updatedAt": "2026-12-16T05:39:32.648372Z"
+   "updated": "2026-12-23T12:34:54.397Z",
+   "vote": [],
+   "_version": 19,
+   "_updatedAt": "2026-12-23T12:34:54.066933Z"
   },
   {
    "cloud": [
@@ -465,11 +468,15 @@
    "_updatedAt": "2026-11-15T06:55:39.275076Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Brazil",
    "date": "2026-11-01",
+   "distinct": [],
    "docu": [
     "video"
    ],
@@ -478,6 +485,7 @@
     "24CB"
    ],
    "enddate": "",
+   "episode": "",
    "halos": [
     "22H",
     "IA",
@@ -494,7 +502,7 @@
       "Waldemir Klebson"
      ],
      "card": true,
-     "image": "20261101_Ruropoli_Klebson.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2117326306677277139",
      "perm": "no",
      "pop": true,
@@ -504,8 +512,10 @@
    ],
    "lat": -4.09473,
    "light": "sun",
+   "lightsub": "",
    "lon": -54.91053,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "",
@@ -513,23 +523,31 @@
    "observers": [
     "Waldemir Klebson"
    ],
+   "onsurface": [],
    "place": "Rurópolis, Pará",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-16T11:30:04.258Z",
-   "_version": 5,
-   "_updatedAt": "2026-11-16T11:30:04.037422Z"
+   "updated": "2026-12-23T12:36:08.929Z",
+   "vote": [],
+   "_version": 6,
+   "_updatedAt": "2026-12-23T12:36:08.579904Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Mexico",
    "date": "2026-10-29",
+   "distinct": [],
    "docu": [
     "video"
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "LIT",
     "USP",
@@ -550,7 +568,7 @@
       "_irene .t_"
      ],
      "card": true,
-     "image": "20261030_Guadalajara_irenet_5.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2115939015564157037",
      "perm": "no",
      "shows": null,
@@ -561,7 +579,7 @@
       "_irene .t_"
      ],
      "card": true,
-     "image": "20261030_Guadalajara_irenet_2.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2115939015564157037",
      "perm": "no",
      "shows": null,
@@ -572,7 +590,7 @@
       "_irene .t_"
      ],
      "card": true,
-     "image": "20261030_Guadalajara_irenet_4.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2115939015564157037",
      "perm": "no",
      "pop": true,
@@ -582,8 +600,10 @@
    ],
    "lat": 20.67517,
    "light": "sun",
+   "lightsub": "",
    "lon": -103.34733,
    "maxsim": "",
+   "more": "",
    "nfc": [
     "HA",
     "LIT"
@@ -594,12 +614,14 @@
    "observers": [
     "_irene .t_"
    ],
+   "onsurface": [],
    "place": "Guadalajara",
+   "surface": [],
    "time": "14:00",
-   "updated": "2026-12-07T13:36:00.000Z",
-   "auto": false,
-   "_version": 10,
-   "_updatedAt": "2026-12-07T13:35:36.905338Z"
+   "updated": "2026-12-23T12:36:29.610Z",
+   "vote": [],
+   "_version": 11,
+   "_updatedAt": "2026-12-23T12:36:29.259046Z"
   },
   {
    "auto": false,
@@ -717,11 +739,15 @@
    "_updatedAt": "2026-12-16T05:14:57.89722Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Peru",
    "date": "2026-10-25",
+   "distinct": [],
    "docu": [
     "video",
     "photo"
@@ -732,6 +758,7 @@
     "24H"
    ],
    "enddate": "",
+   "episode": "",
    "halos": [
     "22H",
     "9H",
@@ -748,7 +775,7 @@
       "Liztap96"
      ],
      "card": true,
-     "image": "20261025_Nuevo_Progreso_Peru_Liztap96_odd_radii.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2114816466868719889",
      "perm": "no",
      "pop": true,
@@ -765,7 +792,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "20261025_Nuevo_Progreso_Peru_unknown_odd_radii",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2114907017902968883",
      "perm": "no",
      "shows": [
@@ -779,8 +806,10 @@
    ],
    "lat": -8.44816,
    "light": "sun",
+   "lightsub": "",
    "lon": -76.3242,
    "maxsim": "",
+   "more": "",
    "nfc": [
     "20H",
     "9H",
@@ -795,14 +824,17 @@
     "Liztap96",
     "unknown"
    ],
+   "onsurface": [],
    "place": "Nuevo Progreso",
+   "surface": [],
    "time": "10:00",
-   "updated": "2026-12-08T10:02:06.560Z",
-   "episode": "",
-   "_version": 12,
-   "_updatedAt": "2026-12-08T10:02:06.558387Z"
+   "updated": "2026-12-23T12:36:51.937Z",
+   "vote": [],
+   "_version": 13,
+   "_updatedAt": "2026-12-23T12:36:51.580995Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -810,6 +842,7 @@
    ],
    "country": "Argentina",
    "date": "2026-10-01",
+   "distinct": [],
    "docu": [
     "photo",
     "video"
@@ -850,7 +883,7 @@
       "juanchotejada83"
      ],
      "card": true,
-     "image": "20261001_Posadas_argentina_juanchotejada83.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2108230279118692373",
      "perm": "no",
      "pop": true,
@@ -878,21 +911,27 @@
    "place": "Posadas",
    "surface": [],
    "time": "",
-   "updated": "2026-12-07T13:36:00.000Z",
-   "_version": 9,
-   "_updatedAt": "2026-12-07T13:35:36.920267Z"
+   "updated": "2026-12-23T12:37:18.113Z",
+   "vote": [],
+   "_version": 10,
+   "_updatedAt": "2026-12-23T12:37:17.77659Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "US",
    "date": "2026-10-10",
+   "distinct": [],
    "docu": [
     "photo"
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "PH",
     "ZA",
@@ -912,7 +951,7 @@
       "Cora A. Harris"
      ],
      "card": true,
-     "image": "20261010_Virginia_CoraAHarris.jpg",
+     "image": "",
      "link": "https://x.com/CoraAHarris/status/2108933103951757769",
      "perm": "no",
      "pop": true,
@@ -922,8 +961,10 @@
    ],
    "lat": "",
    "light": "sun",
+   "lightsub": "",
    "lon": "",
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "This display was reported widely on social media. Harris seems to have got the best out of it with the Lowitz arc and in particular the helic arc.",
@@ -931,23 +972,31 @@
    "observers": [
     "Cora A. Harris"
    ],
+   "onsurface": [],
    "place": "Virginia",
+   "surface": [],
    "time": "",
-   "updated": "2026-12-05T10:02:50.000Z",
-   "_version": 3,
-   "_updatedAt": "2026-12-05T10:03:03.147579Z"
+   "updated": "2026-12-23T12:37:29.937Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:37:29.594636Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Brazil",
    "date": "2026-10-20",
+   "distinct": [],
    "docu": [
     "video"
    ],
    "doubtful": [],
    "enddate": "",
+   "episode": "",
    "halos": [
     "22H",
     "TA",
@@ -962,7 +1011,7 @@
       "ana_cllarak"
      ],
      "card": true,
-     "image": "20261020_Novo_Progresso_Brazil.png",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2112663826156130742",
      "perm": "no",
      "pop": true,
@@ -972,8 +1021,10 @@
    ],
    "lat": -7.04128,
    "light": "sun",
+   "lightsub": "",
    "lon": -55.41971,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "",
@@ -981,11 +1032,14 @@
    "observers": [
     "ana_cllarak"
    ],
+   "onsurface": [],
    "place": "Novo Progresso",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-15T06:49:59.953Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-15T06:49:59.061503Z"
+   "updated": "2026-12-23T12:37:37.026Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:37:36.693727Z"
   },
   {
    "cloud": [
@@ -1058,11 +1112,15 @@
    "_updatedAt": "2026-12-05T10:03:03.136453Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "Japan",
    "date": "2026-11-12",
+   "distinct": [],
    "docu": [
     "photo"
    ],
@@ -1070,6 +1128,7 @@
     "9H"
    ],
    "enddate": "",
+   "episode": "",
    "halos": [
     "9H",
     "24H",
@@ -1090,7 +1149,7 @@
       "Hoshikinuta"
      ],
      "card": true,
-     "image": "20261112_Kuwana_Hoshikinuta_1.jpg",
+     "image": "",
      "link": "https://x.com/hoshi_kinuta/status/2121530607167807663",
      "perm": "no",
      "pop": true,
@@ -1111,8 +1170,10 @@
    ],
    "lat": 35.06351,
    "light": "sun",
+   "lightsub": "",
    "lon": 136.68326,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "9° halo marked uncertain because of ghosting in the same location.",
@@ -1120,13 +1181,17 @@
    "observers": [
     "Hoshikinuta"
    ],
+   "onsurface": [],
    "place": "Kuwana, Mie",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-18T04:50:23.048Z",
-   "_version": 6,
-   "_updatedAt": "2026-11-18T04:50:22.848081Z"
+   "updated": "2026-12-23T12:38:05.369Z",
+   "vote": [],
+   "_version": 7,
+   "_updatedAt": "2026-12-23T12:38:05.025872Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -1134,6 +1199,7 @@
    ],
    "country": "Spain",
    "date": "2026-10-29",
+   "distinct": [],
    "docu": [
     "video"
    ],
@@ -1168,7 +1234,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "20261029_Spain_infralatTape_unknown.jpg",
+     "image": "",
      "link": "",
      "perm": "no",
      "shows": [
@@ -1191,7 +1257,7 @@
       "coco30177"
      ],
      "card": true,
-     "image": "20261029_Spain_helicarc_coco30177.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2121793374134911132",
      "perm": "no",
      "shows": [
@@ -1213,7 +1279,7 @@
       "unknown"
      ],
      "card": true,
-     "image": "20261029_Spain_Tricker_unknown II.jpg",
+     "image": "",
      "link": "https://x.com/brossamadoz/status/2121816402021491151",
      "perm": "no",
      "pop": true,
@@ -1279,21 +1345,27 @@
    "place": "Madrid",
    "surface": [],
    "time": "14:10",
-   "updated": "2026-12-07T12:25:00.000Z",
-   "_version": 14,
-   "_updatedAt": "2026-12-07T12:20:03.48856Z"
+   "updated": "2026-12-23T12:38:28.333Z",
+   "vote": [],
+   "_version": 15,
+   "_updatedAt": "2026-12-23T12:38:27.993117Z"
   },
   {
+   "alts": [],
+   "auto": false,
+   "body": "",
    "cloud": [
     "High"
    ],
    "country": "China",
    "date": "2026-11-15",
+   "distinct": [],
    "doubtful": [
     "24H",
     "18H"
    ],
    "enddate": "",
+   "episode": "",
    "halos": [
     "22H",
     "46H",
@@ -1330,7 +1402,7 @@
       "Sufflection_sub"
      ],
      "card": true,
-     "image": "20261115_Beijing_Sufflection_sub_2.jpg",
+     "image": "",
      "link": "https://x.com/Sufflection_sub/status/2121988792152449477",
      "perm": "no",
      "pop": false,
@@ -1339,8 +1411,10 @@
    ],
    "lat": 39.9999,
    "light": "sun",
+   "lightsub": "",
    "lon": 116.31505,
    "maxsim": "",
+   "more": "",
    "nfc": [],
    "nfp": [],
    "notes": "",
@@ -1348,11 +1422,14 @@
    "observers": [
     "Sufflection_sub"
    ],
+   "onsurface": [],
    "place": "Beijing",
+   "surface": [],
    "time": "",
-   "updated": "2026-11-17T05:36:48.605Z",
-   "_version": 1,
-   "_updatedAt": "2026-11-17T05:36:48.059813Z"
+   "updated": "2026-12-23T12:38:36.266Z",
+   "vote": [],
+   "_version": 2,
+   "_updatedAt": "2026-12-23T12:38:35.949755Z"
   },
   {
    "auto": true,
@@ -1387,7 +1464,7 @@
      "card": true,
      "image": "20261004_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-04-helic-arc-display-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1405,9 +1482,9 @@
    ],
    "place": "Vancouver",
    "time": "09:48-18:36",
-   "updated": "2026-11-18T04:37:53.221Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-19T14:40:45.396888Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:45:09.506105Z"
   },
   {
    "auto": true,
@@ -1440,7 +1517,7 @@
      "card": true,
      "image": "20261005_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-05-parhelic-circle-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1458,9 +1535,9 @@
    ],
    "place": "Vancouver",
    "time": "07:30-18:15",
-   "updated": "2026-11-18T04:48:11.436Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-19T14:40:45.403487Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:45:09.512001Z"
   },
   {
    "auto": true,
@@ -1493,7 +1570,7 @@
      "card": true,
      "image": "20261006_Vancouver_Runnan_Lin_2.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-06-lowitz-arcs-and-parhelic-circle-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     },
@@ -1504,7 +1581,7 @@
      "card": true,
      "image": "20261006_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-06-lowitz-arcs-and-parhelic-circle-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
@@ -1522,9 +1599,9 @@
    ],
    "place": "Vancouver",
    "time": "12:11-18:47",
-   "updated": "2026-11-19T14:33:01.454Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.410125Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.517055Z"
   },
   {
    "auto": true,
@@ -1549,7 +1626,7 @@
      "card": true,
      "image": "20261007_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-07-short-lived-parry-arc-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1567,9 +1644,9 @@
    ],
    "place": "Vancouver",
    "time": "14:54-17:18",
-   "updated": "2026-11-19T04:46:19.895Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.419085Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.523407Z"
   },
   {
    "auto": true,
@@ -1604,7 +1681,7 @@
      "card": true,
      "image": "20261008_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-08-odd-radius-halos-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1622,9 +1699,9 @@
    ],
    "place": "Vancouver",
    "time": "07:39-18:25",
-   "updated": "2026-11-19T14:34:02.038Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.426571Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.528923Z"
   },
   {
    "auto": true,
@@ -1653,7 +1730,7 @@
      "card": true,
      "image": "20261015_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-15-lowitz-arc-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1671,9 +1748,9 @@
    ],
    "place": "Vancouver",
    "time": "07:51-17:40",
-   "updated": "2026-11-19T06:03:58.082Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.434015Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.534123Z"
   },
   {
    "auto": true,
@@ -1707,7 +1784,7 @@
      "card": true,
      "image": "20261016_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-16-lowitz-arc-with-contrails-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1725,9 +1802,9 @@
    ],
    "place": "Vancouver",
    "time": "07:40-18:21",
-   "updated": "2026-11-19T14:17:32.481Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.441644Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.539623Z"
   },
   {
    "auto": true,
@@ -1762,7 +1839,7 @@
      "card": true,
      "image": "20261018_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-18-parry-arc-and-odd-radii-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     },
@@ -1773,7 +1850,7 @@
      "card": true,
      "image": "20261018_Vancouver_Runnan_Lin2.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-18-parry-arc-and-odd-radii-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
@@ -1791,9 +1868,9 @@
    ],
    "place": "Vancouver",
    "time": "07:26-18:07",
-   "updated": "2026-11-19T14:35:49.720Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.449491Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.544837Z"
   },
   {
    "auto": true,
@@ -1823,7 +1900,7 @@
      "card": true,
      "image": "20261019_Vancouver_Runnan_Lin2.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-19-isolated-parry-arc-with-basic-display-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1841,9 +1918,9 @@
    ],
    "place": "Vancouver",
    "time": "08:27-18:20",
-   "updated": "2026-11-19T06:15:11.979Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-19T14:40:45.457141Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:45:09.55083Z"
   },
   {
    "auto": true,
@@ -1875,7 +1952,7 @@
      "card": true,
      "image": "20261021_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-21-high-elevation-zenith-arc-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -1893,9 +1970,9 @@
    ],
    "place": "Vancouver",
    "time": "10:01-17:59",
-   "updated": "2026-11-19T14:23:06.922Z",
-   "_version": 4,
-   "_updatedAt": "2026-11-19T14:40:45.466407Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 5,
+   "_updatedAt": "2026-12-23T12:45:09.556345Z"
   },
   {
    "auto": true,
@@ -1930,7 +2007,7 @@
      "card": true,
      "image": "20261031_Vancouver_Runnan_Lin_1.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-31-tape-parry-lowitz-display-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     },
@@ -1941,7 +2018,7 @@
      "card": true,
      "image": "20261031_Vancouver_Runnan_Lin_2.jpg",
      "link": "https://icehalotracker.com/cases/2026-10-31-tape-parry-lowitz-display-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
@@ -1959,9 +2036,9 @@
    ],
    "place": "Vancouver",
    "time": "13:13-15:56",
-   "updated": "2026-11-19T14:07:09.000Z",
-   "_version": 2,
-   "_updatedAt": "2026-11-19T14:40:45.474676Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:45:09.562757Z"
   },
   {
    "auto": true,
@@ -1996,7 +2073,7 @@
      "card": true,
      "image": "20261101_Vancouver_Runnan_Lin.jpg",
      "link": "https://icehalotracker.com/cases/2026-11-01-parry-lowitz-display-over-vancouver",
-     "perm": "no",
+     "perm": "yes",
      "pop": true,
      "shows": null
     }
@@ -2014,9 +2091,9 @@
    ],
    "place": "Vancouver",
    "time": "12:51-16:22",
-   "updated": "2026-11-19T14:15:56.116Z",
-   "_version": 3,
-   "_updatedAt": "2026-11-19T14:40:45.482186Z"
+   "updated": "2026-12-23T12:44:52.857Z",
+   "_version": 4,
+   "_updatedAt": "2026-12-23T12:45:09.568026Z"
   },
   {
    "auto": true,
@@ -2421,6 +2498,7 @@
    "_updatedAt": "2026-12-09T03:47:02.024117Z"
   },
   {
+   "alts": [],
    "auto": false,
    "body": "",
    "cloud": [
@@ -2429,6 +2507,7 @@
    "country": "Finland",
    "created": "2026-12-07T12:04:18.838Z",
    "date": "2026-11-27",
+   "distinct": [],
    "doubtful": [],
    "enddate": "2026-11-28",
    "episode": "E2",
@@ -2447,9 +2526,20 @@
       "Petri Tikkanen"
      ],
      "card": true,
-     "image": "",
+     "image": "20261127-28_Jyvaskyla_Tikkanen_Parry_2449f_10per1s_usm.png",
      "link": "https://www.taivaanvahti.fi/observations/show/149918",
-     "perm": "asked",
+     "perm": "yes",
+     "pop": false,
+     "shows": null
+    },
+    {
+     "by": [
+      "Petri Tikkanen"
+     ],
+     "card": true,
+     "image": "20261127-28_Jyvaskyla_Tikkanen_Parry_2449f_10per1s_br.png",
+     "link": "https://www.taivaanvahti.fi/observations/show/149918",
+     "perm": "yes",
      "pop": false,
      "shows": null
     }
@@ -2471,9 +2561,10 @@
    "place": "Jyväskylä",
    "surface": [],
    "time": "",
-   "updated": "2026-12-07T12:14:51.557Z",
-   "_version": 2,
-   "_updatedAt": "2026-12-07T12:14:50.979437Z"
+   "updated": "2026-12-23T12:40:41.965Z",
+   "vote": [],
+   "_version": 3,
+   "_updatedAt": "2026-12-23T12:40:41.629359Z"
   },
   {
    "auto": false,
