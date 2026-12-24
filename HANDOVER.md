@@ -269,3 +269,10 @@ Marko took every photo without permission ("perm": "no") off the Log; the Atlas 
 Simulations and drawings stay whatever their permission field says (e.g. display 44's francyele162_sim.png).
 Runnan Lin's Vancouver camera images are all permitted. The build clears data/disp/ on every run and the site
 branch keeps no history, so a picture taken off the Log leaves the site with the next deploy.
+
+## Map clicks on merged dots (24 Dec)
+
+A dot holding up to three displays (OPEN_DIRECT = 3, the same number a search opens) opens their cards straight away
+when clicked, whether they are at one place or at places that stay merged at the deepest zoom. With more, a click at
+one place pins the pop-up of hexagons, and at several places it zooms in, or at the deepest zoom opens the place card.
+Marko: "go with the three rule for now and change as needed".
