@@ -1919,7 +1919,7 @@ function dDocs(d) {
     if (it.link) byLink.set(it.link, ng);
     out.push(ng);
   });
-  // then lines with the same observers become one, with their links numbered (source 1 · 2 · 3)
+  // then lines with the same observers become one, with their links numbered (1 · 2 · 3)
   const merged = [], byObs = new Map();
   out.filter(g => g.link || g.by.length).forEach(g => {
     // "unknown" in two lines with different links may be two different people, so such lines stay apart
@@ -1929,6 +1929,23 @@ function dDocs(d) {
     if (k != null) byObs.set(k, ng); merged.push(ng);
   });
   return merged;
+}
+// "More on this display": the documentation links (credited, from the items) and then the Log's other links (field
+// "more": a collection, a thread, a blog post of the day or night; not credited). A single link is the phrase itself;
+// otherwise each documentation link is named by its observers (or its site when they are unknown), several links of the
+// same observers numbered, and each other link by its label.
+function moreLine(d) {
+  const site = u => String(u).replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  const docs = dDocs(d).filter(g => g.links.length), more = d.more || [];
+  if (!docs.length && !more.length) return "";
+  if (docs.length === 1 && docs[0].links.length === 1 && !more.length) return `<div class="ddocs"><div>${a(docs[0].links[0], T("More on this display"))}</div></div>`;
+  const named = docs.length > 1 || more.length > 0;
+  const parts = docs.map(g => {
+    const who = g.by.filter(n => !/^unknown$/i.test(String(n).trim())), name = named ? (who.length ? obsList(who) : esc(site(g.links[0]))) : "";
+    return g.links.length === 1 ? a(g.links[0], name) : `<span style="white-space:nowrap">${name ? name + " " : ""}${g.links.map((l, i) => a(l, i + 1)).join(" · ")}</span>`;
+  }).concat(more.map(m => a(m.url, esc((LANG === "es" && m.label_es) || m.label || site(m.url)))));
+  return `<div class="ddocs"><div>${T("More on this display")}: ${parts.join(" · ")}</div></div>`;
 }
 const dShows = (it, c) => it.shows == null || it.shows.includes(c);
 const dCredit = (d, c) => [...new Set(d.items.filter(it => dShows(it, c)).flatMap(it => it.by))];
@@ -2428,12 +2445,9 @@ function dCard(d) {
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}" title="${T("A first is the earliest known to the log; an earlier one can always turn up.")}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(fName(d, c))} — ${uCredit(c).length ? obsList(uCredit(c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
     `<div class="dhalos">${haloChips(d.halos, c => !d.doubtful.includes(c), c => dGroup(d, c), c => (d.onsurface || []).includes(c) ? " " + T("(on the surface)") : "")}</div>` +
     dSymLine(d) +
-    // sources: one observer group → the link alone (the observer is named at the top); several → each group's name with its link
-    `<div class="ddocs">${dDocs(d).map((g, _, all) => `<div>${all.length > 1 ? obsList(g.by) : ""}${g.links.length ? (all.length > 1 && g.by.length ? " · " : "") + (g.links.length === 1 ? `<a href="${esc(g.links[0])}" target="_blank" rel="noopener">${T("source")}</a>`
-      : `<span style="white-space:nowrap">${T("source")} ${g.links.map((l, i) => `<a href="${esc(l)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" · ")}</span>`) : ""}</div>`).join("")}</div>` +
+    moreLine(d) +
     // news items that list this display (news.json "displays"), linked back from the card
-    (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs">${T("In the news")}: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(nT(n, "title"))}</a>` : "").filter(Boolean).join(" · ")}</div>` : "") +
-    ((d.more || []).length ? `<div class="ddocs">${T(d.light === "sun" ? "More from this day" : "More from this night")}: ${d.more.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc((LANG === "es" && m.label_es) || m.label || m.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>`).join(" · ")}</div>` : "") +
+    (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs"><div>${T("In the news")}: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(nT(n, "title"))}</a>` : "").filter(Boolean).join(" · ")}</div></div>` : "") +
     `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? T("No gram: the model data starts in 2017.") : d._pos && d._pos.approx ? T("No gram: the exact place is not known.") : "")}</div>` +
     (d.notes ? noteHTML((LANG === "es" && d.notes_es) || d.notes) : "") +
     (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") }))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? T("Simulation") : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");

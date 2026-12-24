@@ -3627,27 +3627,27 @@
      "shows": null
     }
    ],
-   "lat": "",
+   "lat": 10.5,
    "light": "sun",
    "lightsub": "",
-   "lon": "",
+   "lon": -66.9333,
    "maxsim": "",
    "more": "",
    "nfc": [],
    "nfp": [],
-   "notes": "",
+   "notes": "Marked on Caracas here but observed across the country, as informed by Franklin Fernanzed on X: \"...visible in several states across the country: Anzoátegui, Nueva Esparta, Sucre, Aragua, Carabobo, Lara, Zulia, and Cojedes.\"",
    "novel": [],
    "observers": [
     "unknown"
    ],
    "onsurface": [],
-   "place": "",
+   "place": "Caracas",
    "surface": [],
    "time": "",
-   "updated": "2026-12-18T13:13:41.035Z",
+   "updated": "2026-12-24T06:11:15.491Z",
    "vote": [],
-   "_version": 2,
-   "_updatedAt": "2026-12-18T13:13:40.455296Z"
+   "_version": 5,
+   "_updatedAt": "2026-12-24T06:11:14.754426Z"
   },
   {
    "alts": [],
