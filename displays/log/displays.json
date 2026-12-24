@@ -340,10 +340,10 @@
    "place": "Asunción",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:34:54.397Z",
+   "updated": "2026-12-24T04:56:32.238Z",
    "vote": [],
-   "_version": 19,
-   "_updatedAt": "2026-12-23T12:34:54.066933Z"
+   "_version": 20,
+   "_updatedAt": "2026-12-24T04:56:31.528481Z"
   },
   {
    "cloud": [
@@ -2596,10 +2596,10 @@
    "place": "Jyväskylä",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:40:41.965Z",
+   "updated": "2026-12-24T04:50:42.616Z",
    "vote": [],
-   "_version": 3,
-   "_updatedAt": "2026-12-23T12:40:41.629359Z"
+   "_version": 4,
+   "_updatedAt": "2026-12-24T04:50:41.947397Z"
   },
   {
    "auto": false,
