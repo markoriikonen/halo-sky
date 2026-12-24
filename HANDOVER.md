@@ -276,3 +276,13 @@ A dot holding up to three displays (OPEN_DIRECT = 3, the same number a search op
 when clicked, whether they are at one place or at places that stay merged at the deepest zoom. With more, a click at
 one place pins the pop-up of hexagons, and at several places it zooms in, or at the deepest zoom opens the place card.
 Marko: "go with the three rule for now and change as needed".
+
+## "More on this display" and phones (24 Dec)
+
+The card's "source" links and its "More from this day/night" line are now one line, "More on this display"
+(Spanish "Más sobre este despliegue"): a single link is the phrase itself; otherwise the documentation links are named
+by their observers (the site, e.g. x.com, when unknown) and the Log's other links follow with their labels. Marko chose
+the phrase because the links are often not original sources, and kept both Log fields (documentation entries carry
+credit, picture, permission and halos; the other-links box is uncredited).
+On small screens the map is drawn at a fraction of its desktop size; the display marks now keep their desktop size on
+screen (dScr in dScale), so hexagons no longer turn into blobs on phones. Marko doesn't use a phone: check phone views here.
