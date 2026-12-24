@@ -2136,6 +2136,8 @@ function dispDraw() {
     .on("pointerenter pointermove", (ev, c) => { dispTip(ev, c); if (ev.type === "pointerenter") epiShow(c, cl); }).on("pointerleave", () => { leaveTip(); epiHide(); })
     .on("click", (ev, c) => {
       ev.stopPropagation();
+      // a few displays (one place, or places that stay merged at the deepest zoom): their own cards at once, no place card between
+      if (c.m.length > 1 && c.m.length <= OPEN_DIRECT && (nPlaces(c.m) === 1 || zk >= 15.9)) { closeTip(); dPickMany(c.m.map(d => d.id)); return; }
       if (c.m.length > 1 && nPlaces(c.m) === 1) { placeTip(ev, c, true); return; }
       closeTip(); c.m.length === 1 ? (dispLoc = null, dPick(c.m[0].id)) : zk < 15.9 ? zoomToCluster(c) : openLoc(c);
     });
@@ -2330,6 +2332,14 @@ function dispTip(ev, c) {
 }
 function openLoc(c) {
   dispLoc = { ids: c.m.map(d => d.id), title: placeTitle(c.m) };
+  dispCards(); dispList();
+  document.getElementById("cards").parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const OPEN_DIRECT = 3;                         // the same number of cards a search opens by itself
+function dPickMany(ids) {                      // ids newest first; they open in that order, ahead of the cards already open
+  dispLoc = null;
+  ids.slice().reverse().forEach(id => { dispPicked = dispPicked.filter(x => x !== id); dispPicked.unshift(id); });
+  dispPicked = dispPicked.slice(0, CARD_MAX);
   dispCards(); dispList();
   document.getElementById("cards").parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
 }
