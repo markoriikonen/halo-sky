@@ -2323,7 +2323,26 @@
    "_updatedAt": "2026-12-23T12:53:13.565524Z"
   },
   {
-   "alts": [],
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ],
+    [
+     "20C",
+     "20H"
+    ],
+    [
+     "24CA",
+     "24H",
+     "24CB"
+    ],
+    [
+     "35C",
+     "35H"
+    ]
+   ],
    "auto": false,
    "body": "",
    "cloud": [
@@ -2332,12 +2351,25 @@
    "country": "Mexico",
    "date": "2025-05-25",
    "distinct": [],
-   "doubtful": [],
+   "doubtful": [
+    "24CA",
+    "24CB"
+   ],
    "enddate": "",
    "episode": "",
    "halos": [
-    "9RC",
-    "22H"
+    "22H",
+    "9CA",
+    "9CB",
+    "20C",
+    "24CA",
+    "24CB",
+    "35C",
+    "9H",
+    "20H",
+    "24H",
+    "35H",
+    "TA"
    ],
    "id": "33",
    "items": [
@@ -2358,10 +2390,10 @@
    "lightsub": "",
    "lon": -99.04564,
    "maxsim": "",
-   "more": "",
+   "more": "More photos of the display on X: https://x.com/brossamadoz/status/2132209106186575876?s=19",
    "nfc": [],
    "nfp": [],
-   "notes": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
+   "notes": "A widely photographed display in Mexico City and around.",
    "novel": [],
    "observers": [
     "julioalbertogon49"
@@ -2370,10 +2402,10 @@
    "place": "Ecatepec de Morelos",
    "surface": [],
    "time": "",
-   "updated": "2026-12-23T12:53:35.016Z",
+   "updated": "2026-12-28T12:19:11.375Z",
    "vote": [],
-   "_version": 5,
-   "_updatedAt": "2026-12-23T12:53:34.682548Z"
+   "_version": 11,
+   "_updatedAt": "2026-12-28T12:20:00Z"
   },
   {
    "auto": false,

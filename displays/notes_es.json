@@ -25,8 +25,8 @@
     "es": "Elevación del sol de 22° a las 08:22. El montaje de fotogramas lo hizo Runnan Lin a partir del video. Aunque no tan larga (probablemente por la menor calidad de la imagen), la extensión del arco cenital también se ve en la imagen de María Muñoz, tomada también en Bachaquero."
   },
   "33": {
-    "en": "Also other people photographed this, as can be seen in the X link. 22° halo is quite sharp, so likely involves 22° tangent arc, even dominating. For this reason 9° column-random orientation identification.",
-    "es": "Otras personas también lo fotografiaron, como se ve en el enlace de X. El halo de 22° es bastante nítido, así que probablemente incluye el arco tangente de 22°, que incluso domina. Por eso el de 9° se identifica como de orientación columnar-aleatoria (rand-col)."
+    "en": "A widely photographed display in Mexico City and around.",
+    "es": "Despliegue muy fotografiado en Ciudad de México y sus alrededores."
   },
   "35": {
     "en": "Simulation for +38° (Leskelä's display).",
@@ -95,5 +95,9 @@
   "51": {
     "en": "Marked on Caracas here but observed across the country, as informed by Franklin Fernández on X: \"...visible in several states across the country: Anzoátegui, Nueva Esparta, Sucre, Aragua, Carabobo, Lara, Zulia, and Cojedes.\"",
     "es": "Marcado aquí en Caracas, pero observado en todo el país, según informó Franklin Fernández en X: «...visible en varios estados del país: Anzoátegui, Nueva Esparta, Sucre, Aragua, Carabobo, Lara, Zulia y Cojedes»."
+  },
+  "33.more1": {
+    "en": "More photos of the display on X",
+    "es": "Más fotos del despliegue en X"
   }
 }
