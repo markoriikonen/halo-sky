@@ -892,6 +892,34 @@ async function firstsAfter(body, now) {        // this display is earlier: later
   }
   return notes;
 }
+// a deleted display's first flags go to the earliest other display in the same country (or anywhere, for a world first)
+// that has the halo for certain; where only an uncertain or either/or one has it, or none, a note says so
+const andList = hs => hs.length > 1 ? hs.slice(0, -1).join(", ") + " and " + hs[hs.length - 1] : hs[0];
+async function firstsOnDelete(r, now) {
+  const notes = [], upd = new Map();
+  for (const [k, label, scope] of FIRST_KINDS) {
+    const where = scope(r); if (!where) continue;
+    for (const c of r[k] || []) {
+      const e = displays.filter(d => d.id !== r.id && scope(d) === where && d.date && sureIn(d, c))
+        .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (+a.id) - (+b.id))[0];
+      if (!e) {
+        const u = displays.find(d => d.id !== r.id && scope(d) === where && (d.halos || []).includes(c));
+        notes.push(u ? `The ${label} of ${hn(c)} went with display ${r.id}. Display ${u.id} (${placeOf(u)}, ${u.date}) has it as uncertain or either/or: flag it there if it should be the first.`
+                     : `The ${label} of ${hn(c)} went with display ${r.id}: no other display has it.`);
+        continue;
+      }
+      if ((e[k] || []).includes(c)) continue;
+      const x = upd.get(e.id) || { d: e, f: {}, got: {} };
+      x.f[k] = [...(x.f[k] || e[k] || []), c]; (x.got[label] = x.got[label] || []).push(hn(c)); upd.set(e.id, x);
+    }
+  }
+  for (const x of upd.values()) {
+    await db.collection("displays").doc(x.d.id).update({ ...x.f, updated: now });
+    const what = Object.entries(x.got).map(([label, hs]) => `${label}${hs.length > 1 ? "s" : ""} ${andList(hs)}`).join("; ");
+    notes.push(`Moved the ${what} from display ${r.id} to display ${x.d.id} (${placeOf(x.d)}, ${x.d.date}), the earliest that has it.`);
+  }
+  return notes;
+}
 function showNotes(list) { const n = $("fnote"); n.hidden = !list.length; n.innerHTML = list.map(t => `<div>${esc(t)}</div>`).join(""); }
 
 // ---------- record list and form ----------
@@ -1023,9 +1051,12 @@ $("savebtn").addEventListener("click", async () => {
 });
 $("delbtn").addEventListener("click", () => { $("delyes").hidden = false; $("delbtn").hidden = true; setStatus(`Delete display ${current}? This cannot be undone.`, true); });
 $("delyes").addEventListener("click", async () => {
-  const id = current;
+  const id = current, r = displays.find(d => d.id === id);
   try { await db.collection("displays").doc(id).delete(); dirty = false; setStatus(`Deleted display ${id}.`); startNew(); }
-  catch (e) { setStatus("Not deleted: " + (e.message || e.code), true); }
+  catch (e) { setStatus("Not deleted: " + (e.message || e.code), true); return; }
+  if (!r) return;
+  try { showNotes(await firstsOnDelete(r, new Date().toISOString())); }
+  catch (e) { showNotes([`Display ${id} is deleted, but its first flags could not be moved: ${e.message || e.code}`]); }
 });
 function readOnly() {
   $("robanner").hidden = false; $("savebtn").hidden = true; $("delbtn").hidden = true; $("newbtn").hidden = true;

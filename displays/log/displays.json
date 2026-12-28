@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
- "exported": "2026-12-23",
- "count": 55,
+ "exported": "2026-12-28",
+ "count": 54,
  "records": [
   {
    "cloud": [
@@ -531,97 +531,6 @@
    "vote": [],
    "_version": 6,
    "_updatedAt": "2026-12-23T12:36:08.579904Z"
-  },
-  {
-   "alts": [],
-   "auto": false,
-   "body": "",
-   "cloud": [
-    "High"
-   ],
-   "country": "Mexico",
-   "date": "2026-10-29",
-   "distinct": [],
-   "docu": [
-    "video"
-   ],
-   "doubtful": [],
-   "enddate": "",
-   "episode": "",
-   "halos": [
-    "LIT",
-    "USP",
-    "TA",
-    "IA",
-    "W",
-    "120PH",
-    "PH",
-    "22H",
-    "46H",
-    "MPC",
-    "HA"
-   ],
-   "id": "8",
-   "items": [
-    {
-     "by": [
-      "_irene .t_"
-     ],
-     "card": true,
-     "image": "",
-     "link": "https://x.com/brossamadoz/status/2115939015564157037",
-     "perm": "no",
-     "shows": null,
-     "type": "video"
-    },
-    {
-     "by": [
-      "_irene .t_"
-     ],
-     "card": true,
-     "image": "",
-     "link": "https://x.com/brossamadoz/status/2115939015564157037",
-     "perm": "no",
-     "shows": null,
-     "type": "video"
-    },
-    {
-     "by": [
-      "_irene .t_"
-     ],
-     "card": true,
-     "image": "",
-     "link": "https://x.com/brossamadoz/status/2115939015564157037",
-     "perm": "no",
-     "pop": true,
-     "shows": null,
-     "type": "video"
-    }
-   ],
-   "lat": 20.67517,
-   "light": "sun",
-   "lightsub": "",
-   "lon": -103.34733,
-   "maxsim": "",
-   "more": "",
-   "nfc": [
-    "HA",
-    "LIT"
-   ],
-   "nfp": [],
-   "notes": "",
-   "novel": [],
-   "observers": [
-    "_irene .t_"
-   ],
-   "onsurface": [],
-   "place": "Guadalajara",
-   "surface": [],
-   "time": "14:00",
-   "updated": "2026-12-23T12:36:29.610Z",
-   "vote": [],
-   "_version": 11,
-   "_updatedAt": "2026-12-23T12:36:29.259046Z"
   },
   {
    "alts": [],
