@@ -180,7 +180,10 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 | Odd radius column | odd radius column arcs |
 | Odd radius Parry | odd radius Parry arcs, flip |
 | Parry-Hastings | Parry, flip Parry, Hastings, flip Hastings, rotated Parry, rotated flip Parry, rotated Hastings, rotated flip Hastings |
-| Pole arcs | pole arcs, flip (plate and Parry; pole arcs and their extensions) |
+| Pole arcs | pole arcs, flip (plate and Parry; pole arcs and their extensions); MS pole circles (multiple scattering, with their flips) |
+| Indirect-light halos | indirect light (two-crystal halos that are not pole circles, and halos lit by a reflection from a surface) |
+| Branched plates | branched plates, with flips |
+| Lowitz | Lowitz and alternate Lowitz orientation, with interim names for alternate Parry (a survey with naming options, not the final table) |
 | Tape | Tape arcs, flip (Tape, Tape extensions, anti-Tape, anti-Tape extensions) |
 | Ounasvaara | Ounasvaara arcs, flip (arcs and extensions) |
 | 46° lateral | 46° lateral arcs (column; 46° lateral arcs, extensions, anthelic 46° lateral arcs, anthelic extensions) |
@@ -188,17 +191,62 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 | Diffuse halos | diffuse arcs, diffuse halos (rear and front of each; the random ones may become "diffuse circular halos") |
 | Helic arcs | helic arcs part 1: 62°, 28° and 64° pyramid helic and fliphelic arcs, plate and Parry |
 
+**Multiple scattering, pole circles (first part of work order step 1; 22 Dec 2026)**
+- `halo_names_ms_pole_circles.xlsx`, built by `build_ms_pole.py`, sorts out Marko's table `names/in/pole2/Pole_arcs_Pole_circles_modified.xlsx`. Its last tab says what became of each row of that table.
+- It is the third table of the Pole arcs naming group: the reader's scheme, wording and extension name carry over (the wordings are imported from `build_pole.py`). "MS" follows the orientation word: plate zenith circle, plate MS zenith circle.
+- **Doppelgängers have their own rows** (Marko): plate and Parry MS zenith circles are different halos, as are the plate and Parry zenith arcs. Birefringence even puts plate and Parry refraction halos at slightly different positions.
+- Halos: zenith, nadir and horizon circles (parhelic circle + pole arc), upper and lower 22° circles (parhelic circle + tangent arc, the Bravais circle; only the upper one observed), the integrated zenith and nadir arcs (horizon glow + zenith or nadir arc), the six Parry circles (parhelic circle + Parry arcs, the Parry doppelgängers of the Bravais circle: "MS upper vex Parry circle", or "upper vex Parry Bravais circle" in the options with persons' names), and the flips. An integrated horizon arc cannot exist: the horizon arcs need light from beyond 58° elevation.
+- **Names Marko settled**: "integrated zenith arc" stays, as observers use it (the glow makes endless zenith arcs, integrated together), never "integrated zenith circle"; "fixed zenith circle" is the other option. "Barwick arc", in style with Kern arc and Dufay arc, though it is a full circle.
+- **Persons' names for the extensions, four options**: all-Kern, all-Dufay, all-Barwick, and Dufay (plate), Kern (Parry), Barwick (multiple scattering). In the last one a display with both kinds can be called Dufay-Barwick. The plate extensions have two raypaths (135 and 136) and are named after the main one (pla 135).
+- The pole arcs workbooks gained the extension option "circle" (plate zenith circle, upper horizon circle, pole circle A). It fits plate orientation, where 135 and 136 together make a full circle (352 and 362 likewise); the Parry one (312) covers only about 170–245° of azimuth, which Marko accepts.
+
+**Indirect-light halos (23 Dec 2026)**
+- **Term settled with Marko**: indirect-light halos are halos whose light source is not the sun itself but something it lights. Three classes: multiple scattering (another crystal's halo), horizon glow, reflected light (from a surface). He dislikes "secondary".
+- **"surface", not "water", in path names** (Marko: the reflection flipsun has very likely come from bright ice too): surface–tangent arc = reflection tangent arc. Not to be mixed up with surface halos, made by crystals lying on a surface.
+- `halo_names_indirect_light.xlsx`, built by `build_indirect_light.py` from Marko's list of paths, holds the ones that are not pole circles. Four schemes: path (parhelion–tangent arc), short names (44° parhelion), short names with places (Borlänge arc), orientation-raypath. Marko rejects shortened words (tanarc, zenarc, horarc, hortanarc, parhcircle).
+- **One row for both orders of the two crystals** (Marko): the path name reads both ways, parhelion <-> tangent arc. No "tangent arc of the parhelion" scheme.
+- **Integrated arcs**: the glow above the horizon works through 13 and the glow below it (snowy ground) through the flip nadir arc 213, at the same place, so the integrated arcs have both raypaths and no flips. There is no integrated tangent arc: the tangent arc follows the light elevation, so the glow is smeared out.
+- **Parry arcs in two-crystal halos**: only the descriptive names (upper and lower vex, shallowcave, deepcave), one row per arc, for tangent arc–Parry, Parry–Parry, parhelion–Parry, Parry–flipsun, Parry–flip parhelion, surface–Parry and zenith arc–Parry. A mirrored arc goes by the arc that is mirrored (upper vex Parry–flipsun = MS flip upper vex Parry).
+- **46° and 49° Parry, no 44° Parry** (Marko's question, answered with exact geometry in `parry_geometry.py`): the same Parry arc twice comes to 46.0° from the light at the closest, two neighbouring arcs to 49.4°; tangent arc–Parry reaches 43.7°. Only ten same-side pairs exist.
+- The 0° halos (0° parhelion, 0° tangent arc, 0° Parry) are listed for completeness; they lie on the light source.
+- The rows Claude added (flip 44° parhelion, flipsun–22° halo, flip parhelion–Parry, zenith arc–Parry) were accepted by Marko; the Proposed by column shows them.
+- The place name is **Naapurinvaara** arc (Marko: the official spelling).
+- `names/tools/two_crystal_sim.c` is the simulation behind the "How bright" tab (`ms_scores.json`: for each halo and sun elevation, above and below the horizon: contrast, elevation, azimuth, distance from the sun).
+- **flipsun / fliphelion is to be a reader's option everywhere** (Marko). The diffuse arcs workbook has "fliphelion" fixed in its names: add the option at consolidation. The plate and Parry flipsuns have no table yet (step 5).
+
+**Branched plates (23 Dec 2026)**
+- `halo_names_branched_plates.xlsx`, built by `build_branched_plates.py`; simulation `names/tools/branched_plate_sim.c` (one plate with a non-convex outline).
+- One crystal lit by the sun is single scattering, however many times the light enters it, so these are neither multiple scattering nor indirect light. Proposed place: plate orientation, branched plates as a crystal shape beside the pyramidal ones. Marko agrees that 46PH leaves multi-scattering.
+- Observation status (Marko): 46° uncertain. He has probably seen it in a spotlight display in Rovaniemi, but it needs a crystal sample as proof and none was taken. 49° not observed.
+- Two coloured parhelia: 46° (35|35, 46.0°) and 49° (35|46, 49.4°); | marks the gap. Both are halos of the sun near the horizon, and the 49° one depends on the depth of the notch between the branches. Marko left out the air-gap parhelia at 29° and 65°: they need thick crystals. "Branched plates" is settled as the group name.
+
+**To change in the Log when it is rebuilt after these hierarchies** (no priority, Marko 23 Dec 2026; leave the Log alone until then): 46PH out of multi-scattering; NVA is spelled Naapurinvaara arc. Lowitz: add the Lowitz helic arc, flipanthelic arc and flip parhelic circle and the twelve 120° arcs (only 120A, adj 120° flip-parhelic arc C, is there now); take out LPC, which does not exist; replace PLLOA–PLLOC and PALOA–PALOC by LOA–LOC with a suborientation button (see below).
+
+**Lowitz and alternate Lowitz orientation (24–25 Dec 2026; the last part of step 1)**
+- `halo_names_lowitz.xlsx`, built by `build_lowitz.py`, from the options in Marko's nomenclature paper and his corrections of 25 and 26 Dec. 46 rows: 22°, flip-parhelic, 46° and 120° arcs, point arcs and circles, and the alternate 22°, 46°, 120° and point arcs. Theoretical halos are included on purpose (Marko). Seven schemes; the family word is an option (Lowitz arc, parhelic arc, 22° contact arc).
+- **Marko's wishes**: no Lowitz proliferation (he saw one arc), so "parhelic arc" (from Walter Tape's "subparhelic arcs") is offered wherever "Lowitz" stands. "alternative" and "alt" beside "alternate". Tricker is not used in halo names. No "Parry this and Parry that" for alternate Parry.
+- **120° arcs: six parhelic and six flip-parhelic** (Marko's finding from simulations, confirmed with `tools/lowitz_sim.c`). What counts is whether the two reflecting prism faces are adjacent or alternate: 3568 = b56b (adj A), 4673 = b34b (adj B), 5784 = b45b (adj C, the observed flip arc 120A); b35b, b46b, b57b (alt A, B, C). **Same look, same letter, whatever the faces** (Marko). In the alternate orientation adj and alt change places, and so do the raypaths of A and B: alternate adj A = 4673, b34b looks like the classic alt A.
+- **Liljequist arcs**: concave = 3b5 (A, Log CLA), convex = 4b6 (B, VLA). 5b7 (C) is convex with an arrowhead at the flip parhelion and has not been seen, which puzzles Marko. 3b5 shoots past the Parry arc 35 in photos, so names that tie these arcs to Parry arcs are doubtful.
+- **Circles and point arcs** (Marko): Lowitz makes the flip parhelic circle, helic arc and flipanthelic arc; column the parhelic circle, fliphelic arc and Tricker arc; Parry all six. There is no Lowitz parhelic circle.
+- **Alternate Parry**: faces 3 and 6 vertical, 4 and 5 up, 7 and 8 down. The arcs are vex (46, 73), vexcave (35, 37; Marko prefers it to vex-shallowcave) and deepcave (57, 84). "V arc" is out: V is used for shapes.
+- **Orientation letters**: the letter draws the crystal and is never the first letter of the name. O random, Z Parry, N alternate Parry (Marko's), I plate, H column, S Lowitz, U alternate Lowitz (Claude's, accepted 26 Dec). Moilanen waits. I and O look like 1 and 0; Marko lets it be, as the letters are experimental.
+- **Checked by ray geometry** (`lowitz_geometry.py`): the alternate 46° arcs 13 and 31 are exact replicas of the supralateral and infralateral arcs.
+- **Suborientations** (Marko): plate, intermediate, Parry, full. An option of the halo, not separate halos: several can be chosen, full rules out the others, the count is one halo.
+
+**Marko's updated halo list (26 Dec 2026, not in the repo)** is only a guide to what is still missing; the tables are the reference, and slips in the list are not to be chased (Marko). Of its 400 halos 285 had naming tables on 26 Dec.
+
 **Known disharmonies, to settle at consolidation**: basal-reflection counterparts are handled three ways. "Extension" means different reflections in different orientations: 312 is a pole arc extension in Parry but the anthelic 46° supralateral arc in column, and 351 is an Ounasvaara arc in Parry but a 46° lateral extension in column. The Helic arcs group mixes flip and vanilla families. Pole arcs and Helic arcs span orientations. The odd radius plate workbook predates the Family column (orientation written "plate").
 
 **Work order** (agreed Dec 2026; Marko feels everything has to be written before the system can be judged):
-1. Survey multiple scattering and Lowitz orientation as lists only.
-2. Plate parhelia: 22°, 142°/98°, their flips; the 120° parhelion here or with the reflection halos.
-3. Random orientation: 22° and 46° halos, Odd radius random.
+1. ~~Survey multiple scattering and Lowitz orientation as lists only.~~ Done 26 Dec 2026, with naming tables, so steps 4 and 6 and the Tricker part of step 7 are largely done too.
+2. Plate parhelia: 22°, 142°, 98° and 120°, with their flips.
+3. Random orientation: 22°, 46° and 120° halos (the 87° and 116° clouds, the diffuse-c halo and the random flipanthelion are in the diffuse halos already). Odd radius random.
 4. Lowitz orientation.
 5. Reflection halos and helic arcs in Tape's sense: the point-arc quartet with its doppelgängers, Bottlinger's rings, parhelic circles, the fliphelion.
 6. Multiple scattering.
 7. Tricker orientation, unexplained halos and surface halos.
-8. Consolidation: short group names, a radius-class column and a collections column, the odd radius plate layout, the postponed fixes below, this handover.
+8. Blue edges (chromatic edges of the reflection halos) and diffraction effects (Jensen arcs, red rims, Beijing and Juva fringes). Added 29 Dec 2026.
+9. Consolidation: short group names, a radius-class column and a collections column, the odd radius plate layout, the postponed fixes below, this handover.
 
 **Postponed on purpose** (fix once all groups are in, since later groups may raise more such changes):
 - Raypath names of arcs with several raypaths: use "flip" + the parent's raypath name instead of listing them all (as in the helic table, "flip Par like13,16"), and keep the full lists in the Raypath column.
