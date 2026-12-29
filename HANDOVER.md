@@ -184,6 +184,8 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 | Indirect-light halos | indirect light (two-crystal halos that are not pole circles, and halos lit by a reflection from a surface) |
 | Branched plates | branched plates, with flips |
 | Lowitz | Lowitz and alternate Lowitz orientation, with interim names for alternate Parry (a survey with naming options, not the final table) |
+| Plate parhelia | 22°, 142°, 98° and 120° parhelia with their flips |
+| Random halos | 22°, 46° and 120° halos, and the front and rear diffuse 120° halos (group: Diffuse halos) |
 | Tape | Tape arcs, flip (Tape, Tape extensions, anti-Tape, anti-Tape extensions) |
 | Ounasvaara | Ounasvaara arcs, flip (arcs and extensions) |
 | 46° lateral | 46° lateral arcs (column; 46° lateral arcs, extensions, anthelic 46° lateral arcs, anthelic extensions) |
@@ -233,19 +235,25 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 - **Checked by ray geometry** (`lowitz_geometry.py`): the alternate 46° arcs 13 and 31 are exact replicas of the supralateral and infralateral arcs.
 - **Suborientations** (Marko): plate, intermediate, Parry, full. An option of the halo, not separate halos: several can be chosen, full rules out the others, the count is one halo.
 
+**Plate parhelia and random halos (work order steps 2 and 3; 29 Dec 2026)**
+- Both built by `build_parhelia.py`; brightnesses with `tools/prism_sim.c`, positions and shares in `parhelia_facts.json`.
+- Parhelia: named by degrees, or as rotated 22° parhelia with the label options of the rotated tangent arcs (142° = 3457 unit = A = rb, 98° = 3653 unit = B = br); Marko approves A / B. The 98° parhelia have not been observed. "Upper flip" and "lower flip" tell the place relative to the light.
+- **120° halo = 3568 alone** (Marko): only light that enters through a prism face reaches 120° itself. 1342 and 1352 are **diffuse 120° halos** (his idea): front without, rear with an odd number of basal reflections. The front one never goes beyond 120° and the rear one never inside it. 3b568 is kept in the rear one (Marko): it has no dark gap at 120°, is the brightest of them, and ends in a blue edge 30° from the antisolar point that may be observable with diamond-shaped crystals. 1342 and 1352 stay one halo on each side (Marko).
+- Still without a table in random orientation: the odd radius circular halos.
+
 **Marko's updated halo list (26 Dec 2026, not in the repo)** is only a guide to what is still missing; the tables are the reference, and slips in the list are not to be chased (Marko). Of its 400 halos 285 had naming tables on 26 Dec.
 
 **Known disharmonies, to settle at consolidation**: basal-reflection counterparts are handled three ways. "Extension" means different reflections in different orientations: 312 is a pole arc extension in Parry but the anthelic 46° supralateral arc in column, and 351 is an Ounasvaara arc in Parry but a 46° lateral extension in column. The Helic arcs group mixes flip and vanilla families. Pole arcs and Helic arcs span orientations. The odd radius plate workbook predates the Family column (orientation written "plate").
 
 **Work order** (agreed Dec 2026; Marko feels everything has to be written before the system can be judged):
 1. ~~Survey multiple scattering and Lowitz orientation as lists only.~~ Done 26 Dec 2026, with naming tables, so steps 4 and 6 and the Tricker part of step 7 are largely done too.
-2. Plate parhelia: 22°, 142°, 98° and 120°, with their flips.
-3. Random orientation: 22°, 46° and 120° halos (the 87° and 116° clouds, the diffuse-c halo and the random flipanthelion are in the diffuse halos already). Odd radius random.
+2. ~~Plate parhelia: 22°, 142°, 98° and 120°, with their flips.~~ Done 29 Dec 2026.
+3. Random orientation: 22°, 46° and 120° halos (the 87° and 116° clouds, the diffuse-c halo and the random flipanthelion are in the diffuse halos already). Done 29 Dec 2026 except for the odd radius circular halos.
 4. Lowitz orientation.
 5. Reflection halos and helic arcs in Tape's sense: the point-arc quartet with its doppelgängers, Bottlinger's rings, parhelic circles, the fliphelion.
 6. Multiple scattering.
 7. Tricker orientation, unexplained halos and surface halos.
-8. Blue edges (chromatic edges of the reflection halos) and diffraction effects (Jensen arcs, red rims, Beijing and Juva fringes). Added 29 Dec 2026.
+8. Blue edges (chromatic edges of the reflection halos; also the one of 3b568 in the rear diffuse 120° halo) and diffraction effects (Jensen arcs, red rims, Beijing and Juva fringes). Added 29 Dec 2026.
 9. Consolidation: short group names, a radius-class column and a collections column, the odd radius plate layout, the postponed fixes below, this handover.
 
 **Postponed on purpose** (fix once all groups are in, since later groups may raise more such changes):
