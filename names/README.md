@@ -1,6 +1,6 @@
 # Alternative halo nomenclatures (work in progress)
 
-Marko Riikonen's naming alternatives for the Halo Sky Atlas: one workbook per table (`halo_names_*.xlsx`), built by the Python scripts in this folder. They are drafts. Groups, names and codes will be revised once every halo group is written, and the codes 300–846 are placeholders. Anyone is welcome to work on them. The concepts, the decisions so far and the work order are in the "Alternative nomenclatures" section of `../HANDOVER.md`.
+Marko Riikonen's naming alternatives for the Halo Sky Atlas: one workbook per table (`halo_names_*.xlsx`), built by the Python scripts in this folder. They are drafts. Groups, names and codes will be revised once every halo group is written, and the codes from 300 on are placeholders. Anyone is welcome to work on them. The concepts, the decisions so far and the work order are in the "Alternative nomenclatures" section of `../HANDOVER.md`.
 
 ## Running the scripts
 

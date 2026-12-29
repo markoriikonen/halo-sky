@@ -186,6 +186,7 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 | Lowitz | Lowitz and alternate Lowitz orientation, with interim names for alternate Parry (a survey with naming options, not the final table) |
 | Plate parhelia | 22°, 142°, 98° and 120° parhelia with their flips |
 | Random halos | 22°, 46° and 120° halos, and the front and rear diffuse 120° halos (group: Diffuse halos) |
+| Odd radius random | odd radius circular halos |
 | Tape | Tape arcs, flip (Tape, Tape extensions, anti-Tape, anti-Tape extensions) |
 | Ounasvaara | Ounasvaara arcs, flip (arcs and extensions) |
 | 46° lateral | 46° lateral arcs (column; 46° lateral arcs, extensions, anthelic 46° lateral arcs, anthelic extensions) |
@@ -239,7 +240,7 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 - Both built by `build_parhelia.py`; brightnesses with `tools/prism_sim.c`, positions and shares in `parhelia_facts.json`.
 - Parhelia: named by degrees, or as rotated 22° parhelia with the label options of the rotated tangent arcs (142° = 3457 unit = A = rb, 98° = 3653 unit = B = br); Marko approves A / B. The 98° parhelia have not been observed. "Upper flip" and "lower flip" tell the place relative to the light.
 - **120° halo = 3568 alone** (Marko): only light that enters through a prism face reaches 120° itself. 1342 and 1352 are **diffuse 120° halos** (his idea): front without, rear with an odd number of basal reflections. The front one never goes beyond 120° and the rear one never inside it. 3b568 is kept in the rear one (Marko): it has no dark gap at 120°, is the brightest of them, and ends in a blue edge 30° from the antisolar point that may be observable with diamond-shaped crystals. 1342 and 1352 stay one halo on each side (Marko).
-- Still without a table in random orientation: the odd radius circular halos.
+- **Odd radius circular halos**: `halo_names_odd_radius_circular_halos.xlsx`, built by `build_odd_random.py`, codes 1360–1365 (9°, 18°, 20°, 23°, 24°, 35°). Schemes: degrees, faces (Claude's, for Marko to judge), orientation-raypath; term halo / circular halo / ring as for the 22° and 46° halos. No persons' names, not even as search aliases (Marko): for most of them it is not certain who saw them first, and wrong attributions are not to be spread. 13-6 and 3-16 (and the like) are one halo in random orientation. Its last tab gives wedges and radii.
 
 **Marko's updated halo list (26 Dec 2026, not in the repo)** is only a guide to what is still missing; the tables are the reference, and slips in the list are not to be chased (Marko). Of its 400 halos 285 had naming tables on 26 Dec.
 
@@ -248,7 +249,7 @@ Marko is building naming alternatives as spreadsheets for a future name switcher
 **Work order** (agreed Dec 2026; Marko feels everything has to be written before the system can be judged):
 1. ~~Survey multiple scattering and Lowitz orientation as lists only.~~ Done 26 Dec 2026, with naming tables, so steps 4 and 6 and the Tricker part of step 7 are largely done too.
 2. ~~Plate parhelia: 22°, 142°, 98° and 120°, with their flips.~~ Done 29 Dec 2026.
-3. Random orientation: 22°, 46° and 120° halos (the 87° and 116° clouds, the diffuse-c halo and the random flipanthelion are in the diffuse halos already). Done 29 Dec 2026 except for the odd radius circular halos.
+3. Random orientation: 22°, 46° and 120° halos (the 87° and 116° clouds, the diffuse-c halo and the random flipanthelion are in the diffuse halos already). The odd radius circular halos too. Done 29 Dec 2026.
 4. Lowitz orientation.
 5. Reflection halos and helic arcs in Tape's sense: the point-arc quartet with its doppelgängers, Bottlinger's rings, parhelic circles, the fliphelion.
 6. Multiple scattering.
