@@ -78,6 +78,9 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: u
 #newsbox .nphotos img { max-width: 100%; width: auto; height: auto; max-height: 60vh; border-radius: 4px; display: block; }
 #newsbox figcaption { font-size: 12px; color: var(--muted); margin-top: 3px; }
 #credits { margin-top: -10px; }
+.spin circle { fill: none; stroke: #b3261e; stroke-width: 2.5; }
+.spin circle.c { fill: #b3261e; stroke: none; }
+.spin text { font: 600 11px system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 #foot a, #credits a, #about a { color: inherit; }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; min-width: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; }
@@ -495,7 +498,7 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
   </div>
 
   <p class="note" id="foot"></p>
-  <p class="note" id="credits" data-th="credits">Credits: cloud data ECMWF IFS via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); Köppen–Geiger classes from Beck et al. (2023), <i>Scientific Data</i> 10, 724 (CC BY 4.0); coastlines and borders from <a href="https://www.naturalearthdata.com/">Natural Earth</a>; flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT). Display pictures © their observers, who are named with each display. Requests and display reports: <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>. Source code: <a href="https://github.com/markoriikonen/halo-sky">github.com/markoriikonen/halo-sky</a>.</p>
+  <p class="note" id="credits" data-th="credits">Credits: cloud data ECMWF IFS via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); Köppen–Geiger classes from Beck et al. (2023), <i>Scientific Data</i> 10, 724 (CC BY 4.0); coastlines and borders from <a href="https://www.naturalearthdata.com/">Natural Earth</a>; place names for the search from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) and the <a href="https://github.com/dr5hn/countries-states-cities-database">countries-states-cities database</a> (ODbL); flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT). Display pictures © their observers, who are named with each display. Requests and display reports: <a href="mailto:contact@haloskyatlas.com">contact@haloskyatlas.com</a>. Source code: <a href="https://github.com/markoriikonen/halo-sky">github.com/markoriikonen/halo-sky</a>.</p>
   <div class="ymodal" id="ymodal" hidden role="dialog" aria-modal="true" aria-labelledby="ytitle">
     <div class="ypanel">
       <div class="yhead"><div><div class="name" id="ytitle"></div><div class="meta" id="ymeta"></div></div>
@@ -2157,6 +2160,7 @@ function epiShow(c, cl) {
 function epiHide() { gEpi.selectAll("*").remove(); }
 function dispDraw() {
   dScrUpdate();
+  if (searchPin) pinDraw();
   const cl = clusters(dispSel);
   epiHide(); tipSpot = null;
   gDisp.selectAll("g.disp").data(cl, c => c.key).join("g").attr("class", "disp")
@@ -2635,7 +2639,7 @@ let searchPicked = [], searchUnits = [];
 function searchCards() {                       // on every redraw: the results of the search as card units, for Enter and for the button
   const q = dState.q.trim();
   searchUnits = [];
-  if (!q) { if (searchPicked.length) { dispPicked = dispPicked.filter(x => !searchPicked.includes(x)); searchPicked = []; } return; }
+  if (!q) { if (searchPin) { searchPin = null; pinDraw(); } if (searchPicked.length) { dispPicked = dispPicked.filter(x => !searchPicked.includes(x)); searchPicked = []; } return; }
   const found = new Set(dispSel.map(d => d.id)), done = new Set();
   dispSel.slice().sort((a, b) => dKey(b).localeCompare(dKey(a))).forEach(d => {
     if (done.has(d.id)) return;
@@ -2648,6 +2652,95 @@ function searchEnter() {
   dispPicked = dispPicked.filter(x => !searchPicked.includes(x)); searchPicked = [];
   if (searchUnits.length && searchUnits.length <= SEARCH_OPEN) openSearchCards();
   dispCards(); dispList();
+  mapToSearch();
+}
+// ---------- the map follows the search (on Enter) ----------
+// Displays found: the map fits them. None: the words are looked up as a country (the Log's names and the browser's
+// English and Spanish ones; the outline from the borders), a city of over 15,000 people or a state or region
+// (data/geo/<first letter>.json, loaded when needed), and the map goes there, a city or region with a pin.
+// Nothing found: the map stays as it is.
+const gNorm = t => String(t).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+let GEOC = null, searchPin = null;
+let REGION_L = null; try { REGION_L = new Intl.DisplayNames([LANG], { type: "region" }); } catch (e) {}
+const GEOF = {};
+async function geoCountries() {
+  if (GEOC) return GEOC;
+  let j = {}; try { j = await (await fetch("data/geo/countries.json")).json(); } catch (e) {}
+  const names = new Map(Object.entries(j.names || {})), iso = j.iso || {};
+  for (const lang of ["en", "es"]) try {
+    const dn = new Intl.DisplayNames([lang], { type: "region" });
+    Object.keys(iso).forEach(cc => { try { const n = dn.of(cc.toUpperCase()); if (n && n.toLowerCase() !== cc) names.set(gNorm(n), cc); } catch (e) {} });
+  } catch (e) {}
+  return GEOC = { names, iso };
+}
+async function geoFile(k) {
+  const f = /^[a-z]$/.test(k) ? k : "_";
+  if (!(f in GEOF)) GEOF[f] = fetch(`data/geo/${f}.json`).then(r => r.json()).catch(() => ({}));
+  return GEOF[f];
+}
+function countryFeat(key, C) {                  // a country's outline by name: the map's own names, then the code
+  for (const [n, f] of COUNTRIES) if (gNorm(n) === key) return f;
+  const cc = C.names.get(key); return cc && C.iso[cc] ? COUNTRY_ID.get(String(C.iso[cc])) || null : null;
+}
+function featBox(f) {                            // the main part of a country: its largest polygon and the big ones near it
+  const g = f.geometry, polys = g.type === "MultiPolygon" ? g.coordinates.map(c => ({ type: "Polygon", coordinates: c })) : [g];
+  const a = polys.map(p => ({ a: path.area(p), c: path.centroid(p), b: path.bounds(p) })).sort((x, y) => y.a - x.a), big = a[0];
+  const diag = Math.hypot(big.b[1][0] - big.b[0][0], big.b[1][1] - big.b[0][1]);
+  const keep = a.filter(x => x === big || (x.a >= big.a * .2 && Math.hypot(x.c[0] - big.c[0], x.c[1] - big.c[1]) < diag * 1.5));
+  return [d3.min(keep, x => x.b[0][0]), d3.min(keep, x => x.b[0][1]), d3.max(keep, x => x.b[1][0]), d3.max(keep, x => x.b[1][1])];
+}
+async function geoFind(q) {                      // the longest run of the words that names a place; among runs as long, a country, then the biggest place
+  const C = await geoCountries(), toks = gNorm(q).split(" ").filter(Boolean);
+  const single = new Set(dQ.words.map(gNorm).filter(w => w && !/^\d+$/.test(w)));     // single words: only those the search did not read as a year, light or cloud
+  const within = async rest => {                    // "Paris France", "Paris, Texas": the other words may name the country or a state
+    const ccs = new Set();
+    for (const w of [rest.join(" "), ...rest]) {
+      if (!w) continue;
+      const cc = C.names.get(w); if (cc) ccs.add(cc);
+      ((await geoFile(w[0]))[w] || []).filter(r => r[4] < 0).forEach(r => ccs.add(r[3]));
+    }
+    return ccs;
+  };
+  for (let n = toks.length; n > 0; n--) {
+    let best = null;
+    for (let i = 0; i + n <= toks.length; i++) {
+      const key = toks.slice(i, i + n).join(" ");
+      if (n === 1 && !single.has(key)) continue;
+      const f = countryFeat(key, C);
+      if (f) return { box: featBox(f) };
+      let rows = (await geoFile(key[0]))[key];
+      if (!rows || !rows.length) continue;
+      const ccs = await within([...toks.slice(0, i), ...toks.slice(i + n)]);
+      const inC = rows.filter(r => ccs.has(r[3])); if (inC.length) rows = inC;
+      const r = rows[0], pop = (inC.length ? 1e12 : 0) + (r[4] < 0 ? 150000 : r[4]);      // a place the other words narrow down comes first
+      if (!best || pop > best.pop) best = { pop, ll: [r[2], r[1]], k: r[4] < 0 ? 10 : 12, label: r[0] + (REGION_L ? ", " + REGION_L.of(r[3].toUpperCase()) : "") };
+    }
+    if (best) return best;
+  }
+  return null;
+}
+function mapGo(x0, y0, x1, y1, kMax) {
+  const k = Math.max(1, Math.min(kMax, W / ((x1 - x0) * 1.3 + 1e-6), H / ((y1 - y0) * 1.3 + 1e-6))), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k));
+}
+function pinDraw() {
+  gDisp.selectAll("g.spin").data(searchPin ? [searchPin] : []).join(enter => {
+    const g = enter.append("g").attr("class", "spin").attr("pointer-events", "none");
+    g.append("circle").attr("r", 6); g.append("circle").attr("r", 1.6).attr("class", "c");
+    g.append("text").attr("x", 9).attr("y", 4); return g;
+  }).attr("transform", p => { const [x, y] = proj(p.ll); return `translate(${x},${y}) scale(${dScale()})`; }).select("text").text(p => p.label);
+}
+async function mapToSearch() {
+  const q = dState.q.trim();
+  searchPin = null; pinDraw();
+  if (!q) return;
+  const pts = dispSel.filter(d => d._pos).map(d => proj(d._pos.ll));
+  if (pts.length) { mapGo(d3.min(pts, p => p[0]), d3.min(pts, p => p[1]), d3.max(pts, p => p[0]), d3.max(pts, p => p[1]), 8); return; }
+  const g = await geoFind(q);
+  if (!g || dState.q.trim() !== q) return;          // nothing found, or the search changed meanwhile
+  if (g.box) { mapGo(...g.box, 12); return; }
+  searchPin = { ll: g.ll, label: g.label }; pinDraw();
+  const [x, y] = proj(g.ll); mapGo(x, y, x, y, g.k);
 }
 function openSearchCards() {
   const add = searchUnits.slice(0, SEARCH_MAX).filter(x => !dispPicked.includes(x));

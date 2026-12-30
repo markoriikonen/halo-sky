@@ -49,6 +49,10 @@ for f in pov.glob("*.json"):
     if f.name != "tz.json":
         (out / "data" / "borders" / (f.stem + ".js")).write_text("window.FP_BORDERS_POV=" + f.read_text() + ";\n")
 t = t.replace("__TZPOV__", (pov / "tz.json").read_text())
+# place names for the search (viewer/geo, made by viewer/geo_build.py), loaded by the page only when a search finds no display
+(out / "data" / "geo").mkdir(parents=True, exist_ok=True)
+for f in (out / "data" / "geo").glob("*.json"): f.unlink()
+for f in (here / "geo").glob("*.json"): shutil.copy2(f, out / "data" / "geo" / f.name)
 # the page's words in Spanish (viewer/i18n/es.json, keyed by the English text); keys starting with _ are notes, not words
 es = {k: v for k, v in json.loads((here / "i18n" / "es.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 t = t.replace("__I18N_ES__", json.dumps(es, ensure_ascii=False))

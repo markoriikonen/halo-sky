@@ -350,3 +350,15 @@ same country (or anywhere, for a world first) that has the halo for certain (fir
 either/or one has it, or none, a note by the Save bar says so. Display 8 (Guadalajara, Mexico, 2026-10-29) was deleted:
 it was the Madrid display, claimed for Guadalajara. Its national firsts (helic arc, lower infralat Tape) had nowhere to
 go: no other Mexican display has those halos.
+
+## The map follows the search (30 Dec)
+
+Enter in the search box also moves the map (mapToSearch): displays found → the map fits them (at most zoom 8). None
+found → the words are looked up as a place (geoFind): the longest run of words that names a country (the Log's names
+plus the browser's English and Spanish names; outline from the borders, its main part only: featBox), a city of over
+15,000 people (GeoNames via geonamescache, with Latin-script alternate names such as Ciudad de México, Helsingfors) or a
+state or region (the Log's place list); among equally long runs a country wins, then a place the other words narrow
+down ("Paris, Texas", "Paris France"), then the biggest. A city or region gets a red pin with its name until the search
+is cleared. Nothing found: the map stays. Single words count only if the search did not read them as a year, light or
+cloud. Place files: viewer/geo/<letter>.json from viewer/geo_build.py (pip install geonamescache), copied to data/geo by
+build_page.py and fetched only when needed. Credits line names GeoNames and countries-states-cities.
