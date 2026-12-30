@@ -2051,7 +2051,8 @@ function dotSVG(list, R) {
   const r = R;                                            // one round dot, the same size as a hexagon, whatever the count
   return `<circle r="${r.toFixed(2)}" fill="${col}"/><text y="${R * 0.33}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="${R * 0.95}" fill="${D_TEXT[col] || "#1c2329"}">${list.length}</text>` + badges(aggFlags(list), r);
 }
-const dLabel = d => `${T("{n} halos", { n: hCount(d) })}${d.novel.length ? " ★" : ""}`;      // the marks (R, O, M, E, B) are left out of text for now: O reads as zero
+const nHalos = n => n === 1 ? T("1 halo") : T("{n} halos", { n });     // one display has a single halo (Humboldt 1799)
+const dLabel = d => `${nHalos(hCount(d))}${d.novel.length ? " ★" : ""}`;      // the marks (R, O, M, E, B) are left out of text for now: O reads as zero
 const dYear = d => +String(d.date || "").slice(0, 4);
 function dPos(d) {
   if (d.lat !== "" && d.lon !== "" && d.lat != null && !isNaN(+d.lat)) return { ll: [+d.lon, +d.lat], approx: false };
@@ -2439,7 +2440,7 @@ function dCard(d) {
       <div class="dt"><div class="dname">${esc(dName(d))}${d.cc ? `<img class="cflag" src="data/flags/${esc(d.cc)}.svg" alt="" title="${esc(cName(d) || "")}">` : ""}</div>
         <div class="dwho"><span class="dico" title="${T(dObs(d).length > 1 ? "Observers" : "Observer")}">${ICO_WHO}</span><span>${dObs(d).length ? dObs(d).map(n => String(n).length <= 24 ? `<span class="nw">${obsH(n)}</span>` : obsH(n)).join(", ") : `<i>${T("observer unknown")}</i>`}</span></div>
         <div class="dwho"><span class="dico" title="${T("Date")}">${ICO_WHEN}</span><span><span class="nw">${esc(dRange(d))}</span>${d.time ? ` · <span class="nw">${esc(d.time)}</span>` : ""}</span></div>
-        <div class="dmeta">${T("{n} halos", { n: hCount(d) })}${d.auto ? ` · ${camIcon} ${T("automatic camera")}` : ""}${d.maxsim ? " · " + T("at most {m} at the same time", { m: esc(d.maxsim) }) : ""}${d._pos && d._pos.approx ? " · " + T("location: country only") : ""}</div></div>
+        <div class="dmeta">${nHalos(hCount(d))}${d.auto ? ` · ${camIcon} ${T("automatic camera")}` : ""}${d.maxsim ? " · " + T("at most {m} at the same time", { m: esc(d.maxsim) }) : ""}${d._pos && d._pos.approx ? " · " + T("location: country only") : ""}</div></div>
       <button type="button" class="dx" aria-label="${T("Close this card")}">×</button></div>` +
     (dEp(d) ? `<div class="depi">${EPI_ICON}<span>${T("One of {n} places of a halo episode", { n: dEp(d).members.length })} · <a href="#" data-ep="${esc(d.episode)}">${T("see the episode")}</a></span></div>` : "") +
     (firsts.length ? `<div class="dfirst">${firsts.map(([k, lab, c]) => `<div><span class="${k}" title="${T("A first is the earliest known to the log; an earlier one can always turn up.")}">${k === "wf" ? "★ " : ""}${lab}:</span> ${esc(fName(d, c))} — ${uCredit(c).length ? obsList(uCredit(c)) : T("no documentation shows it")}</div>`).join("")}</div>` : "") +
@@ -2489,7 +2490,7 @@ function epCard(e) {
     `<div class="dhalos">${haloChips(halos, c => inLive.has(c) ? mem.some(d => d.halos.includes(c) && !d.doubtful.includes(c)) : sure(c), c => (live.find(x => x.g.includes(c)) || {}).g)}</div>` +
     dSymLine(symd) +
     (pos.length > 1 ? insetSVG(pos, 270, 220, 14) : "") +
-    `<div class="emem">${mem.map(d => `<button type="button" data-id="${esc(d.id)}"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">${hexSVG(d, 11)}</svg><span><b>${esc(dName(d))}</b><span class="dmeta">${esc(dRange(d))} · ${T("{n} halos", { n: hCount(d) })}</span></span></button>`).join("")}</div>` +
+    `<div class="emem">${mem.map(d => `<button type="button" data-id="${esc(d.id)}"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">${hexSVG(d, 11)}</svg><span><b>${esc(dName(d))}</b><span class="dmeta">${esc(dRange(d))} · ${nHalos(hCount(d))}</span></span></button>`).join("")}</div>` +
     (reason ? `<div class="ereason">${T("Joined as one episode:")} ${esc(reason)}</div>` : "") +
     `<div class="ejudge">${T("The places are joined by the judgement of whoever keeps the log; each has its own card.")}</div>` + permLink("e/" + e.id, T("Link to this episode"));
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== "ep:" + e.id); dispCards(); dispList(); });
