@@ -3885,7 +3885,7 @@
      "image": "Humboldt_0.png",
      "link": "https://archive.org/details/AlejandroHumboltViajeALasRegionesEquinocciales/Alejandro_Humbolt_viaje_a_las_regiones_equinocciales_tomo_1/page/n455/mode/2up",
      "perm": "yes",
-     "pop": false,
+     "pop": true,
      "shows": null
     },
     {
@@ -3918,7 +3918,7 @@
      "image": "Humboldt_3.png",
      "link": "https://archive.org/details/personalnarrati01humbgoog/page/236/mode/2up",
      "perm": "yes",
-     "pop": true,
+     "pop": false,
      "shows": null
     }
    ],
@@ -3941,10 +3941,10 @@
    "place": "Cumaná",
    "surface": [],
    "time": "",
-   "updated": "2026-12-30T15:07:41.000Z",
+   "updated": "2026-12-30T15:11:07.375Z",
    "vote": [],
-   "_version": 3,
-   "_updatedAt": "2026-12-30T15:07:41.5Z"
+   "_version": 5,
+   "_updatedAt": "2026-12-30T15:11:06.012727Z"
   }
  ]
 }
