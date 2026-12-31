@@ -300,6 +300,16 @@ ol.rank li span { font-family: var(--f-data); font-size: 12px; color: var(--mute
 .dthumbs figure { margin: 0; display: grid; gap: 3px; }
 .dthumbs img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); background: var(--bg); display: block; }
 .dthumbs figcaption { font-size: 11.5px; color: var(--muted); }
+.dbig { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.dbig .mag { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / .92); box-shadow: 0 1px 3px rgb(0 0 0 / .35); display: grid; place-items: center; color: #222; }
+.dbig .mag svg { width: 15px; height: 15px; }
+#lbox { position: fixed; inset: 0; z-index: 1000; background: rgb(18 18 18 / .88); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
+#lbox[hidden] { display: none; }
+#lbox figure { margin: 0; display: grid; gap: 8px; justify-items: center; cursor: default; max-width: 100%; }
+#lbox img { max-width: min(96vw, 1600px); max-height: calc(100vh - 90px); width: auto; height: auto; border-radius: 4px; background: #fff; }
+#lbox figcaption { color: #e8e8e8; font-size: 13px; text-align: center; }
+#lbox figcaption a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+#lbox .lbx { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .9); font-size: 22px; line-height: 1; cursor: pointer; }
 .ddocs { font-size: 13px; display: grid; gap: 2px; }
 .dnotes { font-size: 13px; }
 .dnotes[tabindex] { cursor: help; }
@@ -1937,6 +1947,29 @@ function dDocs(d) {
 // "more": a collection, a thread, a blog post of the day or night; not credited). A single link is the phrase itself;
 // otherwise each documentation link is named by its observers (or its site when they are unknown), several links of the
 // same observers numbered, and each other link by its label.
+const ICO_MAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+// the larger copy over the page: the credit and the documentation link under it; Escape, the × or a click beside it closes
+function lightbox(d, it) {
+  let box = document.getElementById("lbox");
+  if (!box) {
+    box = document.createElement("div"); box.id = "lbox"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lbx" aria-label="${T("Close")}">×</button>`;
+    document.body.appendChild(box);
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".lbx")) lightboxClose(); });
+  }
+  const img = box.querySelector("img");
+  img.src = "data/disp/" + it.big; img.alt = it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") });
+  box.querySelector("figcaption").innerHTML = (it.sim ? T("Simulation") : obsList(it.by)) + " · " + esc(d.place || cName(d)) + ", " + esc(dRange(d)) +
+    (it.link ? ` · <a href="${esc(it.link)}" target="_blank" rel="noopener">${T("More on this display")}</a>` : "");
+  box.hidden = false; box.querySelector(".lbx").focus();
+}
+function lightboxClose() { const box = document.getElementById("lbox"); if (box && !box.hidden) { box.hidden = true; box.querySelector("img").removeAttribute("src"); } }
+document.addEventListener("keydown", e => { if (e.key === "Escape") lightboxClose(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".dbig"); if (!b) return;
+  const d = DISP.find(x => String(x.id) === b.dataset.d), it = d && d.items[+b.dataset.i];
+  if (it && it.big) lightbox(d, it);
+});
 function moreLine(d) {
   const site = u => String(u).replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
   const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
@@ -2455,7 +2488,9 @@ function dCard(d) {
     (NEWS.some(n => (n.displays || []).includes(d.id)) ? `<div class="ddocs"><div>${T("In the news")}: ${NEWS.map((n, i) => (n.displays || []).includes(d.id) ? `<a href="#" data-news="${i}">${esc(nT(n, "title"))}</a>` : "").filter(Boolean).join(" · ")}</div></div>` : "") +
     `<div class="gramlinks">${dGram(d) || (d.date < "2017-01-01" ? T("No gram: the model data starts in 2017.") : d._pos && d._pos.approx ? T("No gram: the exact place is not known.") : "")}</div>` +
     (d.notes ? noteHTML((LANG === "es" && d.notes_es) || d.notes) : "") +
-    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => `<figure>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">` : ""}<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") }))}" loading="lazy">${it.link ? "</a>" : ""}<figcaption>${it.sim ? T("Simulation") : obsList(it.by)}</figcaption></figure>`).join("")}</div>` : "");
+    (thumbs.length ? `<div class="dthumbs">${thumbs.map(it => { const img = `<img src="data/disp/${esc(it.thumb)}" alt="${esc(it.sim ? T("Simulation of the display") : T("Picture by {n}", { n: it.by.join(", ") }))}" loading="lazy">`;
+      return `<figure>${it.big ? `<button type="button" class="dbig" data-d="${esc(d.id)}" data-i="${d.items.indexOf(it)}" title="${T("Larger picture")}" aria-label="${T("Larger picture")}">${img}<span class="mag" aria-hidden="true">${ICO_MAG}</span></button>`
+        : it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${img}</a>` : img}<figcaption>${it.sim ? T("Simulation") : obsList(it.by)}</figcaption></figure>`; }).join("")}</div>` : "");
   el.insertAdjacentHTML("beforeend", permLink("d/" + d.id, T("Link to this display")));
   el.querySelector(".dx").addEventListener("click", () => { dispPicked = dispPicked.filter(x => x !== d.id); dispCards(); dispList(); });
   el.querySelectorAll("a[data-ep]").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); epPick(a.dataset.ep); }));

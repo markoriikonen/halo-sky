@@ -19,6 +19,7 @@ from PIL import Image, ImageOps
 
 ddir, forms_path, imgdir, site = map(Path, sys.argv[1:5])
 THUMB = 420          # longest side, px
+BIG = 1600           # longest side of the larger copy the Log asks for ("Larger copy": text, small lettering), px
 
 forms = {}
 for c, n, g, s, cls, rare, mark in json.load(open(forms_path, encoding="utf-8")):
@@ -67,17 +68,21 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
     items = []
     for k, it in enumerate(d.get("items", []), 1):
         src = (it.get("image") or "").strip()
-        thumb = ""; tw = th = 0
+        thumb = ""; tw = th = 0; big = ""
         if src:
             if src.lower().startswith("http"):
                 cands = sorted(imgdir.glob(f"web-{d['id']}-{k}.*"))
             else:
                 cands = [imgdir / src] if (imgdir / src).exists() else sorted(imgdir.glob(glob.escape(src) + ".*"))   # extension left out
             if cands:
-                im = ImageOps.exif_transpose(Image.open(cands[0])); im.thumbnail((THUMB, THUMB))   # turned upright as the camera recorded it
+                im = ImageOps.exif_transpose(Image.open(cands[0]))   # turned upright as the camera recorded it
                 if im.mode not in ("RGB", "L"):
                     bg = Image.new("RGB", im.size, (255, 255, 255))
                     bg.paste(im, mask=im.convert("RGBA").split()[-1]); im = bg
+                if it.get("big"):                  # a larger copy, never bigger than the picture itself
+                    L = im.copy(); L.thumbnail((BIG, BIG), Image.LANCZOS)
+                    big = f"{d['id']}-{k}-L.jpg"; L.convert("RGB").save(out_img / big, quality=85, optimize=True)
+                im.thumbnail((THUMB, THUMB))
                 name = f"{d['id']}-{k}.jpg"
                 im.convert("RGB").save(out_img / name, quality=82, optimize=True)
                 thumb = name; tw, th = im.size      # the size goes with it, so the map pop-up knows its own size before the picture loads
@@ -85,7 +90,7 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
             else:
                 missing.append((d["id"], k, src))
         items.append({"type": it.get("type", "photo"), "by": split_names(it.get("by", [])), "link": it.get("link", ""),
-                      "thumb": thumb, **({"tw": tw, "th": th} if thumb else {}), "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
+                      "thumb": thumb, **({"tw": tw, "th": th} if thumb else {}), **({"big": big} if big else {}), "perm": it.get("perm", ""), "shows": it.get("shows"), "card": it.get("card", True) is not False, "pop": bool(it.get("pop")), "sim": bool(it.get("sim"))})
     keep = ["id", "date", "enddate", "time", "place", "country", "lat", "lon", "light", "cloud", "halos", "doubtful", "novel", "nfc", "maxsim", "notes", "auto", "created", "episode", "alts"]
     rec = {k: d.get(k) for k in keep}
     # one kind of national first since 7 Dec 2026: a "possible" one left in a record counts as a national first
