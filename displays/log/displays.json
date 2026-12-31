@@ -3886,7 +3886,7 @@
      "image": "Humboldt_0.png",
      "link": "https://archive.org/details/AlejandroHumboltViajeALasRegionesEquinocciales/Alejandro_Humbolt_viaje_a_las_regiones_equinocciales_tomo_1/page/n455/mode/2up",
      "perm": "yes",
-     "pop": true,
+     "pop": false,
      "shows": null
     },
     {
@@ -3924,6 +3924,19 @@
      "perm": "yes",
      "pop": false,
      "shows": null
+    },
+    {
+     "big": true,
+     "by": [
+      "Alexander von Humboldt"
+     ],
+     "card": true,
+     "image": "Humboldt_halo_corona_Spanish.png",
+     "link": "https://archive.org/details/personalnarrati01humbgoog/page/236/mode/2up",
+     "perm": "yes",
+     "pop": true,
+     "shows": null,
+     "sim": true
     }
    ],
    "lat": 10.454,
@@ -3936,7 +3949,7 @@
     "22H"
    ],
    "nfp": [],
-   "notes": "The pages here are from Venezuelan 1941 edition \"Viaje A Las Regiones Equinocciales del Nuevo Continente\" (tr. Lisandro Alvarado) and English 1818/1819 edition \"Personal narrative of travels to the equinoctial regions of the New continent, during the years 1799-1804\" (Williams).\n\nThe original book: \"Relation historique du Voyage aux Régions équinoxiales du Nouveau Continent, fait en 1799, 1800, 1801, 1802, 1803 et 1804 par Al. de Humboldt et A. Bonpland\".",
+   "notes": "The AI illustration has both the 22° halo and the corona Humboldt reported, in their correct relative sizes. The corona is oddly small, feels like Humboldt made a mistake with its size.\n\nThe book pages are from Venezuelan 1941 edition \"Viaje A Las Regiones Equinocciales del Nuevo Continente\" (tr. Lisandro Alvarado) and English 1818/1819 edition \"Personal narrative of travels to the equinoctial regions of the New continent, during the years 1799-1804\" (Williams).\n\nThe original book: \"Relation historique du Voyage aux Régions équinoxiales du Nouveau Continent, fait en 1799, 1800, 1801, 1802, 1803 et 1804 par Al. de Humboldt et A. Bonpland\".",
    "novel": [],
    "observers": [
     "Alexander von Humboldt"
@@ -3945,10 +3958,10 @@
    "place": "Cumaná",
    "surface": [],
    "time": "",
-   "updated": "2026-12-31T10:38:53.915Z",
+   "updated": "2026-12-31T12:39:29.000Z",
    "vote": [],
-   "_version": 7,
-   "_updatedAt": "2026-12-31T10:38:52.663073Z"
+   "_version": 13,
+   "_updatedAt": "2026-12-31T12:39:29.5Z"
   }
  ]
 }

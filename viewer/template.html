@@ -2622,7 +2622,7 @@ async function dispUpdate() {
   if (!DISP) {
     document.getElementById("maptitle").textContent = T("Loading the displays…");
     if (!dispLoading) dispLoading = (async () => {
-      await loadScript("data/displays.js");
+      await loadScript("data/displays.js?v=__DISPV__");     // the build it belongs to: a new page never runs on old data from the cache
       const D = window.FP_DISPLAYS; window.FP_DISPLAYS = null;
       DFORMS = D.forms; DISP = D.displays; DISP.forEach(d => { d.nfc = [...new Set([...(d.nfc || []), ...(d.nfp || [])])]; delete d.nfp; }); EPIS = new Map((D.episodes || []).map(e => [e.id, e]));
       const ys = DISP.map(dYear).filter(Boolean), yr = [Math.min(...ys), Math.max(...ys)];

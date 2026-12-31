@@ -371,3 +371,10 @@ on the longer side (never enlarged), JPEG quality 85: for book pages and drawing
 (halos are diffuse and read well small). On the card such a picture has a magnifier mark and opens the larger copy over
 the page (lightbox: credit, place and date, the documentation link; Escape, × or a click beside it closes); pictures
 without one still open their documentation link. The map pop-up always uses the small picture.
+
+## Cache (31 Dec)
+
+GitHub Pages lets browsers keep files for about 10 minutes, and a browser could run the new page on old display data
+(Marko's Firefox showed no magnifier until Ctrl+F5). build_page.py now puts a fingerprint of data/displays.js into its
+link (`data/displays.js?v=<sha1[:10]>`, placeholder __DISPV__ in the template), so a fresh page always gets its data.
+The page itself and the pictures can still be up to 10 minutes old in a browser that visited just before a publish.

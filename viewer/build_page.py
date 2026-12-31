@@ -49,6 +49,11 @@ for f in pov.glob("*.json"):
     if f.name != "tz.json":
         (out / "data" / "borders" / (f.stem + ".js")).write_text("window.FP_BORDERS_POV=" + f.read_text() + ";\n")
 t = t.replace("__TZPOV__", (pov / "tz.json").read_text())
+# the display data's link carries a short fingerprint of the file, so a browser holding the page's new version also
+# fetches the matching data instead of a copy from its cache (GitHub Pages lets browsers keep files for 10 minutes)
+import hashlib
+_dj = out / "data" / "displays.js"
+t = t.replace("__DISPV__", hashlib.sha1(_dj.read_bytes()).hexdigest()[:10] if _dj.exists() else "0")
 # place names for the search (viewer/geo, made by viewer/geo_build.py), loaded by the page only when a search finds no display
 (out / "data" / "geo").mkdir(parents=True, exist_ok=True)
 for f in (out / "data" / "geo").glob("*.json"): f.unlink()
