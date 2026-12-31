@@ -3878,6 +3878,7 @@
    "id": "57",
    "items": [
     {
+     "big": true,
      "by": [
       "Alexander von Humboldt"
      ],
@@ -3889,6 +3890,7 @@
      "shows": null
     },
     {
+     "big": true,
      "by": [
       "Alexander von Humboldt"
      ],
@@ -3900,6 +3902,7 @@
      "shows": null
     },
     {
+     "big": true,
      "by": [
       "Alexander von Humboldt"
      ],
@@ -3911,6 +3914,7 @@
      "shows": null
     },
     {
+     "big": true,
      "by": [
       "Alexander von Humboldt"
      ],
@@ -3941,10 +3945,10 @@
    "place": "Cumaná",
    "surface": [],
    "time": "",
-   "updated": "2026-12-30T15:11:07.375Z",
+   "updated": "2026-12-31T10:38:53.915Z",
    "vote": [],
-   "_version": 5,
-   "_updatedAt": "2026-12-30T15:11:06.012727Z"
+   "_version": 7,
+   "_updatedAt": "2026-12-31T10:38:52.663073Z"
   }
  ]
 }
