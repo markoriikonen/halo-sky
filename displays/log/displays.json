@@ -2665,7 +2665,7 @@
    "more": "",
    "nfc": [],
    "nfp": [],
-   "notes": "",
+   "notes": "The photos are processed by Andreas Möller.",
    "novel": [],
    "observers": [
     "Paul Reed"
@@ -2674,10 +2674,10 @@
    "place": "Aranjuez",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T05:29:15.369Z",
+   "updated": "2027-01-01T15:57:51.432Z",
    "vote": [],
-   "_version": 4,
-   "_updatedAt": "2027-01-01T05:29:13.364268Z"
+   "_version": 6,
+   "_updatedAt": "2027-01-01T15:57:50.229345Z"
   },
   {
    "auto": false,
