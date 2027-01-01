@@ -1917,7 +1917,10 @@ document.getElementById("aboutbtn").addEventListener("click", ev => {
   b.setAttribute("aria-expanded", on); a.hidden = !on;
 });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-const obsH = n => /^unknown$/i.test(String(n).trim()) ? `<i>${T("unknown")}</i>` : esc(n);
+// stand-ins for names: shown in italics, in the page's language, and never counted or merged as one person
+const OBS_VAGUE = { "unknown": "unknown", "several observers": "several observers", "many observers": "many observers" };
+const obsVague = n => OBS_VAGUE[String(n).trim().toLowerCase()];
+const obsH = n => { const v = obsVague(n); return v ? `<i>${T(v)}</i>` : esc(n); };
 const obsList = a => a.map(obsH).join(", ");
 const cName = d => (REGION && d.cc && (() => { try { return REGION.of(d.cc.toUpperCase()); } catch (e) { return null; } })()) || d.country;   // the country in the page's language
 const dName = d => [d.place, cName(d)].filter(Boolean).join(", ") || T("Unknown place");
@@ -1936,7 +1939,7 @@ function dDocs(d) {
   const merged = [], byObs = new Map();
   out.filter(g => g.link || g.by.length).forEach(g => {
     // "unknown" in two lines with different links may be two different people, so such lines stay apart
-    const k = g.by.some(x => /^unknown$/i.test(String(x).trim())) ? null : g.by.slice().sort().join("\u0001"), m = k != null && byObs.get(k);
+    const k = g.by.some(obsVague) ? null : g.by.slice().sort().join("\u0001"), m = k != null && byObs.get(k);
     if (m) { if (g.link && !m.links.includes(g.link)) m.links.push(g.link); return; }
     const ng = { by: g.by, links: g.link ? [g.link] : [] };
     if (k != null) byObs.set(k, ng); merged.push(ng);
@@ -1973,7 +1976,7 @@ document.addEventListener("click", e => {
 function moreLine(d) {
   const site = u => String(u).replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
   const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-  const docs = dDocs(d).filter(g => g.links.length), more = d.more || [];
+  const docs = dDocs(d).filter(g => g.links.length), seen = new Set(docs.flatMap(g => g.links)), more = (d.more || []).filter(m => !seen.has(m.url));
   if (!docs.length && !more.length) return "";
   if (docs.length === 1 && docs[0].links.length === 1 && !more.length) return `<div class="ddocs"><div>${a(docs[0].links[0], T("More on this display"))}</div></div>`;
   const named = docs.length > 1 || more.length > 0;
@@ -2238,7 +2241,7 @@ function placeTitle(list) {
 const dispBrief = d => dispTrinity(d);         // the same for a display picked in the pop-up of a place
 // one display: who, where, when come first, in plain type: place, date, and the observer of the pop-up picture
 function dispTrinity(d) {
-  const pic = d.items.find(it => it.pop && it.thumb), known = n => !/^unknown$/i.test(String(n).trim());
+  const pic = d.items.find(it => it.pop && it.thumb), known = n => !obsVague(n);
   const lead = (pic || d.items.find(it => it.by && it.by.length) || { by: [] }).by;
   const first = lead[0], all = [...new Set(d.items.flatMap(it => it.by || []).filter(known))];
   const others = all.filter(n => n !== first).length, hasFirsts = d.novel.length + d.nfc.length > 0;
@@ -2270,7 +2273,7 @@ function firstsBy(d, codes, lead) {
     const cs = [...set].sort(byName), key = cs.join("|"), g = groups.find(g => g.key === key);
     g ? g.names.push(n) : groups.push({ key, names: [n], codes: cs });
   });
-  const unk = n => /^unknown$/i.test(String(n).trim()), rank = n => n === lead ? 0 : unk(n) ? 2 : 1;
+  const unk = n => !!obsVague(n), rank = n => n === lead ? 0 : unk(n) ? 2 : 1;
   groups.forEach(g => g.names.sort((a, b) => rank(a) - rank(b)));                     // the observer named above first, unknown last
   if (lead) groups.sort((a, b) => b.names.includes(lead) - a.names.includes(lead));
   const none = codes.filter(c => ![...per.values()].some(s => s.has(c))).sort(byName);

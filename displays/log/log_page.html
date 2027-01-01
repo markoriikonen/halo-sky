@@ -817,7 +817,7 @@ function epLoad() { const e = episodes.find(x => x.id === rec.episode); epEdit =
 // ---------- the same display entered twice ----------
 // a display on the same date (a day either way when both are at night) that is within DUP_KM, in the same country without coordinates,
 // or by the same observer anywhere; a pair marked "Not the same display" is kept in the field distinct and not shown again
-const DUP_KM = 150, NIGHT = new Set(["moon", "planet", "fireball", "artificial"]), NOBODY = new Set(["", "unknown", "several observers"]);
+const DUP_KM = 150, NIGHT = new Set(["moon", "planet", "fireball", "artificial"]), NOBODY = new Set(["", "unknown", "several observers", "many observers"]);
 function dupCandidates() {
   const a0 = dayN(rec.date); if (a0 === null) return [];
   const a1 = dayN(rec.enddate) ?? a0, mine = new Set(observersOf(rec).map(o => String(o).trim().toLowerCase()).filter(o => !NOBODY.has(o)));

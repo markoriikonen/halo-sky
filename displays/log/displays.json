@@ -1,7 +1,7 @@
 {
  "source": "Halo Display Log (Claude artifact 9Fwcbt5GUmJ3oq4N8Lbr9P), collection 'displays'",
  "exported": "2027-01-01",
- "count": 57,
+ "count": 64,
  "records": [
   {
    "cloud": [
@@ -3530,9 +3530,7 @@
    "lon": "",
    "maxsim": "",
    "more": "",
-   "nfc": [
-    "LDP"
-   ],
+   "nfc": [],
    "nfp": [],
    "notes": "Widely observed display. Franklin Fernández on X: \"...various locations throughout Goiás and the Central-West region of Brazil (including Goiânia, Rio Verde, and Brasília).\"",
    "novel": [],
@@ -3543,10 +3541,10 @@
    "place": "",
    "surface": [],
    "time": "",
-   "updated": "2026-12-24T11:52:00.000Z",
+   "updated": "2027-01-01T07:21:16.616Z",
    "vote": [],
-   "_version": 4,
-   "_updatedAt": "2026-12-18T13:47:04.611263Z"
+   "_version": 5,
+   "_updatedAt": "2027-01-01T07:21:15.497965Z"
   },
   {
    "alts": [],
@@ -4123,6 +4121,446 @@
    "vote": [],
    "_version": 5,
    "_updatedAt": "2027-01-01T05:36:00.5Z"
+  },
+  {
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ],
+    [
+     "20C",
+     "20H"
+    ]
+   ],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2027-01-01T06:52:45.672Z",
+   "date": "2022-11-11",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "IA",
+    "9CA",
+    "9CB",
+    "20C",
+    "9H",
+    "20H",
+    "22H"
+   ],
+   "id": "60",
+   "items": [
+    {
+     "by": [
+      "alinepocahontas80"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2138078639572807911",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -15.7797,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -47.9297,
+   "maxsim": "",
+   "more": "Video on X https://x.com/brossamadoz/status/2138078639572807911",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "alinepocahontas80"
+   ],
+   "onsurface": [],
+   "place": "Brasília, Federal District",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T13:40:21.902Z",
+   "vote": [],
+   "_version": 7,
+   "_updatedAt": "2027-01-01T13:40:20.655106Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2027-01-01T07:01:52.232Z",
+   "date": "2025-01-19",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "USP",
+    "TA",
+    "W",
+    "WA",
+    "MPC",
+    "22H",
+    "LDP"
+   ],
+   "id": "61",
+   "items": [
+    {
+     "by": [
+      "ufomania_br.ocifial"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2138078639572807911",
+     "perm": "",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "Video on X https://x.com/brossamadoz/status/2138078639572807911",
+   "nfc": [
+    "LDP"
+   ],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "ufomania_br.ocifial"
+   ],
+   "onsurface": [],
+   "place": "Roraima State",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T13:40:13.972Z",
+   "vote": [],
+   "_version": 6,
+   "_updatedAt": "2027-01-01T13:40:12.805705Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Brazil",
+   "created": "2027-01-01T07:18:16.377Z",
+   "date": "2026-03-25",
+   "distinct": [],
+   "doubtful": [
+    "USP"
+   ],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "IA",
+    "W",
+    "WA",
+    "22H",
+    "MPC",
+    "USP"
+   ],
+   "id": "62",
+   "items": [
+    {
+     "by": [
+      "jessesouza_rr"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2138078639572807911",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 3.76404,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -61.68315,
+   "maxsim": "",
+   "more": "Video on X https://x.com/brossamadoz/status/2138078639572807911",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "jessesouza_rr"
+   ],
+   "onsurface": [],
+   "place": "Tepequém Mountains",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T13:40:03.926Z",
+   "vote": [],
+   "_version": 7,
+   "_updatedAt": "2027-01-01T13:40:02.720871Z"
+  },
+  {
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ],
+    [
+     "20C",
+     "20H"
+    ]
+   ],
+   "auto": false,
+   "body": "",
+   "cloud": [],
+   "country": "Brazil",
+   "created": "2027-01-01T13:38:32.616Z",
+   "date": "2023-12-08",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "TA",
+    "9H",
+    "20H",
+    "9CA",
+    "9CB",
+    "20C"
+   ],
+   "id": "63",
+   "items": [
+    {
+     "by": [
+      "marcocasttr0_"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2138057055759954148",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": -12.79274,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -41.41234,
+   "maxsim": "",
+   "more": "Video on X https://x.com/brossamadoz/status/2138057055759954148",
+   "nfc": [],
+   "nfp": [],
+   "notes": "",
+   "novel": [],
+   "observers": [
+    "marcocasttr0_"
+   ],
+   "onsurface": [],
+   "place": "Chapada Diamantina",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T13:38:32.616Z",
+   "vote": [],
+   "_version": 1,
+   "_updatedAt": "2027-01-01T13:38:31.425656Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Bolivia",
+   "created": "2027-01-01T13:52:39.695Z",
+   "date": "2022-09-21",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "USP",
+    "LDP",
+    "TA",
+    "IA",
+    "22H",
+    "W"
+   ],
+   "id": "64",
+   "items": [
+    {
+     "by": [
+      "several observers"
+     ],
+     "card": true,
+     "image": "",
+     "link": "",
+     "perm": "",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": "",
+   "light": "sun",
+   "lightsub": "",
+   "lon": "",
+   "maxsim": "",
+   "more": "Photos and videos on X https://x.com/brossamadoz/status/2137694996145062136\nhttps://x.com/brossamadoz/status/2138047483297091806",
+   "nfc": [
+    "W",
+    "LDP",
+    "USP"
+   ],
+   "nfp": [],
+   "notes": "Widely observed display which was seen, according to Franklin Fernández, over cities such as El Alto and La Paz",
+   "novel": [],
+   "observers": [
+    "several observers"
+   ],
+   "onsurface": [],
+   "place": "",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T15:20:00.000Z",
+   "vote": [],
+   "_version": 4,
+   "_updatedAt": "2027-01-01T15:20:00.5Z"
+  },
+  {
+   "alts": [
+    [
+     "9CA",
+     "9H",
+     "9CB"
+    ]
+   ],
+   "auto": false,
+   "body": "",
+   "cloud": [],
+   "country": "Mexico",
+   "created": "2027-01-01T14:06:13.995Z",
+   "date": "2023-07-10",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "9H",
+    "22H",
+    "TA",
+    "9CA",
+    "9CB"
+   ],
+   "id": "65",
+   "items": [
+    {
+     "by": [
+      "several observers"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2136977852528513204",
+     "perm": "no",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 18.9553,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -99.24,
+   "maxsim": "",
+   "more": "Photos on X https://x.com/brossamadoz/status/2136977852528513204",
+   "nfc": [],
+   "nfp": [],
+   "notes": " ",
+   "novel": [],
+   "observers": [
+    "several observers"
+   ],
+   "onsurface": [],
+   "place": "Cuernavaca",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T14:08:19.284Z",
+   "vote": [],
+   "_version": 2,
+   "_updatedAt": "2027-01-01T14:08:18.055644Z"
+  },
+  {
+   "alts": [],
+   "auto": false,
+   "body": "",
+   "cloud": [
+    "High"
+   ],
+   "country": "Venezuela",
+   "created": "2027-01-01T15:09:46.715Z",
+   "date": "2024-01-06",
+   "distinct": [],
+   "doubtful": [],
+   "enddate": "",
+   "episode": "",
+   "halos": [
+    "PH",
+    "120PH",
+    "MPC",
+    "TA",
+    "22H"
+   ],
+   "id": "66",
+   "items": [
+    {
+     "by": [
+      "several observers"
+     ],
+     "card": true,
+     "image": "",
+     "link": "https://x.com/brossamadoz/status/2135007816700100766",
+     "perm": "",
+     "pop": false,
+     "shows": null
+    }
+   ],
+   "lat": 10.0608,
+   "light": "sun",
+   "lightsub": "",
+   "lon": -72.5521,
+   "maxsim": "",
+   "more": "Videos and photos on X https://x.com/brossamadoz/status/2135007816700100766",
+   "nfc": [
+    "120PH"
+   ],
+   "nfp": [],
+   "notes": "According to Franklin Fernández, the display was reported from Machiques de Perijá (Zulia State, Venezuela) on October 6, 2024, from the localities of San José, El Rosario, Macoa, and Las Piedras.",
+   "novel": [],
+   "observers": [
+    "several observers"
+   ],
+   "onsurface": [],
+   "place": "Machiques",
+   "surface": [],
+   "time": "",
+   "updated": "2027-01-01T15:11:43.163Z",
+   "vote": [],
+   "_version": 3,
+   "_updatedAt": "2027-01-01T15:11:41.939074Z"
   }
  ]
 }
