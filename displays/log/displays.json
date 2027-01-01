@@ -3995,7 +3995,6 @@
     "22H",
     "9CA",
     "9CB",
-    "24CA",
     "24CB",
     "20C",
     "TA",
@@ -4047,7 +4046,9 @@
    "lon": -39.31373,
    "maxsim": "",
    "more": "Photos of the display by various observers https://x.com/brossamadoz/status/2138379314185765195",
-   "nfc": [],
+   "nfc": [
+    "24CB"
+   ],
    "nfp": [],
    "notes": "Widely observed in northeast Brazil according to Franklin Fernández",
    "novel": [],
@@ -4058,10 +4059,10 @@
    "place": "Canindé, Ceará",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T05:36:00.000Z",
+   "updated": "2027-01-01T05:58:00.000Z",
    "vote": [],
-   "_version": 7,
-   "_updatedAt": "2027-01-01T05:36:00.5Z"
+   "_version": 9,
+   "_updatedAt": "2027-01-01T05:58:00.5Z"
   },
   {
    "alts": [],
