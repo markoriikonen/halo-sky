@@ -2654,7 +2654,8 @@
      "link": "https://www.meteoros.de/themen/halos/halophaenomene/madrid-2026",
      "perm": "yes",
      "pop": true,
-     "shows": null
+     "shows": null,
+     "big": true
     }
    ],
    "lat": 40.0311,
@@ -2674,10 +2675,10 @@
    "place": "Aranjuez",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T15:57:51.432Z",
+   "updated": "2027-01-01T16:00:22.173Z",
    "vote": [],
-   "_version": 6,
-   "_updatedAt": "2027-01-01T15:57:50.229345Z"
+   "_version": 7,
+   "_updatedAt": "2027-01-01T16:00:20.951684Z"
   },
   {
    "auto": false,
