@@ -74,6 +74,9 @@ for f in sorted(ddir.glob("*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem)
                 cands = sorted(imgdir.glob(f"web-{d['id']}-{k}.*"))
             else:
                 cands = [imgdir / src] if (imgdir / src).exists() else sorted(imgdir.glob(glob.escape(src) + ".*"))   # extension left out
+                if not cands:                      # the Log keeps only the file name: also look in the folder's subfolders
+                    cands = sorted(imgdir.rglob(glob.escape(src))) or sorted(imgdir.rglob(glob.escape(src) + ".*"))
+                    if len(cands) > 1: print(f"  display {d['id']}: more than one {src} in the picture folder, using {cands[0].relative_to(imgdir)}")
             if cands:
                 im = ImageOps.exif_transpose(Image.open(cands[0]))   # turned upright as the camera recorded it
                 if im.mode not in ("RGB", "L"):
