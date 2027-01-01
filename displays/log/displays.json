@@ -4229,10 +4229,10 @@
      "shows": null
     }
    ],
-   "lat": "",
+   "lat": 2,
    "light": "sun",
    "lightsub": "",
-   "lon": "",
+   "lon": -61.4,
    "maxsim": "",
    "more": "Video on X https://x.com/brossamadoz/status/2138078639572807911",
    "nfc": [
@@ -4248,10 +4248,10 @@
    "place": "Roraima State",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T13:40:13.972Z",
+   "updated": "2027-01-01T15:27:00.000Z",
    "vote": [],
-   "_version": 6,
-   "_updatedAt": "2027-01-01T13:40:12.805705Z"
+   "_version": 7,
+   "_updatedAt": "2027-01-01T15:27:00.5Z"
   },
   {
    "alts": [],
@@ -4328,7 +4328,9 @@
    ],
    "auto": false,
    "body": "",
-   "cloud": [],
+   "cloud": [
+    "High"
+   ],
    "country": "Brazil",
    "created": "2027-01-01T13:38:32.616Z",
    "date": "2023-12-08",
@@ -4375,10 +4377,10 @@
    "place": "Chapada Diamantina",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T13:38:32.616Z",
+   "updated": "2027-01-01T15:21:55.844Z",
    "vote": [],
-   "_version": 1,
-   "_updatedAt": "2027-01-01T13:38:31.425656Z"
+   "_version": 2,
+   "_updatedAt": "2027-01-01T15:21:54.601062Z"
   },
   {
    "alts": [],
@@ -4452,7 +4454,9 @@
    ],
    "auto": false,
    "body": "",
-   "cloud": [],
+   "cloud": [
+    "High"
+   ],
    "country": "Mexico",
    "created": "2027-01-01T14:06:13.995Z",
    "date": "2023-07-10",
@@ -4498,10 +4502,10 @@
    "place": "Cuernavaca",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T14:08:19.284Z",
+   "updated": "2027-01-01T15:22:41.722Z",
    "vote": [],
-   "_version": 2,
-   "_updatedAt": "2027-01-01T14:08:18.055644Z"
+   "_version": 3,
+   "_updatedAt": "2027-01-01T15:22:40.552328Z"
   },
   {
    "alts": [],
@@ -4512,7 +4516,7 @@
    ],
    "country": "Venezuela",
    "created": "2027-01-01T15:09:46.715Z",
-   "date": "2024-01-06",
+   "date": "2024-10-06",
    "distinct": [],
    "doubtful": [],
    "enddate": "",
@@ -4557,10 +4561,10 @@
    "place": "Machiques",
    "surface": [],
    "time": "",
-   "updated": "2027-01-01T15:11:43.163Z",
+   "updated": "2027-01-01T15:27:00.000Z",
    "vote": [],
-   "_version": 3,
-   "_updatedAt": "2027-01-01T15:11:41.939074Z"
+   "_version": 4,
+   "_updatedAt": "2027-01-01T15:27:00.5Z"
   }
  ]
 }
